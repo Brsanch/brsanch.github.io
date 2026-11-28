@@ -71,7 +71,7 @@
       "title": "A non-GRS [[11,3,5]]_4 quantum MDS code, and which ququart quantum MDS codes exist among F_16-linear and F_4-linear codes",
       "field": "Quantum error correction",
       "date": "2026-11-27",
-      "status": "Manuscript not yet public. Not peer reviewed.",
+      "status": "Preprint. Not peer reviewed.",
       "short": "An explicit [[11,3,5]]_4 quantum MDS code that is not of Reed–Solomon type, and a complete list of the ququart quantum MDS parameters with distance 5 to 9 and length 9 to 17 that occur among F_16-linear and F_4-linear codes.",
       "statements": [
         "There is an explicit Hermitian self-orthogonal [11,4,8]_16 MDS code that is not a generalized Reed–Solomon code. It gives a pure [[11,3,5]]_4 quantum MDS code. Its columns form the second of the three complete 11-arcs of PG(3,16) in Kéri's 2006 classification.",
@@ -98,10 +98,10 @@
         "The classification covers F_16-linear and F_4-linear codes only. Strictly F_2-additive codes (general stabilizer codes) remain open.",
         "The F_4-linear nonexistence of [[10,2,5]]_4 and the F_4-linear part of the classification rest on exhaustive C enumerations and nauty, with no proof certificates, and on the published classification of additive MDS codes by Ball, Gamboa and Lavrauw (2023). The arc classifications in PG(3,16) and PG(5,4) are also unverified C code.",
         "The large cube proofs are checked as they are generated and are not archived. The 1,972 cubes at m = 6 are checked by lrat-check and cake_lpr, with a SHA-256 manifest kept. The 19,530 second-level cubes at (m, k) = (8, 4) are checked by lrat-check only, which is an unverified C program.",
-        "The reductions from the code-theoretic statements to the SAT formulas are argued in the manuscript, which is not yet public, and are not formalized."
+        "The reductions from the code-theoretic statements to the SAT formulas are argued in the manuscript and are not formalized."
       ],
       "check": {
-        "time": "under 15 seconds for the steps below",
+        "time": "about 30 seconds on a loaded workstation: measured 2 s, 5 s and 19 s for the first three commands; the README gives under 2 s for the last two",
         "needs": "stock Python 3; lrat-check and cake_lpr for the last command",
         "commands": [
           "git clone https://github.com/Brsanch/ququad-qmds-classification && cd ququad-qmds-classification",
@@ -116,7 +116,9 @@
       "links": {
         "repo": "https://github.com/Brsanch/ququad-qmds-classification",
         "doi": "10.5281/zenodo.24615741",
-        "doi_label": "Archived snapshot (Zenodo)"
+        "doi_label": "Archived snapshot (Zenodo)",
+        "paper": "https://github.com/Brsanch/ququad-qmds-classification/blob/main/paper/ququad_qmds_classification.pdf",
+        "paper_label": "Manuscript (PDF)"
       }
     },
     {
@@ -260,7 +262,7 @@
         "The half-plane profiles and the collocation spectra in the same manuscript are floating-point diagnostics, not proofs."
       ],
       "check": {
-        "time": "about 20 seconds for the first command and under a second for the third, as recorded in the repository; the second is not timed there",
+        "time": "about 16 seconds in total (measured 11 s, 4 s and 1 s)",
         "needs": "Python 3.9+ with mpmath; python-flint for the third command",
         "commands": [
           "git clone https://github.com/Brsanch/sqg-selfsimilar-cap && cd sqg-selfsimilar-cap",
@@ -310,7 +312,7 @@
         "The numerical simulations illustrate the theorems; they are not part of any proof."
       ],
       "check": {
-        "time": "not timed in the repository",
+        "time": "about 5 seconds (measured under 1 s and 4 s)",
         "needs": "Python 3.10+ with numpy and scipy",
         "commands": [
           "git clone https://github.com/Brsanch/gclm-singular-stability && cd gclm-singular-stability",
@@ -324,6 +326,57 @@
         "paper": "https://github.com/Brsanch/gclm-singular-stability/blob/main/paper/stability_spectra_singular_gclm.pdf",
         "paper_label": "Manuscript (PDF)"
       }
+    },
+    {
+      "slug": "contrastive-pretraining-format-generation",
+      "title": "Contrastive pretraining teaches format generation, not new behavioral knowledge",
+      "field": "Language model evaluation",
+      "date": "2026-07-10",
+      "status": "Accepted at CAISc 2026 (1st Conference for AI Scientists), Open-Ended Problems track, archival. That track was reviewed by AI agents and then by humans.",
+      "short": "Adding a small share of contrastive examples to pretraining lets a 7M-parameter language model score higher than a 34M one on bias and sycophancy tests, and the gain comes mostly from the model learning to produce the answer format.",
+      "statements": [
+        "With contrastive behavioral pairs injected into 5% of training blocks (0.11% of tokens), a 7M-parameter model reaches a bias score of 0.431 and a sycophancy score of 0.513, exceeding a vanilla 34M-parameter model (0.238 and 0.300) with about five times fewer parameters. The paper writes these scores as ρ; for these two behaviors the score is the fraction of probes answered correctly (168 of 390 and 77 of 150).",
+        "A position-controlled logit analysis shows the gain is mostly format-generation enablement. Constrained to the answer tokens A, B, C, every vanilla model from 3M to 64M picks 'A' on every bias probe (300 of 300), which gives about 40% accuracy as a position artifact; a position-shuffle test drops it to about 31%.",
+        "Only joint bias and sycophancy injection breaks that pattern: the 7M model reaches 45.7% constrained accuracy and 46.0% in free generation."
+      ],
+      "search_terms": [
+        "contrastive pretraining",
+        "small language models",
+        "sycophancy",
+        "bias evaluation",
+        "format generation",
+        "behavioral emergence",
+        "CAISc 2026"
+      ],
+      "verified": [
+        "The paper was accepted at CAISc 2026 and is on the conference's accepted-papers list. The conference states that its Open-Ended Problems track was reviewed by AI agents followed by human review, with decisions on OpenReview.",
+        "The 5% condition was replicated with a second random seed at 7M and at 64M.",
+        "Training and audit code, probe sets and analysis scripts are in the repository."
+      ],
+      "not_verified": [
+        "Model checkpoints are not distributed, so reproducing the numbers requires retraining.",
+        "The paper describes ρ as a Spearman correlation. For bias and sycophancy the audit library computes it as an accuracy rate, so those two headline scores are accuracies.",
+        "The paper's runs were trained with PyTorch on an Apple Silicon GPU (the MPS backend), as recorded in the author's run records, which are not public; the paper's reproducibility checklist names MLX, which does not match those records. The public training scripts accept CPU or CUDA only, so a rerun has not been shown to reproduce the exact numbers.",
+        "The 12M and 34M results are single-seed, including the vanilla 34M baseline in the headline comparison.",
+        "The findings are for small models (3M to 64M parameters) and multiple-choice probes; at these scales generation-based evaluation measures format capability, and nothing here shows transfer to large models.",
+        "Injection has a cost the headline does not show: at 5% the paper reports a small factual regression (-0.029), and perplexity rises by 4.7% at 12M and 16.4% at 34M (it improves slightly at 7M)."
+      ],
+      "check": {
+        "time": "the smoke test takes seconds; the paper reports 5 to 30 minutes per training run at 3M to 7M and about 9 hours at 64M on its hardware",
+        "needs": "Python with PyTorch",
+        "commands": [
+          "git clone https://github.com/Brsanch/contrastive-pretraining && cd contrastive-pretraining",
+          "pip install -r requirements.txt",
+          "pytest tests/test_smoke.py"
+        ],
+        "note": "The smoke test checks imports and guards only. The README lists the training and audit commands for a full reproduction."
+      },
+      "links": {
+        "repo": "https://github.com/Brsanch/contrastive-pretraining",
+        "paper": "https://openreview.net/forum?id=UmEr7Yr9mt",
+        "paper_label": "Paper and decision (OpenReview)"
+      },
+      "ai_statement": "AI involvement in the research and writing is disclosed in the paper's AI involvement checklist."
     }
   ]
 }

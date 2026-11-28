@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrastive pretraining teaches format generation, not new behavioral knowledge — Bryan Sanchez</title>
+<meta name="description" content="Adding a small share of contrastive examples to pretraining lets a 7M-parameter language model score higher than a 34M one on bias and sycophancy tests, and the gain comes mostly from the model learning to produce the answer format.">
+<meta name="author" content="Bryan Sanchez">
+<link rel="canonical" href="https://brsanch.github.io/results/contrastive-pretraining-format-generation/">
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5d5a55;--line:#dcd8cf;--accent:#1f5f8b;--code:#f1eee7;--ok:#2f6b3a;--warn:#8a5a12}
+@media (prefers-color-scheme: dark){:root{--bg:#161614;--fg:#ecebe6;--muted:#a5a199;--line:#34322e;--accent:#8fc1e3;--code:#22211e;--ok:#8fcf9a;--warn:#e0b467}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Iowan Old Style','Times New Roman',serif}
+main,header.site,footer{max-width:46rem;margin:0 auto;padding:0 16px}
+header.site{padding-top:28px;padding-bottom:8px;font:15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
+header.site a{color:var(--muted);text-decoration:none}
+h1{font-size:1.6rem;line-height:1.25;margin:.6em 0 .4em}
+h2{font:600 .82rem/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2.2em 0 .5em;border-top:1px solid var(--line);padding-top:1em}
+a{color:var(--accent)}
+p{margin:.6em 0}
+ul{padding-left:1.2em;margin:.4em 0}
+li{margin:.45em 0}
+.meta{font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
+.lede{font-size:1.1rem}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:.6em 0}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.entry{border-top:1px solid var(--line);padding:1.1em 0}
+.entry h3{font-size:1.12rem;line-height:1.3;margin:0 0 .25em}
+.entry h3 a{text-decoration:none}
+.entry p{margin:.25em 0}
+.yes h2{color:var(--ok)}.no h2{color:var(--warn)}
+.terms{font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted)}
+footer{margin-top:3em;padding-top:1em;padding-bottom:3em;border-top:1px solid var(--line);font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Contrastive pretraining teaches format generation, not new behavioral knowledge", "abstract": "With contrastive behavioral pairs injected into 5% of training blocks (0.11% of tokens), a 7M-parameter model reaches a bias score of 0.431 and a sycophancy score of 0.513, exceeding a vanilla 34M-parameter model (0.238 and 0.300) with about five times fewer parameters. The paper writes these scores as ρ; for these two behaviors the score is the fraction of probes answered correctly (168 of 390 and 77 of 150). A position-controlled logit analysis shows the gain is mostly format-generation enablement. Constrained to the answer tokens A, B, C, every vanilla model from 3M to 64M picks 'A' on every bias probe (300 of 300), which gives about 40% accuracy as a position artifact; a position-shuffle test drops it to about 31%. Only joint bias and sycophancy injection breaks that pattern: the 7M model reaches 45.7% constrained accuracy and 46.0% in free generation.", "description": "Adding a small share of contrastive examples to pretraining lets a 7M-parameter language model score higher than a 34M one on bias and sycophancy tests, and the gain comes mostly from the model learning to produce the answer format.", "datePublished": "2026-07-10", "keywords": ["contrastive pretraining", "small language models", "sycophancy", "bias evaluation", "format generation", "behavioral emergence", "CAISc 2026"], "url": "https://brsanch.github.io/results/contrastive-pretraining-format-generation/", "creativeWorkStatus": "Accepted at CAISc 2026 (1st Conference for AI Scientists), Open-Ended Problems track, archival. That track was reviewed by AI agents and then by humans.", "author": {"@type": "Person", "name": "Bryan Sanchez", "identifier": "https://orcid.org/0009-0000-6080-5407"}, "codeRepository": "https://github.com/Brsanch/contrastive-pretraining"}</script>
+</head>
+<body>
+<header class="site"><a href="https://brsanch.github.io/">Bryan Sanchez · verified results</a></header>
+<main>
+<h1>Contrastive pretraining teaches format generation, not new behavioral knowledge</h1>
+<p class="meta">Language model evaluation · 2026-07-10 · Accepted at CAISc 2026 (1st Conference for AI Scientists), Open-Ended Problems track, archival. That track was reviewed by AI agents and then by humans.</p>
+<p class="lede">Adding a small share of contrastive examples to pretraining lets a 7M-parameter language model score higher than a 34M one on bias and sycophancy tests, and the gain comes mostly from the model learning to produce the answer format.</p>
+<h2>Result</h2>
+<ul>
+<li>With contrastive behavioral pairs injected into 5% of training blocks (0.11% of tokens), a 7M-parameter model reaches a bias score of 0.431 and a sycophancy score of 0.513, exceeding a vanilla 34M-parameter model (0.238 and 0.300) with about five times fewer parameters. The paper writes these scores as ρ; for these two behaviors the score is the fraction of probes answered correctly (168 of 390 and 77 of 150).</li>
+<li>A position-controlled logit analysis shows the gain is mostly format-generation enablement. Constrained to the answer tokens A, B, C, every vanilla model from 3M to 64M picks &#x27;A&#x27; on every bias probe (300 of 300), which gives about 40% accuracy as a position artifact; a position-shuffle test drops it to about 31%.</li>
+<li>Only joint bias and sycophancy injection breaks that pattern: the 7M model reaches 45.7% constrained accuracy and 46.0% in free generation.</li>
+</ul>
+<section class="yes"><h2>How it was checked</h2>
+<ul>
+<li>The paper was accepted at CAISc 2026 and is on the conference&#x27;s accepted-papers list. The conference states that its Open-Ended Problems track was reviewed by AI agents followed by human review, with decisions on OpenReview.</li>
+<li>The 5% condition was replicated with a second random seed at 7M and at 64M.</li>
+<li>Training and audit code, probe sets and analysis scripts are in the repository.</li>
+</ul>
+</section>
+<section class="no"><h2>What is not machine-checked</h2>
+<ul>
+<li>Model checkpoints are not distributed, so reproducing the numbers requires retraining.</li>
+<li>The paper describes ρ as a Spearman correlation. For bias and sycophancy the audit library computes it as an accuracy rate, so those two headline scores are accuracies.</li>
+<li>The paper&#x27;s runs were trained with PyTorch on an Apple Silicon GPU (the MPS backend), as recorded in the author&#x27;s run records, which are not public; the paper&#x27;s reproducibility checklist names MLX, which does not match those records. The public training scripts accept CPU or CUDA only, so a rerun has not been shown to reproduce the exact numbers.</li>
+<li>The 12M and 34M results are single-seed, including the vanilla 34M baseline in the headline comparison.</li>
+<li>The findings are for small models (3M to 64M parameters) and multiple-choice probes; at these scales generation-based evaluation measures format capability, and nothing here shows transfer to large models.</li>
+<li>Injection has a cost the headline does not show: at 5% the paper reports a small factual regression (-0.029), and perplexity rises by 4.7% at 12M and 16.4% at 34M (it improves slightly at 7M).</li>
+</ul>
+</section>
+<h2>Check it yourself</h2>
+<p class="meta">Time: the smoke test takes seconds; the paper reports 5 to 30 minutes per training run at 3M to 7M and about 9 hours at 64M on its hardware. Needs: Python with PyTorch.</p>
+<pre>git clone https://github.com/Brsanch/contrastive-pretraining &amp;&amp; cd contrastive-pretraining
+pip install -r requirements.txt
+pytest tests/test_smoke.py</pre>
+<p>The smoke test checks imports and guards only. The README lists the training and audit commands for a full reproduction.</p>
+<h2>Files</h2>
+<ul>
+<li><a href="https://github.com/Brsanch/contrastive-pretraining">Code and verification files (GitHub)</a></li>
+<li><a href="https://openreview.net/forum?id=UmEr7Yr9mt">Paper and decision (OpenReview)</a></li>
+</ul>
+<h2>How AI was used</h2>
+<p>AI involvement in the research and writing is disclosed in the paper&#x27;s AI involvement checklist.</p>
+<h2>Search terms</h2>
+<p class="terms">contrastive pretraining · small language models · sycophancy · bias evaluation · format generation · behavioral emergence · CAISc 2026</p>
+</main>
+<footer>Bryan Sanchez · Independent researcher · <a href="https://orcid.org/0009-0000-6080-5407">ORCID 0009-0000-6080-5407</a> · <a href="https://github.com/Brsanch">GitHub</a> · <a href="https://brsanch.github.io/results.json">results.json</a></footer>
+</body>
+</html>
