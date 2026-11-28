@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A non-GRS [[11,3,5]]_4 quantum MDS code, and which ququart quantum MDS codes exist among F_16-linear and F_4-linear codes — Bryan Sanchez</title>
+<meta name="description" content="An explicit [[11,3,5]]_4 quantum MDS code that is not of Reed–Solomon type, and a complete list of the ququart quantum MDS parameters with distance 5 to 9 and length 9 to 17 that occur among F_16-linear and F_4-linear codes.">
+<meta name="author" content="Bryan Sanchez">
+<link rel="canonical" href="https://brsanch.github.io/results/ququart-qmds-11-3-5/">
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5d5a55;--line:#dcd8cf;--accent:#1f5f8b;--code:#f1eee7;--ok:#2f6b3a;--warn:#8a5a12}
+@media (prefers-color-scheme: dark){:root{--bg:#161614;--fg:#ecebe6;--muted:#a5a199;--line:#34322e;--accent:#8fc1e3;--code:#22211e;--ok:#8fcf9a;--warn:#e0b467}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Iowan Old Style','Times New Roman',serif}
+main,header.site,footer{max-width:46rem;margin:0 auto;padding:0 16px}
+header.site{padding-top:28px;padding-bottom:8px;font:15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
+header.site a{color:var(--muted);text-decoration:none}
+h1{font-size:1.6rem;line-height:1.25;margin:.6em 0 .4em}
+h2{font:600 .82rem/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2.2em 0 .5em;border-top:1px solid var(--line);padding-top:1em}
+a{color:var(--accent)}
+p{margin:.6em 0}
+ul{padding-left:1.2em;margin:.4em 0}
+li{margin:.45em 0}
+.meta{font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
+.lede{font-size:1.1rem}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:.6em 0}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.entry{border-top:1px solid var(--line);padding:1.1em 0}
+.entry h3{font-size:1.12rem;line-height:1.3;margin:0 0 .25em}
+.entry h3 a{text-decoration:none}
+.entry p{margin:.25em 0}
+.yes h2{color:var(--ok)}.no h2{color:var(--warn)}
+.terms{font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted)}
+footer{margin-top:3em;padding-top:1em;padding-bottom:3em;border-top:1px solid var(--line);font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "A non-GRS [[11,3,5]]_4 quantum MDS code, and which ququart quantum MDS codes exist among F_16-linear and F_4-linear codes", "abstract": "There is an explicit Hermitian self-orthogonal [11,4,8]_16 MDS code that is not a generalized Reed–Solomon code. It gives a pure [[11,3,5]]_4 quantum MDS code. Its columns form the second of the three complete 11-arcs of PG(3,16) in Kéri's 2006 classification. This raises the [[11,3]]_4 entry of Grassl's code tables from distance 4 to the optimal distance 5. The codes [[11,2,5]]_4 and [[12,3,5]]_4 follow from it by the standard subcode and extension rules. No [[10,2,5]]_4 code exists among F_16-linear codes or among F_4-linear codes. Among F_16-linear and F_4-linear codes, all 29 Singleton-admissible ququart quantum MDS parameters with 5 <= d <= 9 and 9 <= n <= 17 are resolved: a code exists if and only if (n, k, d) is one of (9,1,5), (10,0,6), (11,3,5), (17,9,5).", "description": "An explicit [[11,3,5]]_4 quantum MDS code that is not of Reed–Solomon type, and a complete list of the ququart quantum MDS parameters with distance 5 to 9 and length 9 to 17 that occur among F_16-linear and F_4-linear codes.", "datePublished": "2026-11-27", "keywords": ["[[11,3,5]]_4", "[[10,2,5]]_4", "ququart quantum MDS code", "QMDS q=4", "non-GRS MDS code", "Hermitian self-orthogonal [11,4,8]_16", "complete 11-arc PG(3,16)", "AME(14,4)"], "url": "https://brsanch.github.io/results/ququart-qmds-11-3-5/", "creativeWorkStatus": "Manuscript not yet public. Not peer reviewed.", "author": {"@type": "Person", "name": "Bryan Sanchez", "identifier": "https://orcid.org/0009-0000-6080-5407"}, "codeRepository": "https://github.com/Brsanch/ququad-qmds-classification", "sameAs": "https://doi.org/10.5281/zenodo.24615741"}</script>
+</head>
+<body>
+<header class="site"><a href="https://brsanch.github.io/">Bryan Sanchez · verified results</a></header>
+<main>
+<h1>A non-GRS [[11,3,5]]_4 quantum MDS code, and which ququart quantum MDS codes exist among F_16-linear and F_4-linear codes</h1>
+<p class="meta">Quantum error correction · 2026-11-27 · Manuscript not yet public. Not peer reviewed.</p>
+<p class="lede">An explicit [[11,3,5]]_4 quantum MDS code that is not of Reed–Solomon type, and a complete list of the ququart quantum MDS parameters with distance 5 to 9 and length 9 to 17 that occur among F_16-linear and F_4-linear codes.</p>
+<h2>Result</h2>
+<ul>
+<li>There is an explicit Hermitian self-orthogonal [11,4,8]_16 MDS code that is not a generalized Reed–Solomon code. It gives a pure [[11,3,5]]_4 quantum MDS code. Its columns form the second of the three complete 11-arcs of PG(3,16) in Kéri&#x27;s 2006 classification.</li>
+<li>This raises the [[11,3]]_4 entry of Grassl&#x27;s code tables from distance 4 to the optimal distance 5. The codes [[11,2,5]]_4 and [[12,3,5]]_4 follow from it by the standard subcode and extension rules.</li>
+<li>No [[10,2,5]]_4 code exists among F_16-linear codes or among F_4-linear codes.</li>
+<li>Among F_16-linear and F_4-linear codes, all 29 Singleton-admissible ququart quantum MDS parameters with 5 &lt;= d &lt;= 9 and 9 &lt;= n &lt;= 17 are resolved: a code exists if and only if (n, k, d) is one of (9,1,5), (10,0,6), (11,3,5), (17,9,5).</li>
+</ul>
+<section class="yes"><h2>How it was checked</h2>
+<ul>
+<li>The explicit code is checked by standalone pure-Python verifiers with no dependencies: all 330 four-ququart submatrix ranks, the Schur-square dimension, and completeness of the 11-arc.</li>
+<li>F_16-linear nonexistence of [[10,2,5]]_4 is proved by SAT with 4 completeness formulas and 1,972 cubes, each checked by both lrat-check and the formally verified checker cake_lpr, and cross-checked by a brute-force pure-Python verifier.</li>
+<li>11 compact CNF+LRAT proofs are archived with SHA-256 digests and re-checked by lrat-check and cake_lpr.</li>
+</ul>
+</section>
+<section class="no"><h2>What is not machine-checked</h2>
+<ul>
+<li>The classification covers F_16-linear and F_4-linear codes only. Strictly F_2-additive codes (general stabilizer codes) remain open.</li>
+<li>The F_4-linear nonexistence of [[10,2,5]]_4 and the F_4-linear part of the classification rest on exhaustive C enumerations and nauty, with no proof certificates, and on the published classification of additive MDS codes by Ball, Gamboa and Lavrauw (2023). The arc classifications in PG(3,16) and PG(5,4) are also unverified C code.</li>
+<li>The large cube proofs are checked as they are generated and are not archived. The 1,972 cubes at m = 6 are checked by lrat-check and cake_lpr, with a SHA-256 manifest kept. The 19,530 second-level cubes at (m, k) = (8, 4) are checked by lrat-check only, which is an unverified C program.</li>
+<li>The reductions from the code-theoretic statements to the SAT formulas are argued in the manuscript, which is not yet public, and are not formalized.</li>
+</ul>
+</section>
+<h2>Check it yourself</h2>
+<p class="meta">Time: under 15 seconds for the steps below. Needs: stock Python 3; lrat-check and cake_lpr for the last command.</p>
+<pre>git clone https://github.com/Brsanch/ququad-qmds-classification &amp;&amp; cd ququad-qmds-classification
+python3 verifiers/verify_q4_constructions.py
+python3 scripts/verify_f16_direct.py
+python3 scripts/verify_keri_11arcs.py
+shasum -a 256 -c results/certificates/SHA256SUMS
+python3 scripts/verify_compact_lrat_bundle.py</pre>
+<p>The first three commands need nothing but Python.</p>
+<h2>Files</h2>
+<ul>
+<li><a href="https://github.com/Brsanch/ququad-qmds-classification">Code and verification files (GitHub)</a></li>
+<li>Archived snapshot (Zenodo): <a href="https://doi.org/10.5281/zenodo.24615741">doi:10.5281/zenodo.24615741</a></li>
+</ul>
+<h2>How AI was used</h2>
+<p>Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content.</p>
+<h2>Search terms</h2>
+<p class="terms">[[11,3,5]]_4 · [[10,2,5]]_4 · ququart quantum MDS code · QMDS q=4 · non-GRS MDS code · Hermitian self-orthogonal [11,4,8]_16 · complete 11-arc PG(3,16) · AME(14,4)</p>
+</main>
+<footer>Bryan Sanchez · Independent researcher · <a href="https://orcid.org/0009-0000-6080-5407">ORCID 0009-0000-6080-5407</a> · <a href="https://github.com/Brsanch">GitHub</a> · <a href="https://brsanch.github.io/results.json">results.json</a></footer>
+</body>
+</html>

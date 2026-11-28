@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certified optimal folds for 2D HP lattice protein benchmarks, including C*(S6) = 19 — Bryan Sanchez</title>
+<meta name="description" content="Machine-checkable optimality certificates for standard 2D hydrophobic–polar lattice folding benchmarks, and a proof that a 50-residue PP-prefix benchmark has optimum 19 contacts.">
+<meta name="author" content="Bryan Sanchez">
+<link rel="canonical" href="https://brsanch.github.io/results/hp-lattice-folding-certified-optimality/">
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5d5a55;--line:#dcd8cf;--accent:#1f5f8b;--code:#f1eee7;--ok:#2f6b3a;--warn:#8a5a12}
+@media (prefers-color-scheme: dark){:root{--bg:#161614;--fg:#ecebe6;--muted:#a5a199;--line:#34322e;--accent:#8fc1e3;--code:#22211e;--ok:#8fcf9a;--warn:#e0b467}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Iowan Old Style','Times New Roman',serif}
+main,header.site,footer{max-width:46rem;margin:0 auto;padding:0 16px}
+header.site{padding-top:28px;padding-bottom:8px;font:15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
+header.site a{color:var(--muted);text-decoration:none}
+h1{font-size:1.6rem;line-height:1.25;margin:.6em 0 .4em}
+h2{font:600 .82rem/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2.2em 0 .5em;border-top:1px solid var(--line);padding-top:1em}
+a{color:var(--accent)}
+p{margin:.6em 0}
+ul{padding-left:1.2em;margin:.4em 0}
+li{margin:.45em 0}
+.meta{font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
+.lede{font-size:1.1rem}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:.6em 0}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.entry{border-top:1px solid var(--line);padding:1.1em 0}
+.entry h3{font-size:1.12rem;line-height:1.3;margin:0 0 .25em}
+.entry h3 a{text-decoration:none}
+.entry p{margin:.25em 0}
+.yes h2{color:var(--ok)}.no h2{color:var(--warn)}
+.terms{font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted)}
+footer{margin-top:3em;padding-top:1em;padding-bottom:3em;border-top:1px solid var(--line);font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Certified optimal folds for 2D HP lattice protein benchmarks, including C*(S6) = 19", "abstract": "For the 50-residue PP-prefix sequence listed as S6, the maximum number of H–H contacts on the square lattice is C* = 19. Chen and Huang (2005, Table 1) listed this sequence with target energy -21, which is the optimum of the canonical HH-prefix sequence 2D50, not of this sequence. The optima S5 = 23, S7 = 36, S8 = 42 and S9 = 53 are proven on the whole lattice Z^2. These values were first established by Giaquinta and Pozzi (2013); this work adds independent certificates. An exact spanning-tree bound on the diameter of the hydrophobic core, valid over all of Z^2 and for disconnected cores, is what makes the S6 proof finite.", "description": "Machine-checkable optimality certificates for standard 2D hydrophobic–polar lattice folding benchmarks, and a proof that a 50-residue PP-prefix benchmark has optimum 19 contacts.", "datePublished": "2026-11-26", "keywords": ["2D HP model", "HP lattice protein folding", "optimal fold proof", "S6 50-mer", "2D50", "CP-SAT optimality", "DRAT certificate", "LRAT certificate", "Harary–Harborth bound"], "url": "https://brsanch.github.io/results/hp-lattice-folding-certified-optimality/", "creativeWorkStatus": "Preprint. Not peer reviewed.", "author": {"@type": "Person", "name": "Bryan Sanchez", "identifier": "https://orcid.org/0009-0000-6080-5407"}, "codeRepository": "https://github.com/Brsanch/hp-folding"}</script>
+</head>
+<body>
+<header class="site"><a href="https://brsanch.github.io/">Bryan Sanchez · verified results</a></header>
+<main>
+<h1>Certified optimal folds for 2D HP lattice protein benchmarks, including C*(S6) = 19</h1>
+<p class="meta">Combinatorial optimization · 2026-11-26 · Preprint. Not peer reviewed.</p>
+<p class="lede">Machine-checkable optimality certificates for standard 2D hydrophobic–polar lattice folding benchmarks, and a proof that a 50-residue PP-prefix benchmark has optimum 19 contacts.</p>
+<h2>Result</h2>
+<ul>
+<li>For the 50-residue PP-prefix sequence listed as S6, the maximum number of H–H contacts on the square lattice is C* = 19. Chen and Huang (2005, Table 1) listed this sequence with target energy -21, which is the optimum of the canonical HH-prefix sequence 2D50, not of this sequence.</li>
+<li>The optima S5 = 23, S7 = 36, S8 = 42 and S9 = 53 are proven on the whole lattice Z^2. These values were first established by Giaquinta and Pozzi (2013); this work adds independent certificates.</li>
+<li>An exact spanning-tree bound on the diameter of the hydrophobic core, valid over all of Z^2 and for disconnected cores, is what makes the S6 proof finite.</li>
+</ul>
+<section class="yes"><h2>How it was checked</h2>
+<ul>
+<li>S7 and S8 are proven with four independent solvers (OR-Tools CP-SAT, HiGHS, PicoSAT, Z3). Six archived DRAT proofs are checked by drat-trim and by a standalone pure-Python checker.</li>
+<li>S6 is proven by CP-SAT across 11 infeasible branches and independently by CaDiCaL with LRAT proofs checked by lrat-check.</li>
+<li>S5 and S9 follow from the analytic Harary–Harborth bound together with explicit folds that reach it.</li>
+<li>All listed folds are stored as coordinate files and checked by a small verifier.</li>
+</ul>
+</section>
+<section class="no"><h2>What is not machine-checked</h2>
+<ul>
+<li>drat-trim and lrat-check are unverified C programs. No formally verified proof checker was used for these certificates.</li>
+<li>The correctness of the encodings from the folding problem to the solver models is argued in the manuscript and is not formalized.</li>
+<li>For S7, the reduction from 147 candidate cores to 4 is done by an unverified Python enumerator; the DRAT proofs cover only those 4. The S6 diameter bound also relies on an unverified integer-partition check.</li>
+<li>The 11 LRAT proofs for S6 total about 65 GB and are regenerated on demand, not archived; their digests are recorded.</li>
+<li>S10 (100 residues) is not resolved: the known fold has 50 contacts and the bound is 56.</li>
+</ul>
+</section>
+<h2>Check it yourself</h2>
+<p class="meta">Time: about 2 seconds for the steps below; the full S6 proof takes about 18 minutes more. Needs: Python 3.10+; the [proofs] extra installs OR-Tools, HiGHS and pycosat.</p>
+<pre>git clone https://github.com/Brsanch/hp-folding &amp;&amp; cd hp-folding
+pip install -e &quot;.[proofs]&quot;
+PYTHONPATH=src python scripts/prove_optimality.py
+PYTHONPATH=src python scripts/verify_hp_highs.py
+PYTHONPATH=src python scripts/verify_hp_sat.py
+PYTHONPATH=src python scripts/verify_drat_certificates.py</pre>
+<p>The S6 proof is scripts/prove_s6_unconditional_z2.py; its LRAT pipeline is scripts/verify_s6_lrat.py.</p>
+<h2>Files</h2>
+<ul>
+<li><a href="https://github.com/Brsanch/hp-folding">Code and verification files (GitHub)</a></li>
+<li><a href="https://github.com/Brsanch/hp-folding/blob/main/paper/hp_folding_cpsat_optimality.pdf">Manuscript (PDF)</a></li>
+</ul>
+<h2>How AI was used</h2>
+<p>Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content.</p>
+<h2>Search terms</h2>
+<p class="terms">2D HP model · HP lattice protein folding · optimal fold proof · S6 50-mer · 2D50 · CP-SAT optimality · DRAT certificate · LRAT certificate · Harary–Harborth bound</p>
+</main>
+<footer>Bryan Sanchez · Independent researcher · <a href="https://orcid.org/0009-0000-6080-5407">ORCID 0009-0000-6080-5407</a> · <a href="https://github.com/Brsanch">GitHub</a> · <a href="https://brsanch.github.io/results.json">results.json</a></footer>
+</body>
+</html>

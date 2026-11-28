@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two singular self-similar families for the generalized Constantin–Lax–Majda model: exact conjugation and stability of the second family — Bryan Sanchez</title>
+<meta name="description" content="For the generalized Constantin–Lax–Majda equation with a &lt; 0, a second exact family of singular self-similar profiles that crosses the known family at a = -1, with a nonlinear stability result for the second family and a linear coercivity bound for the known one.">
+<meta name="author" content="Bryan Sanchez">
+<link rel="canonical" href="https://brsanch.github.io/results/gclm-singular-profile-stability/">
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5d5a55;--line:#dcd8cf;--accent:#1f5f8b;--code:#f1eee7;--ok:#2f6b3a;--warn:#8a5a12}
+@media (prefers-color-scheme: dark){:root{--bg:#161614;--fg:#ecebe6;--muted:#a5a199;--line:#34322e;--accent:#8fc1e3;--code:#22211e;--ok:#8fcf9a;--warn:#e0b467}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Iowan Old Style','Times New Roman',serif}
+main,header.site,footer{max-width:46rem;margin:0 auto;padding:0 16px}
+header.site{padding-top:28px;padding-bottom:8px;font:15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
+header.site a{color:var(--muted);text-decoration:none}
+h1{font-size:1.6rem;line-height:1.25;margin:.6em 0 .4em}
+h2{font:600 .82rem/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2.2em 0 .5em;border-top:1px solid var(--line);padding-top:1em}
+a{color:var(--accent)}
+p{margin:.6em 0}
+ul{padding-left:1.2em;margin:.4em 0}
+li{margin:.45em 0}
+.meta{font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
+.lede{font-size:1.1rem}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:.6em 0}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.entry{border-top:1px solid var(--line);padding:1.1em 0}
+.entry h3{font-size:1.12rem;line-height:1.3;margin:0 0 .25em}
+.entry h3 a{text-decoration:none}
+.entry p{margin:.25em 0}
+.yes h2{color:var(--ok)}.no h2{color:var(--warn)}
+.terms{font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted)}
+footer{margin-top:3em;padding-top:1em;padding-bottom:3em;border-top:1px solid var(--line);font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Two singular self-similar families for the generalized Constantin–Lax–Majda model: exact conjugation and stability of the second family", "abstract": "Besides the singular family of Huang, Tong and Wang (Branch I), the equation ω_t + a u ω_x = u_x ω, u_x = H(ω), has a second exact singular self-similar family with fixed exponent 1/2 (Branch II): Ω(X) = a^-1 (X - 1)^(-1/2) on X > 1. The two families intersect transcritically at a = -1 and exchange the explicit eigenvalues λ = -(1 + a) on Branch I and λ = 1 + a on Branch II, in the scalings and parameter ranges stated in the manuscript. For a in (-3, 0), in the edge-pinning scaling and on slit-plane Hardy spaces, the linearization about Branch II is conjugated exactly, by an explicit two-Gamma Mellin multiplier, to the transport–damping operator -2 ∂_z - e^(-z/2). For small perturbations that keep the edge exponent 1/2, the manuscript proves global existence and exponential stability in weighted Sobolev spaces for Branch II (a in [-2, 0)), including non-analytic data. It also proves a weighted H^1 coercivity bound for the edge-pinning linearization about Branch I (a in [-1, 0)).", "description": "For the generalized Constantin–Lax–Majda equation with a < 0, a second exact family of singular self-similar profiles that crosses the known family at a = -1, with a nonlinear stability result for the second family and a linear coercivity bound for the known one.", "datePublished": "2026-11-26", "keywords": ["generalized Constantin–Lax–Majda", "gCLM a < 0", "singular self-similar profile", "Mellin conjugation", "transcritical bifurcation a = -1", "nonlinear stability weighted Sobolev", "De Gregorio"], "url": "https://brsanch.github.io/results/gclm-singular-profile-stability/", "creativeWorkStatus": "Preprint. Not peer reviewed.", "author": {"@type": "Person", "name": "Bryan Sanchez", "identifier": "https://orcid.org/0009-0000-6080-5407"}, "codeRepository": "https://github.com/Brsanch/gclm-singular-stability"}</script>
+</head>
+<body>
+<header class="site"><a href="https://brsanch.github.io/">Bryan Sanchez · verified results</a></header>
+<main>
+<h1>Two singular self-similar families for the generalized Constantin–Lax–Majda model: exact conjugation and stability of the second family</h1>
+<p class="meta">Analysis of PDEs · 2026-11-26 · Preprint. Not peer reviewed.</p>
+<p class="lede">For the generalized Constantin–Lax–Majda equation with a &lt; 0, a second exact family of singular self-similar profiles that crosses the known family at a = -1, with a nonlinear stability result for the second family and a linear coercivity bound for the known one.</p>
+<h2>Result</h2>
+<ul>
+<li>Besides the singular family of Huang, Tong and Wang (Branch I), the equation ω_t + a u ω_x = u_x ω, u_x = H(ω), has a second exact singular self-similar family with fixed exponent 1/2 (Branch II): Ω(X) = a^-1 (X - 1)^(-1/2) on X &gt; 1.</li>
+<li>The two families intersect transcritically at a = -1 and exchange the explicit eigenvalues λ = -(1 + a) on Branch I and λ = 1 + a on Branch II, in the scalings and parameter ranges stated in the manuscript.</li>
+<li>For a in (-3, 0), in the edge-pinning scaling and on slit-plane Hardy spaces, the linearization about Branch II is conjugated exactly, by an explicit two-Gamma Mellin multiplier, to the transport–damping operator -2 ∂_z - e^(-z/2).</li>
+<li>For small perturbations that keep the edge exponent 1/2, the manuscript proves global existence and exponential stability in weighted Sobolev spaces for Branch II (a in [-2, 0)), including non-analytic data.</li>
+<li>It also proves a weighted H^1 coercivity bound for the edge-pinning linearization about Branch I (a in [-1, 0)).</li>
+</ul>
+<section class="yes"><h2>How it was checked</h2>
+<ul>
+<li>The seven polynomial inequalities behind the Branch II coercivity bounds are checked in exact rational arithmetic and in Lean 4. The other scalar algebraic identities and weight-splitting inequalities are checked in Lean 4.</li>
+<li>The Branch I coercivity bounds are checked numerically at sample values of a.</li>
+<li>Numerical scripts cross-check the steady profiles, the Mellin symbol, the stability spectra with mesh refinement, and the nonlinear dynamics.</li>
+</ul>
+</section>
+<section class="no"><h2>What is not machine-checked</h2>
+<ul>
+<li>This is an analytic paper. The PDE, Plancherel, semigroup and stability arguments are proved on paper in the manuscript and have not been machine-checked or refereed.</li>
+<li>Nonlinear stability of Branch I away from a = -1 is not proved and is left open.</li>
+<li>The numerical simulations illustrate the theorems; they are not part of any proof.</li>
+</ul>
+</section>
+<h2>Check it yourself</h2>
+<p class="meta">Time: not timed in the repository. Needs: Python 3.10+ with numpy and scipy.</p>
+<pre>git clone https://github.com/Brsanch/gclm-singular-stability &amp;&amp; cd gclm-singular-stability
+python3 validate/gclm_verify_singular_steady.py
+python3 validate/gclm_sobolev_closure.py</pre>
+<p>These check the exact profiles and the Branch II polynomial inequalities, and sample the Branch I bounds numerically. The README gives the Lean command for the scalar inequalities, which needs Lean 4.29 with Mathlib built. The proofs themselves have to be read.</p>
+<h2>Files</h2>
+<ul>
+<li><a href="https://github.com/Brsanch/gclm-singular-stability">Code and verification files (GitHub)</a></li>
+<li><a href="https://github.com/Brsanch/gclm-singular-stability/blob/main/paper/stability_spectra_singular_gclm.pdf">Manuscript (PDF)</a></li>
+</ul>
+<h2>How AI was used</h2>
+<p>Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content.</p>
+<h2>Search terms</h2>
+<p class="terms">generalized Constantin–Lax–Majda · gCLM a &lt; 0 · singular self-similar profile · Mellin conjugation · transcritical bifurcation a = -1 · nonlinear stability weighted Sobolev · De Gregorio</p>
+</main>
+<footer>Bryan Sanchez · Independent researcher · <a href="https://orcid.org/0009-0000-6080-5407">ORCID 0009-0000-6080-5407</a> · <a href="https://github.com/Brsanch">GitHub</a> · <a href="https://brsanch.github.io/results.json">results.json</a></footer>
+</body>
+</html>
