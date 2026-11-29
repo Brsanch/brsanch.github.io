@@ -8,6 +8,54 @@
   ],
   "results": [
     {
+      "slug": "symmetric-boolean-degree-n-minus-3",
+      "title": "Symmetric Boolean functions have degree at least n−3 for every 4 ≤ n ≤ 1650",
+      "field": "Boolean function complexity",
+      "date": "2026-11-29",
+      "status": "Computer-verified, not formally verified. Not peer reviewed.",
+      "short": "For every n from 4 to 1650, every nonconstant symmetric Boolean function on n variables has real degree at least n−3, the bound conjectured by von zur Gathen and Roche. This range is smaller than Sun and Wang's 2026 computer search (n ≤ 8192); the release provides public certificates that can be re-checked.",
+      "statements": [
+        "For 4 ≤ n ≤ 1650, every nonconstant f: {0,1}^n → {0,1} that depends only on the Hamming weight has real multilinear degree at least n − 3.",
+        "Equivalently, for F: {0,…,n} → {0,1}, the finite differences c_k = Σ_j (−1)^(k−j) C(k,j) F(j) for k = n−3, …, n all vanish only when F is constant."
+      ],
+      "search_terms": [
+        "von zur Gathen-Roche conjecture",
+        "symmetric Boolean function degree",
+        "degree n-3",
+        "polynomials with two values",
+        "degree deficit",
+        "Lucas theorem",
+        "certificates"
+      ],
+      "verified": [
+        "n = 4 to 7: all 2^(n+1) weight profiles are enumerated with exact integer arithmetic.",
+        "n = 8 to 1650 (1643 values): each certificate lists primes p ≤ n; a separately written checker recomputes the binomial coefficients mod p, the positions each congruence involves, and every surviving partial assignment, then decides the survivors with exact integers. All 1643 pass, and re-running the solver reproduces every certificate.",
+        "The checker rejects composite or out-of-range moduli, a certificate whose n differs from its file name, any d other than 4, and certificates with altered counts or candidates (10 adversarial cases in the repository)."
+      ],
+      "not_verified": [
+        "No proof assistant checks any step. The claim rests on the Python checker, Python's integers and numpy.",
+        "The checker is separate code from the solver but was written by the same author with AI assistance; it is not an independent party's check.",
+        "Nothing is claimed for n > 1650. The range ends there because the method's cost grows with prime gaps, not because anything fails."
+      ],
+      "check": {
+        "time": "about 10 CPU-minutes for the default sample; about 12 CPU-hours to replay every certificate",
+        "needs": "Python 3.10 or later with numpy; GCC or Clang to rebuild the solver",
+        "commands": [
+          "git clone https://github.com/Brsanch/symmetric-boolean-degree-certificates && cd symmetric-boolean-degree-certificates",
+          "sh scripts/build.sh",
+          "python3 scripts/verify.py"
+        ],
+        "note": "verify.py checks every certificate's hash and re-checks a sample; add --full to replay all of them, or --no-regenerate to skip the C solver."
+      },
+      "links": {
+        "repo": "https://github.com/Brsanch/symmetric-boolean-degree-certificates",
+        "doi": "10.5281/zenodo.24662790",
+        "doi_label": "Code and certificates (Zenodo)"
+      },
+      "url": "https://brsanch.github.io/results/symmetric-boolean-degree-n-minus-3/",
+      "ai_statement": "Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content."
+    },
+    {
       "slug": "hqsw-halfplane-profile-enclosure",
       "title": "Computer-assisted enclosure and weighted-L² spectral stability of a half-plane 1D-gSQG self-similar profile at α = 1/4, with a small parameter box",
       "field": "Analysis of PDEs",
