@@ -8,6 +8,107 @@
   ],
   "results": [
     {
+      "slug": "hqsw-halfplane-profile-enclosure",
+      "title": "Computer-assisted enclosure and weighted-L² spectral stability of a half-plane 1D-gSQG self-similar profile at α = 1/4, with a small parameter box",
+      "field": "Analysis of PDEs",
+      "date": "2026-11-28",
+      "status": "Preprint. Not peer reviewed.",
+      "short": "A computer-assisted proof encloses a unique odd smooth self-similar profile of half-plane 1D generalized SQG at α = 1/4, together with a small nearby parameter box and a weighted-L² spectral-stability result. Existence of profiles for every α in (0, 1/2) is due to Hou, Qin, Sire and Wu.",
+      "statements": [
+        "At α = 1/4, a five-panel Newton–Kantorovich radii-polynomial argument in 60-digit interval arithmetic encloses a unique odd smooth self-similar profile in an unweighted ℓ¹ ball of radius 1.2 × 10^{-12} (the certificate allows radii in [1.2 × 10^{-12}, 1.8 × 10^{-9}]), and gives 12-digit enclosures of the decay exponent p and the scaling rates. Existence of self-similar profiles for every α in (0, 1/2) is due to Hou, Qin, Sire and Wu (arXiv:2603.11301); this work does not show that the enclosed profile is the one constructed there.",
+        "The same framework gives a profile enclosure that is uniform on the parameter box α ∈ [0.24994999, 0.24995001], which lies near α = 1/4 but does not contain it.",
+        "In the weighted space L²((0, ∞), (1+x²)^{31/25} dx), a Fredholm–Schur computer-assisted argument shows continuum spectral stability of the enclosed profile (Morse index zero modulo {0, 1})."
+      ],
+      "search_terms": [
+        "1D generalized SQG",
+        "half-plane",
+        "self-similar blowup",
+        "computer-assisted proof",
+        "radii-polynomial method",
+        "weighted L² spectral stability",
+        "Morse index",
+        "interval arithmetic",
+        "α = 1/4"
+      ],
+      "verified": [
+        "The profile, parameter-box, coupled Galerkin, and continuum Morse-index certificates in certs/ are re-checked by the repository's verification scripts, including bash scripts/gate.sh (SHA-256 provenance, interval checks, and winding-number checks).",
+        "Supporting algebraic inequalities are checked in Lean 4: radii-polynomial convexity and related identities in the HqswHalfplaneCap modules, and 35 theorems in the pure Lean tail_lemma package that depend only on the empty axiom list or on propext."
+      ],
+      "not_verified": [
+        "The computer-assisted proofs themselves are not formalized in Lean.",
+        "Some auxiliary bounds remain floating-point, as documented in the manuscript: smooth-kernel Hilbert–Schmidt and Schur norms on a 900-point float64 grid with a 1.05 margin, Bernstein kernel and Volterra magnitude prefactors, profile-perturbation constant envelopes, and fallback scipy.linalg.svd spectral norms.",
+        "The enclosed α = 1/4 profile is not identified with the profile constructed by Hou, Qin, Sire and Wu."
+      ],
+      "check": {
+        "time": "the repository presents bash scripts/gate.sh as the fast deterministic verification gate; wall time was not re-measured for this page",
+        "needs": "Python 3.11+ with numpy, scipy and mpmath",
+        "commands": [
+          "git clone https://github.com/Brsanch/hqsw-halfplane-cap && cd hqsw-halfplane-cap",
+          "bash scripts/gate.sh"
+        ],
+        "note": "This re-checks archived certificates. The README lists the commands that regenerate the continuum Morse-index certificate and that build the Lean modules."
+      },
+      "links": {
+        "repo": "https://github.com/Brsanch/hqsw-halfplane-cap",
+        "paper": "https://github.com/Brsanch/hqsw-halfplane-cap/blob/main/paper/hqsw_halfplane_a025_cap.pdf",
+        "paper_label": "Manuscript (PDF)",
+        "doi": "10.5281/zenodo.24634322",
+        "doi_label": "Archived snapshot (Zenodo)",
+        "citation_pdf_url": "https://raw.githubusercontent.com/Brsanch/hqsw-halfplane-cap/main/paper/hqsw_halfplane_a025_cap.pdf"
+      },
+      "url": "https://brsanch.github.io/results/hqsw-halfplane-profile-enclosure/",
+      "ai_statement": "Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content."
+    },
+    {
+      "slug": "houluo-singular-profile-stability",
+      "title": "Linear spectral theory and conditional nonlinear stability of the singular self-similar profile of the 1D Hou–Luo model",
+      "field": "Analysis of PDEs",
+      "date": "2026-11-28",
+      "status": "Preprint. Not peer reviewed.",
+      "short": "The Chen–Huang–Li singular self-similar profile of the 1D Hou–Luo model has an explicit linear conjugation to a transport–damping operator, and is nonlinearly stable in a restricted class of perturbations.",
+      "statements": [
+        "Chen, Huang and Li (arXiv:2604.01868) found numerically the singular self-similar profile Ω̄(X) = (X−1)^{-1/2} 1_{X>1}, Θ̄ = (π/2) 1_{X>1}, (c_l, c_ω) = (2, −1), and conjectured that it is asymptotically stable.",
+        "In the edge variable z = ln(X−1), on the weighted spaces L²_σ(ℝ) for 0 < σ < 1/2, and in the gauge c_l = −U(1), c_ω = −c_l/2, the linearization is conjugated by a Mellin multiplier to the transport–damping operator −2∂_z − e^{−z/2}. It generates a C₀-semigroup of norm C_*(σ) e^{−2στ}, with spectrum {Re λ ≤ −2σ} and no eigenvalues; C_*(σ) = 1 when σ ≤ 1/4. This linear theory is gauge-dependent: in a different gauge the linearized operator has, in the sense of distributions, L²_σ eigenfunctions for every Re λ > −2σ.",
+        "Nonlinear small-data stability is proved only in a restricted class: perturbations of the (X−1)^{-1/2} amplitude only, with Θ held at its profile value (the pure-step class), the support edge pinned at X = 1, the gauge above, small data in H¹_{1/4} ∩ H^{5/4}_{5/8}, and one real condition a(G₀) = 0. Under these conditions there is a global solution, unique among finite-dissipation solutions, with no point-mass defect at the edge, and with decay e^{−2στ} by transport toward X → ∞ rather than by damping."
+      ],
+      "search_terms": [
+        "Hou–Luo model",
+        "singular self-similar blowup",
+        "Mellin transform",
+        "linearization spectrum",
+        "dynamic rescaling",
+        "Chen–Huang–Li profile",
+        "conditional nonlinear stability"
+      ],
+      "verified": [
+        "Lean 4.29.0 modules (Profile, ConjugationSymbol, PhaseWeights; 54 declarations, no sorry and no custom axioms) check scalar and complex identities used in the proofs: the symbol identity, the semigroup law of the explicit flow, sign facts, and pointwise weight inequalities. Every declaration depends only on propext, Classical.choice and Quot.sound.",
+        "SHA-256 checksums of the public tree can be re-checked from SHA256SUMS."
+      ],
+      "not_verified": [
+        "No theorem of the paper is formalized in Lean.",
+        "Perturbations of Θ or of the support, smooth initial data (the full conjecture), and reconstruction in the original variables are not proved.",
+        "The floating-point spectral computations in the paper are supporting evidence only."
+      ],
+      "check": {
+        "time": "the checksum step is immediate; the Lean build time depends on whether Mathlib is already cached, and was not re-measured for this page",
+        "needs": "Lean 4.29.0 and Mathlib v4.29.0 (via lake); shasum or sha256sum",
+        "commands": [
+          "git clone https://github.com/Brsanch/singular-blowup-1d && cd singular-blowup-1d",
+          "shasum -a 256 -c SHA256SUMS",
+          "cd lean && lake build && lake env lean AxiomAudit.lean"
+        ],
+        "note": "The Lean commands check identities used in the proofs; they do not formalize the theorems. The README lists the Python numerics scripts, which are floating-point supporting evidence only."
+      },
+      "links": {
+        "repo": "https://github.com/Brsanch/singular-blowup-1d",
+        "paper": "https://github.com/Brsanch/singular-blowup-1d/blob/main/paper/stability_spectra_singular_houluo.pdf",
+        "paper_label": "Manuscript (PDF)",
+        "citation_pdf_url": "https://raw.githubusercontent.com/Brsanch/singular-blowup-1d/main/paper/stability_spectra_singular_houluo.pdf"
+      },
+      "url": "https://brsanch.github.io/results/houluo-singular-profile-stability/",
+      "ai_statement": "Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content."
+    },
+    {
       "slug": "stabilizer-ame-15-3-nonexistence",
       "title": "No stabilizer AME(15,3) state exists; no [[11,2,5]]_3 stabilizer code; two [[15,0,7]]_3 graph states",
       "field": "Quantum error correction",
@@ -57,7 +158,8 @@
         "paper": "https://doi.org/10.5281/zenodo.24603361",
         "paper_label": "Preprint (Zenodo)",
         "doi": "10.5281/zenodo.24600109",
-        "doi_label": "Code and certificates (Zenodo)"
+        "doi_label": "Code and certificates (Zenodo)",
+        "citation_pdf_url": "https://zenodo.org/records/24603361/files/qutrit_stabilizer_bounds_ame.pdf"
       },
       "url": "https://brsanch.github.io/results/stabilizer-ame-15-3-nonexistence/",
       "ai_statement": "Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content."
@@ -114,7 +216,8 @@
         "doi": "10.5281/zenodo.24615741",
         "doi_label": "Archived snapshot (Zenodo)",
         "paper": "https://github.com/Brsanch/ququad-qmds-classification/blob/main/paper/ququad_qmds_classification.pdf",
-        "paper_label": "Manuscript (PDF)"
+        "paper_label": "Manuscript (PDF)",
+        "citation_pdf_url": "https://raw.githubusercontent.com/Brsanch/ququad-qmds-classification/main/paper/ququad_qmds_classification.pdf"
       },
       "url": "https://brsanch.github.io/results/ququart-qmds-11-3-5/",
       "ai_statement": "Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content."
@@ -169,7 +272,10 @@
       "links": {
         "repo": "https://github.com/Brsanch/hadamard-maxdet",
         "paper": "https://github.com/Brsanch/hadamard-maxdet/blob/main/paper/hadamard_maxdet_algebraic_spectral.pdf",
-        "paper_label": "Manuscript (PDF)"
+        "paper_label": "Manuscript (PDF)",
+        "citation_pdf_url": "https://raw.githubusercontent.com/Brsanch/hadamard-maxdet/main/paper/hadamard_maxdet_algebraic_spectral.pdf",
+        "doi": "10.5281/zenodo.24655333",
+        "doi_label": "Preprint (Zenodo)"
       },
       "url": "https://brsanch.github.io/results/hadamard-maximal-determinant-d34/",
       "ai_statement": "Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content."
@@ -226,7 +332,8 @@
       "links": {
         "repo": "https://github.com/Brsanch/hp-folding",
         "paper": "https://github.com/Brsanch/hp-folding/blob/main/paper/hp_folding_cpsat_optimality.pdf",
-        "paper_label": "Manuscript (PDF)"
+        "paper_label": "Manuscript (PDF)",
+        "citation_pdf_url": "https://raw.githubusercontent.com/Brsanch/hp-folding/main/paper/hp_folding_cpsat_optimality.pdf"
       },
       "url": "https://brsanch.github.io/results/hp-lattice-folding-certified-optimality/",
       "ai_statement": "Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content."
@@ -277,7 +384,8 @@
       "links": {
         "repo": "https://github.com/Brsanch/sqg-selfsimilar-cap",
         "paper": "https://github.com/Brsanch/sqg-selfsimilar-cap/blob/main/paper/sqg_selfsimilar_cap_and_compactification.pdf",
-        "paper_label": "Manuscript (PDF)"
+        "paper_label": "Manuscript (PDF)",
+        "citation_pdf_url": "https://raw.githubusercontent.com/Brsanch/sqg-selfsimilar-cap/main/paper/sqg_selfsimilar_cap_and_compactification.pdf"
       },
       "url": "https://brsanch.github.io/results/gsqg-critical-profile-enclosure/",
       "ai_statement": "Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content."
@@ -380,7 +488,10 @@
       "links": {
         "repo": "https://github.com/Brsanch/contrastive-pretraining",
         "paper": "https://openreview.net/forum?id=UmEr7Yr9mt",
-        "paper_label": "Paper and decision (OpenReview)"
+        "paper_label": "Paper and decision (OpenReview)",
+        "citation_pdf_url": "https://zenodo.org/records/24634934/files/contrastive_pretraining.pdf",
+        "doi": "10.5281/zenodo.24634934",
+        "doi_label": "Camera-ready paper (Zenodo)"
       },
       "ai_statement": "AI involvement in the research and writing is disclosed in the paper's AI involvement checklist.",
       "url": "https://brsanch.github.io/results/contrastive-pretraining-format-generation/"

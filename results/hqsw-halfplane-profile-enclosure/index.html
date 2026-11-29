@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer-assisted enclosure and weighted-L² spectral stability of a half-plane 1D-gSQG self-similar profile at α = 1/4, with a small parameter box — Bryan Sanchez</title>
+<meta name="description" content="A computer-assisted proof encloses a unique odd smooth self-similar profile of half-plane 1D generalized SQG at α = 1/4, together with a small nearby parameter box and a weighted-L² spectral-stability result. Existence of profiles for every α in (0, 1/2) is due to Hou, Qin, Sire and Wu.">
+<meta name="author" content="Bryan Sanchez">
+<link rel="canonical" href="https://brsanch.github.io/results/hqsw-halfplane-profile-enclosure/">
+<meta property="og:title" content="Computer-assisted enclosure and weighted-L² spectral stability of a half-plane 1D-gSQG self-similar profile at α = 1/4, with a small parameter box">
+<meta property="og:description" content="A computer-assisted proof encloses a unique odd smooth self-similar profile of half-plane 1D generalized SQG at α = 1/4, together with a small nearby parameter box and a weighted-L² spectral-stability result. Existence of profiles for every α in (0, 1/2) is due to Hou, Qin, Sire and Wu.">
+<meta property="og:url" content="https://brsanch.github.io/results/hqsw-halfplane-profile-enclosure/">
+<meta property="og:type" content="article">
+<meta name="citation_title" content="Computer-assisted enclosure and weighted-L² spectral stability of a half-plane 1D-gSQG self-similar profile at α = 1/4, with a small parameter box">
+<meta name="citation_author" content="Sanchez, Bryan">
+<meta name="citation_publication_date" content="2026/11/28">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/Brsanch/hqsw-halfplane-cap/main/paper/hqsw_halfplane_a025_cap.pdf">
+<meta name="citation_doi" content="10.5281/zenodo.24634322">
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5d5a55;--line:#dcd8cf;--accent:#1f5f8b;--code:#f1eee7;--ok:#2f6b3a;--warn:#8a5a12}
+@media (prefers-color-scheme: dark){:root{--bg:#161614;--fg:#ecebe6;--muted:#a5a199;--line:#34322e;--accent:#8fc1e3;--code:#22211e;--ok:#8fcf9a;--warn:#e0b467}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Iowan Old Style','Times New Roman',serif}
+main,header.site,footer{max-width:46rem;margin:0 auto;padding:0 16px}
+header.site{padding-top:28px;padding-bottom:8px;font:15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
+header.site a{color:var(--muted);text-decoration:none}
+h1{font-size:1.6rem;line-height:1.25;margin:.6em 0 .4em}
+h2{font:600 .82rem/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2.2em 0 .5em;border-top:1px solid var(--line);padding-top:1em}
+a{color:var(--accent)}
+p{margin:.6em 0}
+ul{padding-left:1.2em;margin:.4em 0}
+li{margin:.45em 0}
+.meta{font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
+.lede{font-size:1.1rem}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:.6em 0}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.entry{border-top:1px solid var(--line);padding:1.1em 0}
+.entry h3{font-size:1.12rem;line-height:1.3;margin:0 0 .25em}
+.entry h3 a{text-decoration:none}
+.entry p{margin:.25em 0}
+.yes h2{color:var(--ok)}.no h2{color:var(--warn)}
+.terms{font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted)}
+footer{margin-top:3em;padding-top:1em;padding-bottom:3em;border-top:1px solid var(--line);font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Computer-assisted enclosure and weighted-L² spectral stability of a half-plane 1D-gSQG self-similar profile at α = 1/4, with a small parameter box", "abstract": "At α = 1/4, a five-panel Newton–Kantorovich radii-polynomial argument in 60-digit interval arithmetic encloses a unique odd smooth self-similar profile in an unweighted ℓ¹ ball of radius 1.2 × 10^{-12} (the certificate allows radii in [1.2 × 10^{-12}, 1.8 × 10^{-9}]), and gives 12-digit enclosures of the decay exponent p and the scaling rates. Existence of self-similar profiles for every α in (0, 1/2) is due to Hou, Qin, Sire and Wu (arXiv:2603.11301); this work does not show that the enclosed profile is the one constructed there. The same framework gives a profile enclosure that is uniform on the parameter box α ∈ [0.24994999, 0.24995001], which lies near α = 1/4 but does not contain it. In the weighted space L²((0, ∞), (1+x²)^{31/25} dx), a Fredholm–Schur computer-assisted argument shows continuum spectral stability of the enclosed profile (Morse index zero modulo {0, 1}).", "description": "A computer-assisted proof encloses a unique odd smooth self-similar profile of half-plane 1D generalized SQG at α = 1/4, together with a small nearby parameter box and a weighted-L² spectral-stability result. Existence of profiles for every α in (0, 1/2) is due to Hou, Qin, Sire and Wu.", "datePublished": "2026-11-28", "keywords": ["1D generalized SQG", "half-plane", "self-similar blowup", "computer-assisted proof", "radii-polynomial method", "weighted L² spectral stability", "Morse index", "interval arithmetic", "α = 1/4"], "url": "https://brsanch.github.io/results/hqsw-halfplane-profile-enclosure/", "creativeWorkStatus": "Preprint. Not peer reviewed.", "author": {"@type": "Person", "name": "Bryan Sanchez", "identifier": "https://orcid.org/0009-0000-6080-5407"}, "codeRepository": "https://github.com/Brsanch/hqsw-halfplane-cap", "sameAs": "https://doi.org/10.5281/zenodo.24634322"}</script>
+</head>
+<body>
+<header class="site"><a href="https://brsanch.github.io/">Bryan Sanchez · verified results</a></header>
+<main>
+<h1>Computer-assisted enclosure and weighted-L² spectral stability of a half-plane 1D-gSQG self-similar profile at α = 1/4, with a small parameter box</h1>
+<p class="meta">Analysis of PDEs · 2026-11-28 · Preprint. Not peer reviewed.</p>
+<p class="lede">A computer-assisted proof encloses a unique odd smooth self-similar profile of half-plane 1D generalized SQG at α = 1/4, together with a small nearby parameter box and a weighted-L² spectral-stability result. Existence of profiles for every α in (0, 1/2) is due to Hou, Qin, Sire and Wu.</p>
+<h2>Result</h2>
+<ul>
+<li>At α = 1/4, a five-panel Newton–Kantorovich radii-polynomial argument in 60-digit interval arithmetic encloses a unique odd smooth self-similar profile in an unweighted ℓ¹ ball of radius 1.2 × 10^{-12} (the certificate allows radii in [1.2 × 10^{-12}, 1.8 × 10^{-9}]), and gives 12-digit enclosures of the decay exponent p and the scaling rates. Existence of self-similar profiles for every α in (0, 1/2) is due to Hou, Qin, Sire and Wu (arXiv:2603.11301); this work does not show that the enclosed profile is the one constructed there.</li>
+<li>The same framework gives a profile enclosure that is uniform on the parameter box α ∈ [0.24994999, 0.24995001], which lies near α = 1/4 but does not contain it.</li>
+<li>In the weighted space L²((0, ∞), (1+x²)^{31/25} dx), a Fredholm–Schur computer-assisted argument shows continuum spectral stability of the enclosed profile (Morse index zero modulo {0, 1}).</li>
+</ul>
+<section class="yes"><h2>How it was checked</h2>
+<ul>
+<li>The profile, parameter-box, coupled Galerkin, and continuum Morse-index certificates in certs/ are re-checked by the repository&#x27;s verification scripts, including bash scripts/gate.sh (SHA-256 provenance, interval checks, and winding-number checks).</li>
+<li>Supporting algebraic inequalities are checked in Lean 4: radii-polynomial convexity and related identities in the HqswHalfplaneCap modules, and 35 theorems in the pure Lean tail_lemma package that depend only on the empty axiom list or on propext.</li>
+</ul>
+</section>
+<section class="no"><h2>What is not machine-checked</h2>
+<ul>
+<li>The computer-assisted proofs themselves are not formalized in Lean.</li>
+<li>Some auxiliary bounds remain floating-point, as documented in the manuscript: smooth-kernel Hilbert–Schmidt and Schur norms on a 900-point float64 grid with a 1.05 margin, Bernstein kernel and Volterra magnitude prefactors, profile-perturbation constant envelopes, and fallback scipy.linalg.svd spectral norms.</li>
+<li>The enclosed α = 1/4 profile is not identified with the profile constructed by Hou, Qin, Sire and Wu.</li>
+</ul>
+</section>
+<h2>Check it yourself</h2>
+<p class="meta">Time: the repository presents bash scripts/gate.sh as the fast deterministic verification gate; wall time was not re-measured for this page. Needs: Python 3.11+ with numpy, scipy and mpmath.</p>
+<pre>git clone https://github.com/Brsanch/hqsw-halfplane-cap &amp;&amp; cd hqsw-halfplane-cap
+bash scripts/gate.sh</pre>
+<p>This re-checks archived certificates. The README lists the commands that regenerate the continuum Morse-index certificate and that build the Lean modules.</p>
+<h2>Files</h2>
+<ul>
+<li><a href="https://github.com/Brsanch/hqsw-halfplane-cap">Code and verification files (GitHub)</a></li>
+<li><a href="https://github.com/Brsanch/hqsw-halfplane-cap/blob/main/paper/hqsw_halfplane_a025_cap.pdf">Manuscript (PDF)</a></li>
+<li>Archived snapshot (Zenodo): <a href="https://doi.org/10.5281/zenodo.24634322">doi:10.5281/zenodo.24634322</a></li>
+</ul>
+<h2>How AI was used</h2>
+<p>Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content.</p>
+<h2>Search terms</h2>
+<p class="terms">1D generalized SQG · half-plane · self-similar blowup · computer-assisted proof · radii-polynomial method · weighted L² spectral stability · Morse index · interval arithmetic · α = 1/4</p>
+</main>
+<footer>Bryan Sanchez · Independent researcher · <a href="https://orcid.org/0009-0000-6080-5407">ORCID 0009-0000-6080-5407</a> · <a href="https://github.com/Brsanch">GitHub</a> · <a href="https://brsanch.github.io/results.json">results.json</a></footer>
+</body>
+</html>

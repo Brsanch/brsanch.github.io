@@ -48,10 +48,63 @@ def e(text: str) -> str:
     return html.escape(text, quote=True)
 
 
-def page(title: str, description: str, canonical: str, body: str, jsonld: dict | None = None) -> str:
+def jsonld_script(obj: dict | list) -> str:
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+
+
+def citation_doi(r: dict) -> str | None:
+    """Paper DOI for Highwire and ScholarlyArticle sameAs. Prefer an explicit
+    citation_doi, then a doi.org paper link, then links.doi."""
+    links = r.get("links") or {}
+    if links.get("citation_doi"):
+        return links["citation_doi"]
+    paper = links.get("paper") or ""
+    prefix = "https://doi.org/"
+    if paper.startswith(prefix):
+        return paper[len(prefix):]
+    return links.get("doi")
+
+
+def citation_pdf_url(r: dict) -> str | None:
+    """Only a URL that was checked to return a PDF (see links.citation_pdf_url)."""
+    return (r.get("links") or {}).get("citation_pdf_url")
+
+
+def page(
+    title: str,
+    description: str,
+    canonical: str,
+    body: str,
+    jsonld: dict | list | None = None,
+    *,
+    citation_title: str | None = None,
+    publication_date: str | None = None,
+    pdf_url: str | None = None,
+    doi: str | None = None,
+    og_type: str = "article",
+) -> str:
+    extra = []
+    extra.append(f'<meta property="og:title" content="{e(citation_title or title)}">')
+    extra.append(f'<meta property="og:description" content="{e(description)}">')
+    extra.append(f'<meta property="og:url" content="{e(canonical)}">')
+    extra.append(f'<meta property="og:type" content="{e(og_type)}">')
+    if citation_title and publication_date:
+        # Highwire: author is always "Sanchez, Bryan"; date as YYYY/MM/DD.
+        hw_date = publication_date.replace("-", "/")
+        extra.append(f'<meta name="citation_title" content="{e(citation_title)}">')
+        extra.append('<meta name="citation_author" content="Sanchez, Bryan">')
+        extra.append(f'<meta name="citation_publication_date" content="{e(hw_date)}">')
+        if pdf_url:
+            extra.append(f'<meta name="citation_pdf_url" content="{e(pdf_url)}">')
+        if doi:
+            extra.append(f'<meta name="citation_doi" content="{e(doi)}">')
     ld = ""
     if jsonld is not None:
-        ld = '<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+        if isinstance(jsonld, list):
+            ld = "".join(jsonld_script(item) for item in jsonld)
+        else:
+            ld = jsonld_script(jsonld)
+    metas = "\n".join(extra) + "\n"
     return (
         "<!doctype html>\n"
         '<html lang="en">\n<head>\n'
@@ -61,6 +114,7 @@ def page(title: str, description: str, canonical: str, body: str, jsonld: dict |
         f'<meta name="description" content="{e(description)}">\n'
         f'<meta name="author" content="{e(SITE["author"])}">\n'
         f'<link rel="canonical" href="{e(canonical)}">\n'
+        f"{metas}"
         f"<style>{CSS}</style>\n{ld}"
         "</head>\n<body>\n"
         f'<header class="site"><a href="{BASE}/">{e(SITE["author"])} · verified results</a></header>\n'
@@ -126,9 +180,22 @@ def render_result(r: dict) -> str:
         },
         "codeRepository": links["repo"],
     }
-    if "doi" in links:
-        jsonld["sameAs"] = f"https://doi.org/{links['doi']}"
-    return page(f"{r['title']} — {SITE['author']}", r["short"], result_url(r), body, jsonld)
+    doi = citation_doi(r)
+    pdf = citation_pdf_url(r)
+    if doi:
+        jsonld["sameAs"] = f"https://doi.org/{doi}"
+    return page(
+        f"{r['title']} — {SITE['author']}",
+        r["short"],
+        result_url(r),
+        body,
+        jsonld,
+        citation_title=r["title"],
+        publication_date=r["date"],
+        pdf_url=pdf,
+        doi=doi,
+        og_type="article",
+    )
 
 
 def render_index() -> str:
@@ -148,7 +215,19 @@ def render_index() -> str:
         + entries
     )
     description = "Mathematical and computational results by Bryan Sanchez, each with how it was checked and how to check it yourself."
-    return page(SITE["title"], description, f"{BASE}/", body)
+    person = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": SITE["author"],
+        "url": f"{BASE}/",
+        "identifier": f"https://orcid.org/{SITE['orcid']}",
+        "sameAs": [
+            f"https://orcid.org/{SITE['orcid']}",
+            SITE["github"],
+            "https://x.com/Branchez7",
+        ],
+    }
+    return page(SITE["title"], description, f"{BASE}/", body, person, og_type="website")
 
 
 def render_llms() -> str:
