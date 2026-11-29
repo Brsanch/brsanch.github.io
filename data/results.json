@@ -58,9 +58,10 @@
         "repo": "https://github.com/Brsanch/hqsw-halfplane-cap",
         "paper": "https://github.com/Brsanch/hqsw-halfplane-cap/blob/main/paper/hqsw_halfplane_a025_cap.pdf",
         "paper_label": "Manuscript (PDF)",
-        "doi": "10.5281/zenodo.24634322",
-        "doi_label": "Archived snapshot (Zenodo)",
-        "citation_pdf_url": "https://raw.githubusercontent.com/Brsanch/hqsw-halfplane-cap/main/paper/hqsw_halfplane_a025_cap.pdf"
+        "doi": "10.5281/zenodo.24661925",
+        "doi_label": "Preprint (Zenodo)",
+        "citation_pdf_url": "https://zenodo.org/records/24661925/files/hqsw_halfplane_a025_cap.pdf",
+        "citation_doi": "10.5281/zenodo.24661925"
       }
     },
     {
@@ -107,7 +108,10 @@
         "repo": "https://github.com/Brsanch/singular-blowup-1d",
         "paper": "https://github.com/Brsanch/singular-blowup-1d/blob/main/paper/stability_spectra_singular_houluo.pdf",
         "paper_label": "Manuscript (PDF)",
-        "citation_pdf_url": "https://raw.githubusercontent.com/Brsanch/singular-blowup-1d/main/paper/stability_spectra_singular_houluo.pdf"
+        "citation_pdf_url": "https://zenodo.org/records/24661946/files/stability_spectra_singular_houluo.pdf",
+        "citation_doi": "10.5281/zenodo.24661946",
+        "doi": "10.5281/zenodo.24661946",
+        "doi_label": "Preprint (Zenodo)"
       }
     },
     {
@@ -213,11 +217,12 @@
       },
       "links": {
         "repo": "https://github.com/Brsanch/ququad-qmds-classification",
-        "doi": "10.5281/zenodo.24615741",
-        "doi_label": "Archived snapshot (Zenodo)",
+        "doi": "10.5281/zenodo.24661929",
+        "doi_label": "Preprint (Zenodo)",
         "paper": "https://github.com/Brsanch/ququad-qmds-classification/blob/main/paper/ququad_qmds_classification.pdf",
         "paper_label": "Manuscript (PDF)",
-        "citation_pdf_url": "https://raw.githubusercontent.com/Brsanch/ququad-qmds-classification/main/paper/ququad_qmds_classification.pdf"
+        "citation_pdf_url": "https://zenodo.org/records/24661929/files/ququad_qmds_classification.pdf",
+        "citation_doi": "10.5281/zenodo.24661929"
       }
     },
     {
@@ -271,9 +276,10 @@
         "repo": "https://github.com/Brsanch/hadamard-maxdet",
         "paper": "https://github.com/Brsanch/hadamard-maxdet/blob/main/paper/hadamard_maxdet_algebraic_spectral.pdf",
         "paper_label": "Manuscript (PDF)",
-        "citation_pdf_url": "https://raw.githubusercontent.com/Brsanch/hadamard-maxdet/main/paper/hadamard_maxdet_algebraic_spectral.pdf",
-        "doi": "10.5281/zenodo.24655333",
-        "doi_label": "Preprint (Zenodo)"
+        "citation_pdf_url": "https://zenodo.org/records/24660471/files/hadamard_maxdet_algebraic_spectral.pdf",
+        "doi": "10.5281/zenodo.24655332",
+        "doi_label": "Preprint (Zenodo)",
+        "citation_doi": "10.5281/zenodo.24655332"
       }
     },
     {
@@ -329,7 +335,10 @@
         "repo": "https://github.com/Brsanch/hp-folding",
         "paper": "https://github.com/Brsanch/hp-folding/blob/main/paper/hp_folding_cpsat_optimality.pdf",
         "paper_label": "Manuscript (PDF)",
-        "citation_pdf_url": "https://raw.githubusercontent.com/Brsanch/hp-folding/main/paper/hp_folding_cpsat_optimality.pdf"
+        "citation_pdf_url": "https://zenodo.org/records/24661938/files/hp_folding_cpsat_optimality.pdf",
+        "citation_doi": "10.5281/zenodo.24661938",
+        "doi": "10.5281/zenodo.24661938",
+        "doi_label": "Preprint (Zenodo)"
       }
     },
     {
