@@ -265,12 +265,12 @@
       },
       "links": {
         "repo": "https://github.com/Brsanch/ququad-qmds-classification",
-        "doi": "10.5281/zenodo.24661929",
+        "doi": "10.5281/zenodo.24689940",
         "doi_label": "Preprint (Zenodo)",
         "paper": "https://github.com/Brsanch/ququad-qmds-classification/blob/main/paper/ququad_qmds_classification.pdf",
         "paper_label": "Manuscript (PDF)",
         "citation_pdf_url": "https://zenodo.org/records/24661929/files/ququad_qmds_classification.pdf",
-        "citation_doi": "10.5281/zenodo.24661929"
+        "citation_doi": "10.5281/zenodo.24689940"
       },
       "url": "https://brsanch.github.io/results/ququart-qmds-11-3-5/",
       "ai_statement": "Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content."
