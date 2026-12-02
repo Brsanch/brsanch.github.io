@@ -173,7 +173,7 @@
       "title": "No stabilizer AME(15,3) state exists; no [[11,2,5]]_3 stabilizer code; two [[15,0,7]]_3 graph states",
       "field": "Quantum error correction",
       "date": "2026-11-27",
-      "status": "Preprint. Not peer reviewed.",
+      "status": "Preprint",
       "short": "There is no stabilizer absolutely maximally entangled state of 15 qutrits, which completes the list of n for which a stabilizer AME(n,3) state exists.",
       "statements": [
         "No stabilizer AME(15,3) state exists. Equivalently, no [[15,0,8]]_3 stabilizer code exists.",
