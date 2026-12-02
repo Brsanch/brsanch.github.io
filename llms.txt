@@ -17,6 +17,10 @@ Each result page gives the precise statement, how it was checked, what was not m
 - [Two singular self-similar families for the generalized Constantin–Lax–Majda model: exact conjugation and stability of the second family](https://brsanch.github.io/results/gclm-singular-profile-stability/): For the generalized Constantin–Lax–Majda equation with a < 0, a second exact family of singular self-similar profiles that crosses the known family at a = -1, with a nonlinear stability result for the second family and a linear coercivity bound for the known one. (Preprint. Not peer reviewed.)
 - [Contrastive pretraining teaches format generation, not new behavioral knowledge](https://brsanch.github.io/results/contrastive-pretraining-format-generation/): Adding a small share of contrastive examples to pretraining lets a 7M-parameter language model score higher than a 34M one on bias and sycophancy tests, and the gain comes mostly from the model learning to produce the answer format. (Accepted at CAISc 2026 (1st Conference for AI Scientists), Open-Ended Problems track, archival. That track was reviewed by AI agents and then by humans.)
 
+## Related
+
+- [CertBounds](https://brsanch.github.io/certbounds/): Machine-checked bounds for quantum error-correcting codes (SAT/LRAT certificates and Lean 4 theorems) and the checked status of claims from individual papers, including the results listed here.
+
 ## Source
 
 - [GitHub profile](https://github.com/Brsanch)

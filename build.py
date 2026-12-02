@@ -198,6 +198,22 @@ def render_result(r: dict) -> str:
     )
 
 
+def render_robots() -> str:
+    sitemaps = [f"{BASE}/sitemap.xml"] + [x["sitemap"] for x in SITE.get("related", []) if x.get("sitemap")]
+    return "User-agent: *\nAllow: /\n\n" + "".join(f"Sitemap: {u}\n" for u in sitemaps)
+
+
+def render_related_html() -> str:
+    related = SITE.get("related") or []
+    if not related:
+        return ""
+    items = "".join(
+        f'<div class="entry">\n<h3><a href="{e(x["url"])}">{e(x["title"])}</a></h3>\n<p>{e(x["short"])}</p>\n</div>\n'
+        for x in related
+    )
+    return "<h2>Related</h2>\n" + items
+
+
 def render_index() -> str:
     entries = ""
     for r in RESULTS:
@@ -213,6 +229,7 @@ def render_index() -> str:
         + "".join(f"<p>{e(p)}</p>\n" for p in SITE["about"])
         + "<h2>Results</h2>\n"
         + entries
+        + render_related_html()
     )
     description = "Mathematical and computational results by Bryan Sanchez, each with how it was checked and how to check it yourself."
     person = {
@@ -245,6 +262,10 @@ def render_llms() -> str:
     ]
     for r in RESULTS:
         lines.append(f"- [{r['title']}]({result_url(r)}): {r['short']} ({r['status']})")
+    related = SITE.get("related") or []
+    if related:
+        lines += ["", "## Related", ""]
+        lines += [f"- [{x['title']}]({x['url']}): {x['short']}" for x in related]
     lines += ["", "## Source", "", f"- [GitHub profile]({SITE['github']})", ""]
     return "\n".join(lines)
 
@@ -276,7 +297,7 @@ def outputs() -> dict[str, str]:
         "results.json": public_json(),
         "llms.txt": render_llms(),
         "sitemap.xml": render_sitemap(),
-        "robots.txt": f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n",
+        "robots.txt": render_robots(),
         ".nojekyll": "",
     }
     for r in RESULTS:

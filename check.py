@@ -73,6 +73,8 @@ for rel, text in expected.items():
     parser = Links()
     parser.feed(text)
     for href in parser.hrefs:
+        if any(href.startswith(x["url"]) for x in build.SITE.get("related", [])):
+            continue  # separate project site under this host, built from its own repository
         if href.startswith(base):
             local = href[len(base):].lstrip("/")
             target = local + "index.html" if local == "" or local.endswith("/") else local

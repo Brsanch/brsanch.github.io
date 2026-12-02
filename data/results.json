@@ -10,7 +10,15 @@
       "This site lists the results I consider finished. Each page states the result in the notation a specialist would search for, says how it was checked and what was not machine-checked, and gives the commands to check it yourself.",
       "If a result is useful to you, use it. If you find an error, please open an issue on that result's repository."
     ],
-    "ai_statement": "Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content."
+    "ai_statement": "Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content.",
+    "related": [
+      {
+        "title": "CertBounds",
+        "url": "https://brsanch.github.io/certbounds/",
+        "short": "Machine-checked bounds for quantum error-correcting codes (SAT/LRAT certificates and Lean 4 theorems) and the checked status of claims from individual papers, including the results listed here.",
+        "sitemap": "https://brsanch.github.io/certbounds/sitemap.xml"
+      }
+    ]
   },
   "results": [
     {
