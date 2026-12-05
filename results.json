@@ -400,7 +400,7 @@
       "title": "Computer-assisted enclosure of the critical α = 1/2 self-similar profile of 1D generalized SQG",
       "field": "Analysis of PDEs",
       "date": "2026-11-26",
-      "status": "Preprint. Not peer reviewed.",
+      "status": "Preprint.",
       "short": "Rigorous interval-arithmetic enclosures of the critical α = 1/2 self-similar blowup profile, its support radius, boundary slope and leading eigenvalue. Existence, positivity and uniqueness of this profile were proved by Huang, Tong and Wei (2023); this work adds certified numerical bounds.",
       "statements": [
         "For the full-plane profile equation at the critical parameter α = 1/2 (the model of Hou, Qin, Sire and Wu), existence of the profile, its positivity, uniqueness up to scaling and simplicity of the leading eigenvalue were proved analytically by Huang, Tong and Wei (2023). The statements below are certified numerical bounds for that profile.",
