@@ -16,7 +16,7 @@ SITE = DATA["site"]
 RESULTS = DATA["results"]
 BASE = SITE["base_url"].rstrip("/")
 COLLECTION = f"{BASE}/publications/"
-SELECTED = [r for r in RESULTS if r.get("publication")]
+PUBLICATIONS = [r for r in RESULTS if r.get("publication")]
 
 CSS = """
 :root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5d5a55;--line:#dcd8cf;--accent:#1f5f8b;--code:#f1eee7;--ok:#2f6b3a;--warn:#8a5a12}
@@ -149,15 +149,22 @@ def reading_links(r: dict) -> str:
 
 
 def render_publications() -> str:
-    body = "<h1>Selected preprints</h1>\n<p>Bryan Sanchez · Coding theory and finite geometry</p>\n"
-    for r in SELECTED:
-        body += (
-            f'<div class="entry"><h3><a href="{result_url(r)}">{e(r["title"])}</a></h3>\n'
-            f'<p class="meta">{e(r["date"])} · {e(r["status"])}</p>\n'
-            f'<p>{e(r["short"])}</p>\n<p>{reading_links(r)}</p></div>\n'
-        )
+    body = "<h1>Preprints</h1>\n<p>Bryan Sanchez · Coding theory and finite geometry</p>\n"
+    for featured, heading in ((True, "Featured preprints"), (False, "Other preprints")):
+        papers = [r for r in PUBLICATIONS if r["publication"]["featured"] is featured]
+        if not papers:
+            continue
+        if not featured:
+            papers.sort(key=lambda r: r["date"], reverse=True)
+        body += f"<h2>{heading}</h2>\n"
+        for r in papers:
+            body += (
+                f'<div class="entry"><h3><a href="{result_url(r)}">{e(r["title"])}</a></h3>\n'
+                f'<p class="meta">{e(r["date"])} · {e(r["status"])}</p>\n'
+                f'<p>{e(r["short"])}</p>\n<p>{reading_links(r)}</p></div>\n'
+            )
     body += f'<p><a href="{BASE}/certbounds/">CertBounds tables and verification records</a></p>'
-    return page("Selected preprints — Bryan Sanchez",
+    return page("Coding theory and finite geometry preprints — Bryan Sanchez",
                 "Coding theory and finite geometry preprints by Bryan Sanchez, with PDFs, code and verification records.",
                 COLLECTION, body, og_type="website")
 
@@ -179,7 +186,12 @@ def render_result(r: dict) -> str:
             f'<p>{e(SITE["author"])} · {reading_links(r)}</p>\n'
             f'<h2>Abstract</h2>\n<p>{e(pub["abstract"])}</p>\n'
         )
-        link_items.append(f'<li><a href="{COLLECTION}">Selected preprints</a></li>')
+        if update := pub.get("followup"):
+            lead += (
+                f'<aside><h2>Subsequent work</h2><p>{e(update["note"])}</p>'
+                f'<p><a href="{e(update["url"])}">{e(update["label"])}</a></p></aside>\n'
+            )
+        link_items.append(f'<li><a href="{COLLECTION}">All coding theory and finite geometry preprints</a></li>')
         link_items.append(f'<li><a href="{BASE}/certbounds/">CertBounds</a></li>')
     body = (
         f"<h1>{e(r['title'])}</h1>\n"
@@ -267,7 +279,7 @@ def render_index() -> str:
     body = (
         "<h1>Verified results</h1>\n"
         + "".join(f"<p>{e(p)}</p>\n" for p in SITE["about"])
-        + f'<p><a href="{COLLECTION}">Selected preprints in coding theory and finite geometry</a></p>\n'
+        + f'<p><a href="{COLLECTION}">Coding theory and finite geometry preprints</a></p>\n'
         + "<h2>Results</h2>\n"
         + entries
         + render_related_html()
@@ -298,7 +310,7 @@ def render_llms() -> str:
         "and the commands to check it. A machine-readable copy of everything is at "
         f"{BASE}/results.json",
         "",
-        f"[Selected preprints]({COLLECTION})",
+        f"[Coding theory and finite geometry preprints]({COLLECTION})",
         "",
         "## Results",
         "",
@@ -320,7 +332,7 @@ def render_sitemap() -> str:
     for i, u in enumerate(urls):
         lastmod = latest if i == 0 else RESULTS[i - 1]["date"]
         out.append(f"  <url><loc>{e(u)}</loc><lastmod>{lastmod}</lastmod></url>")
-    out.append(f"  <url><loc>{e(COLLECTION)}</loc><lastmod>{max((r['date'] for r in SELECTED), default=latest)}</lastmod></url>")
+    out.append(f"  <url><loc>{e(COLLECTION)}</loc><lastmod>{max((r['date'] for r in PUBLICATIONS), default=latest)}</lastmod></url>")
     out.append("</urlset>")
     return "\n".join(out) + "\n"
 

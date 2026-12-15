@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simultaneous masking of five-share marginals in a seventeen-site quantum code — Bryan Sanchez</title>
+<meta name="description" content="For a fixed seventeen-site encoding, hiding any one specified five-share marginal takes four bits. One uniform binary subspace of Pauli keys that hides all 6,188 marginals separately needs eight bits.">
+<meta name="author" content="Bryan Sanchez">
+<link rel="canonical" href="https://brsanch.github.io/results/five-share-masking/">
+<meta property="og:title" content="Simultaneous masking of five-share marginals in a seventeen-site quantum code">
+<meta property="og:description" content="For a fixed seventeen-site encoding, hiding any one specified five-share marginal takes four bits. One uniform binary subspace of Pauli keys that hides all 6,188 marginals separately needs eight bits.">
+<meta property="og:url" content="https://brsanch.github.io/results/five-share-masking/">
+<meta property="og:type" content="article">
+<meta name="citation_title" content="Simultaneous masking of five-share marginals in a seventeen-site quantum code">
+<meta name="citation_author" content="Sanchez, Bryan">
+<meta name="citation_publication_date" content="2026/12/15">
+<meta name="citation_pdf_url" content="https://brsanch.github.io/results/five-share-masking/paper.pdf">
+<meta name="citation_doi" content="10.5281/zenodo.25243538">
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5d5a55;--line:#dcd8cf;--accent:#1f5f8b;--code:#f1eee7;--ok:#2f6b3a;--warn:#8a5a12}
+@media (prefers-color-scheme: dark){:root{--bg:#161614;--fg:#ecebe6;--muted:#a5a199;--line:#34322e;--accent:#8fc1e3;--code:#22211e;--ok:#8fcf9a;--warn:#e0b467}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Iowan Old Style','Times New Roman',serif}
+main,header.site,footer{max-width:46rem;margin:0 auto;padding:0 16px}
+header.site{padding-top:28px;padding-bottom:8px;font:15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
+header.site a{color:var(--muted);text-decoration:none}
+h1{font-size:1.6rem;line-height:1.25;margin:.6em 0 .4em}
+h2{font:600 .82rem/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2.2em 0 .5em;border-top:1px solid var(--line);padding-top:1em}
+a{color:var(--accent)}
+p{margin:.6em 0}
+ul{padding-left:1.2em;margin:.4em 0}
+li{margin:.45em 0}
+.meta{font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
+.lede{font-size:1.1rem}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:.6em 0}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.entry{border-top:1px solid var(--line);padding:1.1em 0}
+.entry h3{font-size:1.12rem;line-height:1.3;margin:0 0 .25em}
+.entry h3 a{text-decoration:none}
+.entry p{margin:.25em 0}
+.yes h2{color:var(--ok)}.no h2{color:var(--warn)}
+.terms{font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted)}
+footer{margin-top:3em;padding-top:1em;padding-bottom:3em;border-top:1px solid var(--line);font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Simultaneous masking of five-share marginals in a seventeen-site quantum code", "abstract": "A dealer applies a fresh secret logical unitary before a fixed stabilizer encoding. How much randomness makes every prescribed marginal independent of the input? For the Hermitian projective [[17, 9, 5]]_4 encoding, one specified five-share coalition takes four bits. We study a single law protecting each of the 6,188 such coalitions separately, without pooling their shares. Exact computer-assisted enumeration over finite fields gives an eight-bit optimum for uniform binary subspaces of Pauli keys. Scalar-invariant Pauli laws also require eight bits of Shannon entropy and at least 256 labels. Equality in either scalar-invariant bound characterizes uniform laws on certain planes over GF(16). For arbitrary finite logical-unitary ensembles we determine the largest attainable key probability, 823/58,368, by reducing the problem to uniform projections and weighting collisions across coalitions. A second collision count and rational bounds on logarithms place the minimum Shannon entropy of arbitrary Pauli laws strictly above 6.2791 bits and at most eight. Its exact value remains open. We give a construction for every prime power and a four-qutrit example where protecting all pairs costs exactly as much as protecting one.", "description": "For a fixed seventeen-site encoding, hiding any one specified five-share marginal takes four bits. One uniform binary subspace of Pauli keys that hides all 6,188 marginals separately needs eight bits.", "datePublished": "2026-12-15", "keywords": ["five-share masking", "Hermitian [[17,9,5]]_4 encoding", "good planes over GF(16)", "scalar-invariant Pauli laws"], "url": "https://brsanch.github.io/results/five-share-masking/", "creativeWorkStatus": "Preprint. Not peer reviewed.", "author": {"@type": "Person", "name": "Bryan Sanchez", "identifier": "https://orcid.org/0009-0000-6080-5407"}, "codeRepository": "https://github.com/Brsanch/five-share-masking", "sameAs": ["https://doi.org/10.5281/zenodo.25243538", "https://www.alphaxiv.org/abs/2612.five-share-masking-seventeen-site-quantum-code"], "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://brsanch.github.io/results/five-share-masking/paper.pdf"}}</script>
+</head>
+<body>
+<header class="site"><a href="https://brsanch.github.io/">Bryan Sanchez · verified results</a></header>
+<main>
+<h1>Simultaneous masking of five-share marginals in a seventeen-site quantum code</h1>
+<p class="meta">Quantum information · 2026-12-15 · Preprint. Not peer reviewed.</p>
+<p>Bryan Sanchez · <a href="https://brsanch.github.io/results/five-share-masking/paper.pdf">Read PDF</a> · <a href="https://www.alphaxiv.org/abs/2612.five-share-masking-seventeen-site-quantum-code">alphaXiv</a> · <a href="https://doi.org/10.5281/zenodo.25243538">Zenodo DOI</a> · <a href="https://github.com/Brsanch/five-share-masking">Code</a></p>
+<h2>Abstract</h2>
+<p>A dealer applies a fresh secret logical unitary before a fixed stabilizer encoding. How much randomness makes every prescribed marginal independent of the input? For the Hermitian projective [[17, 9, 5]]_4 encoding, one specified five-share coalition takes four bits. We study a single law protecting each of the 6,188 such coalitions separately, without pooling their shares. Exact computer-assisted enumeration over finite fields gives an eight-bit optimum for uniform binary subspaces of Pauli keys. Scalar-invariant Pauli laws also require eight bits of Shannon entropy and at least 256 labels. Equality in either scalar-invariant bound characterizes uniform laws on certain planes over GF(16). For arbitrary finite logical-unitary ensembles we determine the largest attainable key probability, 823/58,368, by reducing the problem to uniform projections and weighting collisions across coalitions. A second collision count and rational bounds on logarithms place the minimum Shannon entropy of arbitrary Pauli laws strictly above 6.2791 bits and at most eight. Its exact value remains open. We give a construction for every prime power and a four-qutrit example where protecting all pairs costs exactly as much as protecting one.</p>
+<h2>Result</h2>
+<ul>
+<li>For the fixed Hermitian [[17,9,5]]_4 encoding, a single scalar-invariant Pauli law that masks each five-share marginal separately needs at least 256 labels and eight bits of Shannon entropy. Both minima are attained.</li>
+<li>Over all finite logical-unitary ensembles the largest attainable probability of a single key is 823/58,368. The minimum Shannon entropy for arbitrary Pauli laws is strictly above 6.2791 bits and at most eight bits.</li>
+</ul>
+<section class="yes"><h2>How it was checked</h2>
+<ul>
+<li>Exhaustive regeneration builds all six programs, checks response maps and lookup samples, compares filtered and direct joins for binary root 350, regenerates the 351 prefix lists, excludes every seven-space, enumerates good planes, completes the partition search, and compares intermediate streams by SHA-256 and the three final CSV files byte for byte.</li>
+<li>The shorter replay reconstructs projection maps, checks the four-qutrit example and checks the archived tables.</li>
+</ul>
+</section>
+<section class="no"><h2>What is not machine-checked</h2>
+<ul>
+<li>The short replay uses archived search results. The separate regeneration command runs the exhaustive searches.</li>
+<li>Each coalition sees one marginal. Pooling shares or reusing the key is outside the model. The exact minimum Shannon entropy for unrestricted Pauli probabilities remains open.</li>
+</ul>
+</section>
+<h2>Check it yourself</h2>
+<p class="meta">Time: about 30 minutes for both searches and the shorter replay. Needs: 64-bit POSIX system, Python 3.10 or newer, a C++20 compiler with threads and writable temporary storage.</p>
+<pre>git clone --branch v1.0.0 --depth 1 https://github.com/Brsanch/five-share-masking &amp;&amp; cd five-share-masking
+python3 regenerate.py --jobs 2
+sh scripts/gate.sh</pre>
+<p>The first Python command regenerates both searches. The shell command checks the archive and runs the shorter calculations.</p>
+<h2>Files</h2>
+<ul>
+<li><a href="https://github.com/Brsanch/five-share-masking">Code and verification files (GitHub)</a></li>
+<li><a href="https://github.com/Brsanch/five-share-masking/releases/tag/v1.0.0">Verification files and source (v1.0.0)</a></li>
+<li>Preprint: <a href="https://doi.org/10.5281/zenodo.25243538">doi:10.5281/zenodo.25243538</a></li>
+<li><a href="https://brsanch.github.io/publications/">All coding theory and finite geometry preprints</a></li>
+<li><a href="https://brsanch.github.io/certbounds/">CertBounds</a></li>
+</ul>
+<h2>How AI was used</h2>
+<p>OpenAI Codex assisted with mathematical development, implementation, verification and writing. Qwen assisted with drafting prose.</p>
+<h2>Search terms</h2>
+<p class="terms">five-share masking · Hermitian [[17,9,5]]_4 encoding · good planes over GF(16) · scalar-invariant Pauli laws</p>
+</main>
+<footer>Bryan Sanchez · Independent researcher · <a href="https://orcid.org/0009-0000-6080-5407">ORCID 0009-0000-6080-5407</a> · <a href="https://github.com/Brsanch">GitHub</a> · <a href="https://brsanch.github.io/results.json">results.json</a></footer>
+</body>
+</html>

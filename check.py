@@ -57,19 +57,28 @@ for r in build.RESULTS:
 # 2. Committed output is exactly what the generator produces (no hand edits, no stale pages).
 expected = build.outputs()
 pdf_assets = set()
-for r in build.SELECTED:
+publication_dois = set()
+for r in build.PUBLICATIONS:
     rel = f"results/{r['slug']}/paper.pdf"
     pdf_assets.add(rel)
     path = ROOT / rel
     pub = r["publication"]
+    if not isinstance(pub.get("featured"), bool):
+        fail(f"{rel}: missing boolean featured flag")
+    doi = build.citation_doi(r)
+    if not doi or doi in publication_dois or doi != r["links"].get("doi"):
+        fail(f"{rel}: missing, conflicting or duplicate preprint DOI")
+    publication_dois.add(doi)
     if not pub.get("abstract") or not r["links"].get("doi"):
         fail(f"{rel}: missing abstract or DOI")
     if build.citation_pdf_url(r) != f"{build.BASE}/{rel}":
         fail(f"{rel}: wrong citation PDF URL")
     if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != pub.get("sha256"):
         fail(f"{rel}: missing PDF or digest mismatch")
-    if build.result_url(r) not in expected["publications/index.html"]:
-        fail(f"{rel}: missing from the preprint list")
+    first, _, other = expected["publications/index.html"].partition("<h2>Other preprints</h2>")
+    needle = f'href="{build.result_url(r)}"'
+    if (first.count(needle), other.count(needle)) != ((1, 0) if pub.get("featured") else (0, 1)):
+        fail(f"{rel}: missing, misplaced or duplicated in the preprint list")
 for path in (ROOT / "results").glob("*/paper.pdf"):
     if path.relative_to(ROOT).as_posix() not in pdf_assets:
         fail(f"unlisted manuscript: {path}")

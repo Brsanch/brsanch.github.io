@@ -41,7 +41,8 @@
       ],
       "publication": {
         "abstract": "Let a binary-linear code on sixteen symbols have integral dimension and codimension at least four in symbols. If it is maximum distance separable, its length is at most 17. From length 13 onwards it is equivalent to a projective generalized Reed–Solomon code under permutations and independent invertible binary symbol maps. A field-linear example of length 12 shows that the threshold is sharp. Our computer-assisted proof uses exact binary arithmetic to verify covers of partial spreads and reconstruct all lifts of a third row. The projective line exhausts two compatibility counts. In the remaining case 56 of 476 four-cliques fail a minor involving three added rows. In each surviving array the blocks lie in one field and the entrywise reciprocal matrix has rank two. We apply the result to unassisted binary-additive ququart stabilizers, allowing arbitrary nonsingular alternating forms on the coordinates. A fourth-row extension test and a rank test on alternating systems complete the existence table. Exactly 36 parameter pairs attain Singleton equality at distance at least three. Under the minimum nonzero stabilizer weight convention the self-dual lengths at this cutoff are 4, 6 and 10. We also determine the symplectic equivalence classes for generalized Reed–Solomon checks of dimension at least five.",
-        "sha256": "8801f5519db53568f2920db7ba80e3c9e3c7f6915c3e4ced2d7294b5ed0b78c2"
+        "sha256": "8801f5519db53568f2920db7ba80e3c9e3c7f6915c3e4ced2d7294b5ed0b78c2",
+        "featured": true
       },
       "statements": [
         "For binary-additive MDS codes on sixteen symbols with integral symbol dimension and codimension both at least four, the maximum length is 17. At lengths 13–17 every such code is projective generalized Reed–Solomon up to site permutations and independent invertible binary symbol maps. A field-linear [12,4,9] example shows the threshold is sharp.",
@@ -93,7 +94,8 @@
       ],
       "publication": {
         "abstract": "Ball, Gamboa and Lavrauw left open which of 203 ten-line arcs in PG(5,4) outside Desarguesian spreads lift to eleven-line arcs in PG(7,4). Exactly two classes lift, and their lifts have one unmarked parent. We prove a stronger statement by exact finite enumeration and a geometric analysis of the parent. Take eleven binary four-spaces in dimension sixteen, without assuming that they form an arc. If projection from each of four sites gives a ten-site MDS arc and at least one of these projections is not linearizable over GF(16), the configuration is equivalent to a specialization of the polynomial construction of Pavese and Santonastaso. Three projections can fail to suffice. We recover the five rational and six quadratic sites intrinsically and determine the full stabilizers of the parent and its projections. For an arc, two projections of the specified types already determine the parent by a geometric argument. A binary matrix search proves the four-projection criterion by testing disjointness in two-site quotients. A separate enumeration of ten-site arcs and their marked lifts verifies the lift classification.",
-        "sha256": "b6fb3bb80f9ea16e95129136f13b048a37c8e63ad488d516b54f8fe032065099"
+        "sha256": "b6fb3bb80f9ea16e95129136f13b048a37c8e63ad488d516b54f8fe032065099",
+        "featured": true
       },
       "statements": [
         "The parent belongs to the Pavese–Santonastaso polynomial construction. Its five rational and six quadratic sites yield distinct projection classes.",
@@ -146,7 +148,8 @@
       ],
       "publication": {
         "abstract": "Let q = 2ʰ ≥ 4 and let E be an elliptic curve with 3r rational points over GF(q²). We construct a pure additive [[3r, r, r]]_q stabilizer code. A relation among cubic products of sections gives commuting checks on the complete point set. Its coefficients occupy one class modulo cubes if multiplication by r kills the point group, and exactly two otherwise. Either way one scalar makes every local alternating form nonsingular. For r ≥ 2q we classify all compatible forms on this fixed complete evaluation space (with the sites kept in place), and exclude equivalence to a GF(q)-linear stabilizer code under site permutations and local binary symplectic changes of the Pauli labels. The least single-erasure locality is 2r − 1, and at this locality the distance r attains the pure-code distance bound in the near-MDS regime. For 2 ≤ t < r the smallest maximum block size in a cover of all sites by blocks that each repair every pattern of up to t erasures is 2r + t + 1. For such t the minimum size of a single block built for one specified t-set is exactly 2r + t. Lengths include (q + 1)² for odd h and q² + 2q for even h. Exact computations illustrate lengths 24 and 81.",
-        "sha256": "0d1b3b2a26bd6c83393085a138bb7a3e15b9da40f43e054dd0c6a3de19f902bb"
+        "sha256": "0d1b3b2a26bd6c83393085a138bb7a3e15b9da40f43e054dd0c6a3de19f902bb",
+        "featured": true
       },
       "statements": [
         "For 2 ≤ t < r, the minimum possible largest block in a cover that repairs every pattern of up to t erasures in each block is 2r + t + 1. A block for one specified set of t erased sites needs only 2r + t sites.",
@@ -164,6 +167,263 @@
         "note": "For the algebra alone, run python3 -B orbits.py, python3 -B binary_check.py and python3 -B test_checks.py in sequence. The full check also compares text extracted from the rebuilt and archived PDFs."
       },
       "url": "https://brsanch.github.io/results/elliptic-quantum-lrc/"
+    },
+    {
+      "slug": "partial-spread-stabilizers",
+      "title": "Alternating forms on prescribed partial spreads and the twelve-deletion threshold for distance-three stabilizers",
+      "field": "Finite geometry",
+      "date": "2026-12-15",
+      "status": "Preprint. Not peer reviewed.",
+      "short": "Under the full-rank hypotheses, any twelve deleted graphs preserve all targets. Thirteen deletions can make zero unattainable.",
+      "statements": [
+        "Take a D-dimensional linear code of maps from GF(s)^t to GF(s)^D with minimum rank t, even t, D > t and s^(t/2) > 2. After any twelve graph deletions, every target in the original exterior span remains attainable using a nonsingular bivector at each surviving site.",
+        "For (s, t, D) = (3, 2, 3), some thirteen deletions prevent such a representation of zero. For every set of fifteen surviving columns at least five can each be removed while retaining every target. This guarantee is sharp."
+      ],
+      "verified": [
+        "sections.py regenerates the ternary section orbits, partial configurations and incidence counts, checks the three exceptional representatives, supplied sign witnesses, rank tests, missing targets and the example with one replaced column, and counts 28,314 labelled pairs of a set and a maximizing section.",
+        "constructions.py checks the small Fourier inequalities by rational arithmetic, the small masks, the five-row adjustment through alphabet size 16 and the binary four-space examples in slope dimensions 5 through 8, regenerates the 65-site matrix byte for byte, checks its syndromes and verifies the distance-two construction at length 66."
+      ],
+      "not_verified": [
+        "The general proof and reductions appear in the paper. The upper bound of 132 comes from prior work on partial spreads.",
+        "The results concern stabilizers. At binary redundancy eleven the paper leaves lengths 130 through 132 unresolved."
+      ],
+      "search_terms": [
+        "prescribed partial spread",
+        "full-minimum-rank linear graph family",
+        "exterior span",
+        "twelve-deletion threshold"
+      ],
+      "ai_statement": "AI tools assisted with developing arguments, writing and checking code, drafting and comparing prior work.",
+      "check": {
+        "time": "about 2 seconds",
+        "needs": "Python 3.10 or newer with assertions enabled",
+        "commands": [
+          "git clone --branch v1.0.1 --depth 1 https://github.com/Brsanch/partial-spread-stabilizers && cd partial-spread-stabilizers",
+          "python3 verify.py"
+        ],
+        "note": "The signed witnesses and short masks are checked by substitution. The programs do not search for them."
+      },
+      "publication": {
+        "featured": false,
+        "abstract": "A partial spread separates single-site error syndromes, but its local alternating forms must also sum to zero. We study this second condition when the sites are prescribed. Let t be even, D > t and s^(t/2) > 2. On the graphs of any D-dimensional linear code of maps from GF(s)^t to GF(s)^D with minimum rank t, every target in the original exterior span remains attainable after any twelve deletions, with a nonsingular bivector at every surviving site. Thirteen deletions can exclude zero. The boundary case (s, t, D) = (3, 2, 3) uses an exact finite computation in Python. Of any fifteen surviving columns there, at least five can individually be removed while preserving all targets, and five is sharp. We classify vertical obstructions for D < 3t and determine when freely chosen vertical forms suffice at D = 2t for t ≥ 4. Separate constructions that choose the surviving sites give intervals of distance-three stabilizers over subfields. For ququarts, the minimum binary redundancy increases from ten at length 65 to eleven at length 66. We distinguish these prescribed-site results from previously attained lengths and bound redundancy also for degenerate stabilizers.",
+        "sha256": "a052354322e04171031df098ae0fd12bcb3fc6ecbaa6e0f7cc5de28b9a3a2c3f"
+      },
+      "links": {
+        "repo": "https://github.com/Brsanch/partial-spread-stabilizers",
+        "paper": "https://github.com/Brsanch/partial-spread-stabilizers/releases/tag/v1.0.1",
+        "paper_label": "Verification files and source (v1.0.1)",
+        "doi": "10.5281/zenodo.25243542",
+        "doi_label": "Preprint",
+        "citation_pdf_url": "https://brsanch.github.io/results/partial-spread-stabilizers/paper.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.partial-spreads-distance-three-stabilizers"
+      },
+      "url": "https://brsanch.github.io/results/partial-spread-stabilizers/"
+    },
+    {
+      "slug": "five-share-masking",
+      "title": "Simultaneous masking of five-share marginals in a seventeen-site quantum code",
+      "field": "Quantum information",
+      "date": "2026-12-15",
+      "status": "Preprint. Not peer reviewed.",
+      "short": "For a fixed seventeen-site encoding, hiding any one specified five-share marginal takes four bits. One uniform binary subspace of Pauli keys that hides all 6,188 marginals separately needs eight bits.",
+      "statements": [
+        "For the fixed Hermitian [[17,9,5]]_4 encoding, a single scalar-invariant Pauli law that masks each five-share marginal separately needs at least 256 labels and eight bits of Shannon entropy. Both minima are attained.",
+        "Over all finite logical-unitary ensembles the largest attainable probability of a single key is 823/58,368. The minimum Shannon entropy for arbitrary Pauli laws is strictly above 6.2791 bits and at most eight bits."
+      ],
+      "verified": [
+        "Exhaustive regeneration builds all six programs, checks response maps and lookup samples, compares filtered and direct joins for binary root 350, regenerates the 351 prefix lists, excludes every seven-space, enumerates good planes, completes the partition search, and compares intermediate streams by SHA-256 and the three final CSV files byte for byte.",
+        "The shorter replay reconstructs projection maps, checks the four-qutrit example and checks the archived tables."
+      ],
+      "not_verified": [
+        "The short replay uses archived search results. The separate regeneration command runs the exhaustive searches.",
+        "Each coalition sees one marginal. Pooling shares or reusing the key is outside the model. The exact minimum Shannon entropy for unrestricted Pauli probabilities remains open."
+      ],
+      "search_terms": [
+        "five-share masking",
+        "Hermitian [[17,9,5]]_4 encoding",
+        "good planes over GF(16)",
+        "scalar-invariant Pauli laws"
+      ],
+      "ai_statement": "OpenAI Codex assisted with mathematical development, implementation, verification and writing. Qwen assisted with drafting prose.",
+      "check": {
+        "time": "about 30 minutes for both searches and the shorter replay",
+        "needs": "64-bit POSIX system, Python 3.10 or newer, a C++20 compiler with threads and writable temporary storage",
+        "commands": [
+          "git clone --branch v1.0.0 --depth 1 https://github.com/Brsanch/five-share-masking && cd five-share-masking",
+          "python3 regenerate.py --jobs 2",
+          "sh scripts/gate.sh"
+        ],
+        "note": "The first Python command regenerates both searches. The shell command checks the archive and runs the shorter calculations."
+      },
+      "publication": {
+        "featured": false,
+        "abstract": "A dealer applies a fresh secret logical unitary before a fixed stabilizer encoding. How much randomness makes every prescribed marginal independent of the input? For the Hermitian projective [[17, 9, 5]]_4 encoding, one specified five-share coalition takes four bits. We study a single law protecting each of the 6,188 such coalitions separately, without pooling their shares. Exact computer-assisted enumeration over finite fields gives an eight-bit optimum for uniform binary subspaces of Pauli keys. Scalar-invariant Pauli laws also require eight bits of Shannon entropy and at least 256 labels. Equality in either scalar-invariant bound characterizes uniform laws on certain planes over GF(16). For arbitrary finite logical-unitary ensembles we determine the largest attainable key probability, 823/58,368, by reducing the problem to uniform projections and weighting collisions across coalitions. A second collision count and rational bounds on logarithms place the minimum Shannon entropy of arbitrary Pauli laws strictly above 6.2791 bits and at most eight. Its exact value remains open. We give a construction for every prime power and a four-qutrit example where protecting all pairs costs exactly as much as protecting one.",
+        "sha256": "c307809079da51c8e3c57dc496893901673cb0c6294c732196149458602da64e"
+      },
+      "links": {
+        "repo": "https://github.com/Brsanch/five-share-masking",
+        "paper": "https://github.com/Brsanch/five-share-masking/releases/tag/v1.0.0",
+        "paper_label": "Verification files and source (v1.0.0)",
+        "doi": "10.5281/zenodo.25243538",
+        "doi_label": "Preprint",
+        "citation_pdf_url": "https://brsanch.github.io/results/five-share-masking/paper.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.five-share-masking-seventeen-site-quantum-code"
+      },
+      "url": "https://brsanch.github.io/results/five-share-masking/"
+    },
+    {
+      "slug": "frobenius-maximal-curves",
+      "title": "Frobenius products of evaluation codes and Hermitian relations on maximal curves",
+      "field": "Algebraic geometry and coding theory",
+      "date": "2026-12-15",
+      "status": "Preprint. Not peer reviewed.",
+      "short": "Two order-five twists on the genus-six Hermitian curve have the same evaluated product dimension. Only one allows Hermitian self-orthogonal rescaling at all 65 rational points.",
+      "statements": [
+        "On the genus-six Hermitian curve over GF(16), both twists have evaluated Frobenius product dimension 63. The first has zero full-support Hermitian relations over GF(4) and the second has six.",
+        "The untwisted bundle gives a pure [[65,45,5]]_4 stabilizer code. Rescaling the second twist gives a pure [[65,45,6]]_4 code."
+      ],
+      "verified": [
+        "replay.py checks all 12 file digests in SHA256SUMS, regenerates data from the three curves y^r+y=x^{q+1} for (q,r)=(4,2),(3,3),(4,4), compares them to checks.json and runs all companion checks.",
+        "binary_check.py uses separate logarithm tables, a different monomial basis and binary elimination to check two genus-two examples and the genus-six bundles including both choices of alpha for T_2, lifting each full-support word to norm multipliers and checking all scaled Hermitian inner products."
+      ],
+      "not_verified": [
+        "The dimension formulas and geometric arguments are proved in the paper. Some of the companion checks share arithmetic with the generator.",
+        "The genus-six census covers a subgroup of the rational Jacobian. The counts are for bundles before identifying automorphisms or equivalent codes."
+      ],
+      "search_terms": [
+        "Frobenius products of evaluation codes",
+        "Hermitian relations on maximal curves",
+        "genus-six Hermitian curve over F_16",
+        "stabilizer code parameters from Frobenius twists"
+      ],
+      "ai_statement": "AI tools assisted with developing the arguments, preparing the text, writing verification code and identifying references.",
+      "check": {
+        "time": "seconds for the finite checks",
+        "needs": "Python 3.10 or newer with assertions enabled",
+        "commands": [
+          "git clone --branch v1.0.0 --depth 1 https://github.com/Brsanch/frobenius-maximal-curves && cd frobenius-maximal-curves",
+          "python3 -B replay.py"
+        ],
+        "note": "The replay checks the twelve digests, regenerates the data and runs the companion checks. No TeX installation is needed."
+      },
+      "publication": {
+        "featured": false,
+        "abstract": "Two order-five twists on the genus-six Hermitian curve over F16 give codes whose Frobenius products both have dimension 63 in length 65. Only the second admits a Hermitian self-orthogonal rescaling at all 65 points. We explain this difference for maximal curves of positive genus g over GF(q²). Let C be the evaluation of all sections of a rational line bundle V at every rational point. We compute the dimensions of the span of the section products f u^q and of its image C ⋆ C^(q) in every degree, including for special bundles. Restriction to one relative Frobenius graph gives the first dimension. Intersecting with the conjugate graph gives the second. For degrees at least 2g − 1 we characterize equality with the ambient evaluation code and with its largest conjugation-stable subspace. At degree 2g + q − 1 the Hermitian puncture code has dimension one for a distinguished bundle and two for each nontrivial twist. Residues determine its projective weights. Rescaling the second genus-six twist gives a pure [[65, 45, 6]]_4 stabilizer code, with distance witnessed by an explicit dependence. Additional finite censuses use exact arithmetic in Python.",
+        "sha256": "9a5a2a29f44f9ef85d6fc4fad19e01e26db8488991e3c7952a9a089e94762795"
+      },
+      "links": {
+        "repo": "https://github.com/Brsanch/frobenius-maximal-curves",
+        "paper": "https://github.com/Brsanch/frobenius-maximal-curves/releases/tag/v1.0.0",
+        "paper_label": "Verification files and source (v1.0.0)",
+        "doi": "10.5281/zenodo.25243544",
+        "doi_label": "Preprint",
+        "citation_pdf_url": "https://brsanch.github.io/results/frobenius-maximal-curves/paper.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.frobenius-products-maximal-curves"
+      },
+      "url": "https://brsanch.github.io/results/frobenius-maximal-curves/"
+    },
+    {
+      "slug": "evaluation-site-deletions",
+      "title": "Deleting evaluation sites on the projective line and maximal elliptic curves",
+      "field": "Algebraic geometry and coding theory",
+      "date": "2026-12-15",
+      "status": "Preprint. Not peer reviewed.",
+      "short": "At q = 8, the smallest positive number of deleted sites is nine on both the projective line and a maximal elliptic curve under the stated length and isotropy conditions.",
+      "statements": [
+        "Over GF(q²) with q = 2^h and odd h ≥ 3, choose a line bundle L and evaluate all its sections at the remaining n = 3 deg L + 2 − 2g rational sites. Require isotropy for a sum of nonsingular binary alternating forms, one per site.",
+        "Allowing L to change, the minimum positive deletion count at q = 8 is nine for both curves. For q ≥ 32 the lower bound is q/2 + 5 on both curves. The upper bounds are q + 1 on the line and 3(q − 2) on the elliptic curve."
+      ],
+      "verified": [
+        "The finite checks cover the small complete elliptic cases, the 21-to-18 example, the six-deletion test, the 72-site witness and the torsion-pair counts.",
+        "The projective checks include binary cubics over GF(16), the GF(81) Gram matrix and trace examples at q = 8 and 32."
+      ],
+      "not_verified": [
+        "The general geometric arguments and the coverage proof are written in the paper. The five-point counts allow repeated systems.",
+        "The exact minima at q = 32 are left open. The stronger elliptic lower bound of 36 assumes a single cubic class of weights."
+      ],
+      "search_terms": [
+        "deleting evaluation sites on the projective line",
+        "maximal elliptic curve",
+        "isotropy for a sum of nonsingular binary alternating forms",
+        "n = 3 deg L + 2 - 2g"
+      ],
+      "ai_statement": "OpenAI Codex assisted with mathematical development, drafting, programming, literature searches and critical reading. Qwen assisted with documentation.",
+      "check": {
+        "time": "about 3 seconds",
+        "needs": "Python 3.12 as tested, with assertions enabled",
+        "commands": [
+          "git clone --branch v1.0.0 --depth 1 https://github.com/Brsanch/evaluation-site-deletions && cd evaluation-site-deletions",
+          "python3 -B check.py"
+        ],
+        "note": "The driver runs boundary.py, deletion.py and projective.py using Python standard-library arithmetic."
+      },
+      "publication": {
+        "featured": false,
+        "abstract": "Let q = 2^h with h ≥ 3 odd. On the projective line or a maximal elliptic curve over GF(q²), evaluate all sections of a line bundle L at the rational points left after deleting b sites. We require n = 3 deg L + 2 − 2g surviving sites and isotropy for a sum of nonsingular binary alternating forms, one per site. With L free to change, the minimum positive deletion is nine on both curves at q = 8. For q ≥ 32 we prove the common lower bound q/2 + 5, with upper bounds q + 1 on the line and 3(q − 2) on the elliptic curve. For the first candidate we exclude a cover z³ = f where the section f has exactly q/2 + 2 simple rational zeros, no other zeros and no nonzero cube values at rational points. Outside the small elliptic case, a rank-three bundle on a product of curves yields a correspondence of small degree on the covering curves. We also classify small deletions without the length equality and determine which divisor classes work on complete elliptic point sets. Exact finite calculations enter the elliptic minimum at eight, the small complete cases and a stronger bound at 32 under a single cubic class assumption.",
+        "sha256": "82f336a69abcca747364e1e4a1b2506ab1d899ae9e45040c09a0a76ad0b2c36e"
+      },
+      "links": {
+        "repo": "https://github.com/Brsanch/evaluation-site-deletions",
+        "paper": "https://github.com/Brsanch/evaluation-site-deletions/releases/tag/v1.0.0",
+        "paper_label": "Verification files and source (v1.0.0)",
+        "doi": "10.5281/zenodo.25243548",
+        "doi_label": "Preprint",
+        "citation_pdf_url": "https://brsanch.github.io/results/evaluation-site-deletions/paper.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.evaluation-site-deletions-maximal-elliptic-curves"
+      },
+      "url": "https://brsanch.github.io/results/evaluation-site-deletions/"
+    },
+    {
+      "slug": "trace-quotient-stabilizers",
+      "title": "Sharp rank thresholds for trace quotients of Reed-Solomon stabilizer constructions",
+      "field": "Quantum error correction",
+      "date": "2026-12-14",
+      "status": "Preprint. Not peer reviewed.",
+      "short": "The paper gives sharp rank thresholds for a single Frobenius twist and constructs pure ququart stabilizer codes of distance six at lengths 30, 31 and 32.",
+      "statements": [
+        "For odd m ≥ 5, evaluate polynomials of degree less than r over GF(2^m) and quotient each symbol by the radical of a rank-(m − 1) alternating form. With a single common Frobenius exponent and length 2^m − o for o = 1 or 2, commuting checks have binary rank mr for 2 ≤ r ≤ 8 − o. This threshold is sharp for odd m ≥ 7.",
+        "Separate quartic constructions over GF(32) give pure [[n,n−12,6]]_4 codes for n = 30, 31 and 32. Invertible binary changes at each site cannot make these three images linear over a larger field."
+      ],
+      "verified": [
+        "The replay program recomputes the examples with exact integer arithmetic including field arithmetic from the moduli, full nonzero cycles, ranks, supports, moment sums, Pfaffian parity and local endomorphism equations.",
+        "check_distance.py confirms the 24 independent generators commute, the alternating form is nondegenerate at each site, and exhaustively checks every set of five sites (142506, 169911 and 201376 sets) finding no nonzero dual word, so the three codes are pure with distance at least 6."
+      ],
+      "not_verified": [
+        "The proofs are not formalized in a proof assistant and the replay cannot establish the general proofs.",
+        "No exhaustive code search was performed and the paper proves no distance upper bound of its own, so that distance 6 is optimal for these additive codes rests on the cited online table."
+      ],
+      "search_terms": [
+        "trace quotients",
+        "Reed-Solomon stabilizer",
+        "rank threshold",
+        "square twist"
+      ],
+      "ai_statement": "OpenAI Codex assisted with drafting, programming, literature searches and critical reading. Google Gemini provided an independent critical review.",
+      "check": {
+        "time": "about 10 seconds for the separate distance check, plus the arithmetic replay",
+        "needs": "Python 3.10 or newer with assertions enabled",
+        "commands": [
+          "git clone --branch v1.0.0 --depth 1 https://github.com/Brsanch/trace-quotient-stabilizers && cd trace-quotient-stabilizers",
+          "python3 -I -B verify.py",
+          "python3 -I -B check_distance.py"
+        ],
+        "note": "A successful replay run exits zero and prints exactly the contents of expected.txt using only integer arithmetic with no floating point and no numerical solvers."
+      },
+      "publication": {
+        "featured": false,
+        "abstract": "We study binary stabilizer checks obtained by evaluating all polynomials of degree less than r over GF(2^m), for odd m ≥ 5, and quotienting each symbol by the radical of a rank-(m − 1) alternating form. Suppose the forms use a single common Frobenius exponent, with arbitrary nonzero coefficients and possibly different radical lines. At length 2^m − o, with o = 1 or 2, we prove that commuting checks have full binary rank mr for 2 ≤ r ≤ 8 − o. The bound is sharp for each odd m ≥ 7. At r = 9 − o we characterize rank loss for the square twist by an eight-point polynomial and construct examples using three-dimensional subspaces with vanishing inverse sum. For m = 5 full rank persists at every admissible r ≥ 2. Allowing two twists yields rank mr − 1 after deleting an affine flat under an explicit degree bound. Separate quartic constructions give pure [[n, n − 12, 6]]_4 codes at n = 30, 31, 32. At 30 and 31 at least 36 − n sites must mix both twists in a rank-24 quartic realization. A Pfaffian parity identity forces the radical to move at length 31. A local endomorphism calculation excludes linearity over larger fields for these three images even after invertible binary changes at each site.",
+        "sha256": "1ae5ae42f97ace0cd1f558b1196ea5f0281dbd434082884d8648b0598a6a1611"
+      },
+      "links": {
+        "repo": "https://github.com/Brsanch/trace-quotient-stabilizers",
+        "paper": "https://github.com/Brsanch/trace-quotient-stabilizers/releases/tag/v1.0.0",
+        "paper_label": "Verification files and source (v1.0.0)",
+        "doi": "10.5281/zenodo.25221513",
+        "doi_label": "Preprint",
+        "citation_pdf_url": "https://brsanch.github.io/results/trace-quotient-stabilizers/paper.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.trace-quotients-reed-solomon-stabilizer-thresholds"
+      },
+      "url": "https://brsanch.github.io/results/trace-quotient-stabilizers/"
     },
     {
       "slug": "symmetric-boolean-degree-n-minus-3",
@@ -320,7 +580,7 @@
     },
     {
       "slug": "stabilizer-ame-15-3-nonexistence",
-      "title": "No stabilizer AME(15,3) state exists; no [[11,2,5]]_3 stabilizer code; two [[15,0,7]]_3 graph states",
+      "title": "Exact Bounds and Graph-State Constructions for Qutrit Stabilizer Codes and Stabilizer AME States",
       "field": "Quantum error correction",
       "date": "2026-11-27",
       "status": "Preprint",
@@ -349,41 +609,48 @@
       "not_verified": [
         "Several steps have no proof certificate and rest on unverified code: a C enumerator for the 10 hardest u = 6 classes of the [[11,2,5]]_3 result, the C enumerator that reduces AME(15,3) to the 155 certified SAT instances, the arc and gluing enumerators for the impure cases, the nauty-based local-Clifford classifications (cross-checked against the exact mass formula), and the Python code that builds the linear programs the Farkas certificates are checked against.",
         "The reductions from the nonexistence statements to the SAT instances are proved on paper in the manuscript's appendix. They are not formalized, and the Python CNF encoders that implement them are unverified code.",
-        "For the [[11,2,5]]_3 result, the 155 proofs at u = 5 and 39 proofs at u = 6 are several GB and are not archived. Their summaries are checked for consistency and the proofs are regenerated by scripts listed in the README; those proofs are checked by the unverified C checker lrat-check.",
+        "The v1.0.1 archive includes summaries for the 155 u = 5 and 39 u = 6 proofs of the [[11,2,5]]_3 result. The raw proofs in those two groups are absent. The regeneration drivers can skip cases with completed checkpoints.",
         "The result relies on the published classification of additive MDS codes over F_9 by Ball, Gamboa and Lavrauw (2023).",
         "The existence of a non-stabilizer AME(15,3) state is not addressed and remains open."
       ],
       "check": {
-        "time": "about 4 minutes (231 s measured on an Apple M-series workstation under load)",
+        "time": "about 4 minutes in the recorded v1.0.1 run",
         "needs": "Python 3.12 (as tested), clang, network access to download the release assets, lrat-check and cake_lpr on PATH",
         "commands": [
-          "git clone https://github.com/Brsanch/qutrit-stabilizer-ame && cd qutrit-stabilizer-ame",
+          "git clone --branch v1.0.1 --depth 1 https://github.com/Brsanch/qutrit-stabilizer-ame && cd qutrit-stabilizer-ame",
           "python3 -m venv .venv && .venv/bin/pip install -e .",
-          "PYTHON=.venv/bin/python bash scripts/verify_all.sh"
+          "PYTHON=.venv/bin/python bash scripts/verify_all.sh",
+          ".venv/bin/python scripts/audit_proof_11_2_5.py | grep -F '*** COMPLETE PROOF VERIFIED:'"
         ],
-        "note": "This re-checks the archived certificates; the README lists the commands that regenerate them from scratch. The current script also has a Lean step that is skipped when Lean is not installed; the time above was measured without it."
+        "note": "The v1.0.1 checkpoint auditor can print INCOMPLETE and exit successfully. The last command requires its explicit completion message. This checks saved summaries without regenerating the unarchived proofs."
       },
       "links": {
         "repo": "https://github.com/Brsanch/qutrit-stabilizer-ame",
-        "paper": "https://doi.org/10.5281/zenodo.24603361",
-        "paper_label": "Preprint (Zenodo)",
-        "doi": "10.5281/zenodo.24600109",
-        "doi_label": "Code and certificates (Zenodo)",
-        "citation_pdf_url": "https://zenodo.org/records/24603361/files/qutrit_stabilizer_bounds_ame.pdf"
+        "paper": "https://doi.org/10.5281/zenodo.24600109",
+        "paper_label": "Code and certificates on Zenodo (v1.0.1)",
+        "doi": "10.5281/zenodo.24603361",
+        "doi_label": "Preprint",
+        "citation_pdf_url": "https://brsanch.github.io/results/stabilizer-ame-15-3-nonexistence/paper.pdf",
+        "citation_doi": "10.5281/zenodo.24603361"
+      },
+      "publication": {
+        "featured": false,
+        "abstract": "I establish three exact results for qutrit (q = 3) quantum stabilizer codes and stabilizer absolutely maximally entangled (AME) states, resolving two open cells in Grassl’s code table and completing the classification of stabilizer qutrit AME states for all lengths n ≥ 2. First, I prove that no [[11, 2, 5]]_3 qutrit stabilizer code exists—neither pure nor impure—closing the smallest remaining open qutrit cell from d ∈ {4, 5} to d = 4. The proof combines 29 archived arbitrary-precision integer Farkas certificates on subcode-constrained split weight enumerators, the additive GF(9) MDS classification of Ball, Gamboa, and Lavrauw, canonical local-Clifford symplectic shortening, clausal refutations checked by lrat-check (with the 9 Subcase 4B proofs archived and also checked by cake_lpr), and an exact C bitset enumerator. Second, I prove that no stabilizer AME(15, 3) state ([[15, 0, 8]]_3 code) exists via a constant-support weight-8 dual-basis reduction over all 22 local-Clifford classes of self-dual [[7, 0, ≥ 3]]_3 codes (with all 155 surviving B_X refutations archived and checked by both lrat-check and cake_lpr), showing that, for n ≥ 2, a stabilizer AME(n, 3) state exists if and only if n ∈ {2, 3, 4, 5, 6, 7, 9, 10}. Third, I construct two local-Clifford-inequivalent Z₅-symmetric [[15, 0, 7]]_3 graph states, closing [[15, 0]]_3 from both sides to exact distance 7, and report floating-point feasibility diagnostics for a nonbinary Terwilliger SDP across nine qutrit cells.",
+        "sha256": "8ffb80e4baeee34961d1f1f50e70d0fa3b221e64656b36a3a70f385d61b85cf2"
       },
       "url": "https://brsanch.github.io/results/stabilizer-ame-15-3-nonexistence/",
       "ai_statement": "Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content."
     },
     {
       "slug": "ququart-qmds-11-3-5",
-      "title": "A non-GRS [[11,3,5]]_4 quantum MDS code, and which ququart quantum MDS codes exist among F_16-linear and F_4-linear codes",
+      "title": "Existence and Sporadic Non-GRS Construction of F16- and F4-Linear Ququart Quantum MDS Codes",
       "field": "Quantum error correction",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "status": "Preprint. Not peer reviewed.",
-      "short": "An explicit [[11,3,5]]_4 quantum MDS code that is not of Reed–Solomon type, and a complete list of the ququart quantum MDS parameters with distance 5 to 9 and length 9 to 17 that occur among F_16-linear and F_4-linear codes.",
+      "short": "A non-GRS [[11,3,5]]_4 code and an existence classification for F₁₆-linear and F₄-linear ququart quantum MDS codes of length 9 to 17 and distance 5 to 9.",
       "statements": [
         "There is an explicit Hermitian self-orthogonal [11,4,8]_16 MDS code that is not a generalized Reed–Solomon code. It gives a pure [[11,3,5]]_4 quantum MDS code. Its columns form the second of the three complete 11-arcs of PG(3,16) in Kéri's 2006 classification.",
-        "This raises the [[11,3]]_4 entry of Grassl's code tables from distance 4 to the optimal distance 5. The codes [[11,2,5]]_4 and [[12,3,5]]_4 follow from it by the standard subcode and extension rules.",
+        "The construction attains the optimal distance 5 at [[11,3]]_4. The codes [[11,2,5]]_4 and [[12,3,5]]_4 follow by the standard subcode and extension rules.",
         "No [[10,2,5]]_4 code exists among F_16-linear codes or among F_4-linear codes.",
         "Among F_16-linear and F_4-linear codes, all 29 Singleton-admissible ququart quantum MDS parameters with 5 <= d <= 9 and 9 <= n <= 17 are resolved: a code exists if and only if (n, k, d) is one of (9,1,5), (10,0,6), (11,3,5), (17,9,5)."
       ],
@@ -403,7 +670,7 @@
         "11 compact CNF+LRAT proofs are archived with SHA-256 digests and re-checked by lrat-check and cake_lpr."
       ],
       "not_verified": [
-        "The classification covers F_16-linear and F_4-linear codes only. Strictly F_2-additive codes (general stabilizer codes) remain open.",
+        "The classification in this article covers F₁₆-linear and F₄-linear codes. The later paper linked above treats the broader binary-additive existence question.",
         "The F_4-linear nonexistence of [[10,2,5]]_4 and the F_4-linear part of the classification rest on exhaustive C enumerations and nauty, with no proof certificates, and on the published classification of additive MDS codes by Ball, Gamboa and Lavrauw (2023). The arc classifications in PG(3,16) and PG(5,4) are also unverified C code.",
         "The large cube proofs are checked as they are generated and are not archived. The 1,972 cubes at m = 6 are checked by lrat-check and cake_lpr, with a SHA-256 manifest kept. The 19,530 second-level cubes at (m, k) = (8, 4) are checked by lrat-check only, which is an unverified C program.",
         "The reductions from the code-theoretic statements to the SAT formulas are argued in the manuscript and are not formalized."
@@ -412,7 +679,7 @@
         "time": "about 30 seconds on a loaded workstation: measured 2 s, 5 s and 19 s for the first three commands; the README gives under 2 s for the last two",
         "needs": "stock Python 3; lrat-check and cake_lpr for the last command",
         "commands": [
-          "git clone https://github.com/Brsanch/ququad-qmds-classification && cd ququad-qmds-classification",
+          "git clone --branch v1.0.4 --depth 1 https://github.com/Brsanch/ququad-qmds-classification && cd ququad-qmds-classification",
           "python3 verifiers/verify_q4_constructions.py",
           "python3 scripts/verify_f16_direct.py",
           "python3 scripts/verify_keri_11arcs.py",
@@ -423,12 +690,22 @@
       },
       "links": {
         "repo": "https://github.com/Brsanch/ququad-qmds-classification",
-        "doi": "10.5281/zenodo.24689940",
-        "doi_label": "Preprint (Zenodo)",
-        "paper": "https://github.com/Brsanch/ququad-qmds-classification/blob/main/paper/ququad_qmds_classification.pdf",
-        "paper_label": "Manuscript (PDF)",
-        "citation_pdf_url": "https://zenodo.org/records/24661929/files/ququad_qmds_classification.pdf",
-        "citation_doi": "10.5281/zenodo.24689940"
+        "paper": "https://github.com/Brsanch/ququad-qmds-classification/releases/tag/v1.0.4",
+        "paper_label": "Verification files and source (v1.0.4)",
+        "doi": "10.5281/zenodo.24689941",
+        "doi_label": "Preprint",
+        "citation_pdf_url": "https://brsanch.github.io/results/ququart-qmds-11-3-5/paper.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.ququart-qmds-classification"
+      },
+      "publication": {
+        "featured": false,
+        "abstract": "For every quantum Singleton-admissible parameter set with distance d ≥ 5 and length 9 ≤ n ≤ 17, I determine whether an F₁₆-linear or F₄-linear ququart (q = 4) quantum maximum distance separable (MDS) stabilizer code exists. First, a Hermitian self-orthogonal [11, 4, 8]_16 MDS code exists, giving a pure [[11, 3, 5]]_4 code and raising the corresponding entry of Grassl’s table from 4 to the optimal value 5. Its columns form one of the three complete 11-arcs of PG(3, 16) in Kéri’s classification, the only one admitting a Hermitian scaling, and the code is unique up to Hermitian isometry over F₁₆ and up to local-Clifford equivalence among F₄-linear codes. Second, no [[10, 2, 5]]_4 code exists that is F₁₆-linear, F₄-linear, or block-semilinear over F4 in systematic form; moreover, every F₄-linear [[9, 3, 4]]_4 code is equivalent to an F₁₆-linear code, whereas this fails at lengths 8 and 10. Third, combining classifications of arcs in PG(3, 16) and of arcs of lines in PG(5, 4), exhaustive enumeration, machine-checked propositional refutations, and a linearity theorem of Ball, Gamboa, and Lavrauw, I show that none of the nineteen remaining parameter sets allowed by the shadow bounds admits an F₁₆-linear or F₄-linear code, including [[12, 2, 6]]_4, [[13, 1, 7]]_4, and the absolutely maximally entangled state on fourteen ququarts. Strictly F₂-additive codes remain open.",
+        "sha256": "e0062f4a14fc21ca42fe23566689be978e147d80f678610681b9cc2ca13e506d",
+        "followup": {
+          "url": "https://brsanch.github.io/results/ququart-singleton-spectrum/",
+          "label": "Binary-additive MDS codes on sixteen symbols and the ququart Singleton spectrum",
+          "note": "The abstract describes the problem as it stood in November 2026. Section 7.3 of the later paper excludes [[10,2,5]]_4, [[12,2,6]]_4, [[13,1,7]]_4 and [[14,0,8]]_4 for unassisted binary-additive ququart stabilizers."
+        }
       },
       "url": "https://brsanch.github.io/results/ququart-qmds-11-3-5/",
       "ai_statement": "Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content."

@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>No stabilizer AME(15,3) state exists; no [[11,2,5]]_3 stabilizer code; two [[15,0,7]]_3 graph states — Bryan Sanchez</title>
+<title>Exact Bounds and Graph-State Constructions for Qutrit Stabilizer Codes and Stabilizer AME States — Bryan Sanchez</title>
 <meta name="description" content="There is no stabilizer absolutely maximally entangled state of 15 qutrits, which completes the list of n for which a stabilizer AME(n,3) state exists.">
 <meta name="author" content="Bryan Sanchez">
 <link rel="canonical" href="https://brsanch.github.io/results/stabilizer-ame-15-3-nonexistence/">
-<meta property="og:title" content="No stabilizer AME(15,3) state exists; no [[11,2,5]]_3 stabilizer code; two [[15,0,7]]_3 graph states">
+<meta property="og:title" content="Exact Bounds and Graph-State Constructions for Qutrit Stabilizer Codes and Stabilizer AME States">
 <meta property="og:description" content="There is no stabilizer absolutely maximally entangled state of 15 qutrits, which completes the list of n for which a stabilizer AME(n,3) state exists.">
 <meta property="og:url" content="https://brsanch.github.io/results/stabilizer-ame-15-3-nonexistence/">
 <meta property="og:type" content="article">
-<meta name="citation_title" content="No stabilizer AME(15,3) state exists; no [[11,2,5]]_3 stabilizer code; two [[15,0,7]]_3 graph states">
+<meta name="citation_title" content="Exact Bounds and Graph-State Constructions for Qutrit Stabilizer Codes and Stabilizer AME States">
 <meta name="citation_author" content="Sanchez, Bryan">
 <meta name="citation_publication_date" content="2026/11/27">
-<meta name="citation_pdf_url" content="https://zenodo.org/records/24603361/files/qutrit_stabilizer_bounds_ame.pdf">
+<meta name="citation_pdf_url" content="https://brsanch.github.io/results/stabilizer-ame-15-3-nonexistence/paper.pdf">
 <meta name="citation_doi" content="10.5281/zenodo.24603361">
 <style>
 :root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5d5a55;--line:#dcd8cf;--accent:#1f5f8b;--code:#f1eee7;--ok:#2f6b3a;--warn:#8a5a12}
@@ -42,14 +42,16 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .terms{font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted)}
 footer{margin-top:3em;padding-top:1em;padding-bottom:3em;border-top:1px solid var(--line);font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "No stabilizer AME(15,3) state exists; no [[11,2,5]]_3 stabilizer code; two [[15,0,7]]_3 graph states", "abstract": "No stabilizer AME(15,3) state exists. Equivalently, no [[15,0,8]]_3 stabilizer code exists. With prior results, for n >= 2 a stabilizer AME(n,3) state exists if and only if n is in {2, 3, 4, 5, 6, 7, 9, 10}. No [[11,2,5]]_3 stabilizer code exists, pure or impure, so the largest distance of an [[11,2]]_3 stabilizer code is 4. Two local-Clifford-inequivalent [[15,0,7]]_3 qutrit graph states exist (one of them loopless). With the nonexistence of [[15,0,8]]_3 above, the largest distance of a [[15,0]]_3 stabilizer code is 7.", "description": "There is no stabilizer absolutely maximally entangled state of 15 qutrits, which completes the list of n for which a stabilizer AME(n,3) state exists.", "datePublished": "2026-11-27", "keywords": ["AME(15,3)", "[[15,0,8]]_3", "[[15,0,7]]_3", "[[11,2,5]]_3", "qutrit stabilizer code", "absolutely maximally entangled state", "6-uniform state", "LRAT"], "url": "https://brsanch.github.io/results/stabilizer-ame-15-3-nonexistence/", "creativeWorkStatus": "Preprint", "author": {"@type": "Person", "name": "Bryan Sanchez", "identifier": "https://orcid.org/0009-0000-6080-5407"}, "codeRepository": "https://github.com/Brsanch/qutrit-stabilizer-ame", "sameAs": "https://doi.org/10.5281/zenodo.24603361"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Exact Bounds and Graph-State Constructions for Qutrit Stabilizer Codes and Stabilizer AME States", "abstract": "I establish three exact results for qutrit (q = 3) quantum stabilizer codes and stabilizer absolutely maximally entangled (AME) states, resolving two open cells in Grassl’s code table and completing the classification of stabilizer qutrit AME states for all lengths n ≥ 2. First, I prove that no [[11, 2, 5]]_3 qutrit stabilizer code exists—neither pure nor impure—closing the smallest remaining open qutrit cell from d ∈ {4, 5} to d = 4. The proof combines 29 archived arbitrary-precision integer Farkas certificates on subcode-constrained split weight enumerators, the additive GF(9) MDS classification of Ball, Gamboa, and Lavrauw, canonical local-Clifford symplectic shortening, clausal refutations checked by lrat-check (with the 9 Subcase 4B proofs archived and also checked by cake_lpr), and an exact C bitset enumerator. Second, I prove that no stabilizer AME(15, 3) state ([[15, 0, 8]]_3 code) exists via a constant-support weight-8 dual-basis reduction over all 22 local-Clifford classes of self-dual [[7, 0, ≥ 3]]_3 codes (with all 155 surviving B_X refutations archived and checked by both lrat-check and cake_lpr), showing that, for n ≥ 2, a stabilizer AME(n, 3) state exists if and only if n ∈ {2, 3, 4, 5, 6, 7, 9, 10}. Third, I construct two local-Clifford-inequivalent Z₅-symmetric [[15, 0, 7]]_3 graph states, closing [[15, 0]]_3 from both sides to exact distance 7, and report floating-point feasibility diagnostics for a nonbinary Terwilliger SDP across nine qutrit cells.", "description": "There is no stabilizer absolutely maximally entangled state of 15 qutrits, which completes the list of n for which a stabilizer AME(n,3) state exists.", "datePublished": "2026-11-27", "keywords": ["AME(15,3)", "[[15,0,8]]_3", "[[15,0,7]]_3", "[[11,2,5]]_3", "qutrit stabilizer code", "absolutely maximally entangled state", "6-uniform state", "LRAT"], "url": "https://brsanch.github.io/results/stabilizer-ame-15-3-nonexistence/", "creativeWorkStatus": "Preprint", "author": {"@type": "Person", "name": "Bryan Sanchez", "identifier": "https://orcid.org/0009-0000-6080-5407"}, "codeRepository": "https://github.com/Brsanch/qutrit-stabilizer-ame", "sameAs": "https://doi.org/10.5281/zenodo.24603361", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://brsanch.github.io/results/stabilizer-ame-15-3-nonexistence/paper.pdf"}}</script>
 </head>
 <body>
 <header class="site"><a href="https://brsanch.github.io/">Bryan Sanchez · verified results</a></header>
 <main>
-<h1>No stabilizer AME(15,3) state exists; no [[11,2,5]]_3 stabilizer code; two [[15,0,7]]_3 graph states</h1>
+<h1>Exact Bounds and Graph-State Constructions for Qutrit Stabilizer Codes and Stabilizer AME States</h1>
 <p class="meta">Quantum error correction · 2026-11-27 · Preprint</p>
-<p class="lede">There is no stabilizer absolutely maximally entangled state of 15 qutrits, which completes the list of n for which a stabilizer AME(n,3) state exists.</p>
+<p>Bryan Sanchez · <a href="https://brsanch.github.io/results/stabilizer-ame-15-3-nonexistence/paper.pdf">Read PDF</a> · <a href="https://doi.org/10.5281/zenodo.24603361">Zenodo DOI</a> · <a href="https://github.com/Brsanch/qutrit-stabilizer-ame">Code</a></p>
+<h2>Abstract</h2>
+<p>I establish three exact results for qutrit (q = 3) quantum stabilizer codes and stabilizer absolutely maximally entangled (AME) states, resolving two open cells in Grassl’s code table and completing the classification of stabilizer qutrit AME states for all lengths n ≥ 2. First, I prove that no [[11, 2, 5]]_3 qutrit stabilizer code exists—neither pure nor impure—closing the smallest remaining open qutrit cell from d ∈ {4, 5} to d = 4. The proof combines 29 archived arbitrary-precision integer Farkas certificates on subcode-constrained split weight enumerators, the additive GF(9) MDS classification of Ball, Gamboa, and Lavrauw, canonical local-Clifford symplectic shortening, clausal refutations checked by lrat-check (with the 9 Subcase 4B proofs archived and also checked by cake_lpr), and an exact C bitset enumerator. Second, I prove that no stabilizer AME(15, 3) state ([[15, 0, 8]]_3 code) exists via a constant-support weight-8 dual-basis reduction over all 22 local-Clifford classes of self-dual [[7, 0, ≥ 3]]_3 codes (with all 155 surviving B_X refutations archived and checked by both lrat-check and cake_lpr), showing that, for n ≥ 2, a stabilizer AME(n, 3) state exists if and only if n ∈ {2, 3, 4, 5, 6, 7, 9, 10}. Third, I construct two local-Clifford-inequivalent Z₅-symmetric [[15, 0, 7]]_3 graph states, closing [[15, 0]]_3 from both sides to exact distance 7, and report floating-point feasibility diagnostics for a nonbinary Terwilliger SDP across nine qutrit cells.</p>
 <h2>Result</h2>
 <ul>
 <li>No stabilizer AME(15,3) state exists. Equivalently, no [[15,0,8]]_3 stabilizer code exists.</li>
@@ -68,22 +70,25 @@ footer{margin-top:3em;padding-top:1em;padding-bottom:3em;border-top:1px solid va
 <ul>
 <li>Several steps have no proof certificate and rest on unverified code: a C enumerator for the 10 hardest u = 6 classes of the [[11,2,5]]_3 result, the C enumerator that reduces AME(15,3) to the 155 certified SAT instances, the arc and gluing enumerators for the impure cases, the nauty-based local-Clifford classifications (cross-checked against the exact mass formula), and the Python code that builds the linear programs the Farkas certificates are checked against.</li>
 <li>The reductions from the nonexistence statements to the SAT instances are proved on paper in the manuscript&#x27;s appendix. They are not formalized, and the Python CNF encoders that implement them are unverified code.</li>
-<li>For the [[11,2,5]]_3 result, the 155 proofs at u = 5 and 39 proofs at u = 6 are several GB and are not archived. Their summaries are checked for consistency and the proofs are regenerated by scripts listed in the README; those proofs are checked by the unverified C checker lrat-check.</li>
+<li>The v1.0.1 archive includes summaries for the 155 u = 5 and 39 u = 6 proofs of the [[11,2,5]]_3 result. The raw proofs in those two groups are absent. The regeneration drivers can skip cases with completed checkpoints.</li>
 <li>The result relies on the published classification of additive MDS codes over F_9 by Ball, Gamboa and Lavrauw (2023).</li>
 <li>The existence of a non-stabilizer AME(15,3) state is not addressed and remains open.</li>
 </ul>
 </section>
 <h2>Check it yourself</h2>
-<p class="meta">Time: about 4 minutes (231 s measured on an Apple M-series workstation under load). Needs: Python 3.12 (as tested), clang, network access to download the release assets, lrat-check and cake_lpr on PATH.</p>
-<pre>git clone https://github.com/Brsanch/qutrit-stabilizer-ame &amp;&amp; cd qutrit-stabilizer-ame
+<p class="meta">Time: about 4 minutes in the recorded v1.0.1 run. Needs: Python 3.12 (as tested), clang, network access to download the release assets, lrat-check and cake_lpr on PATH.</p>
+<pre>git clone --branch v1.0.1 --depth 1 https://github.com/Brsanch/qutrit-stabilizer-ame &amp;&amp; cd qutrit-stabilizer-ame
 python3 -m venv .venv &amp;&amp; .venv/bin/pip install -e .
-PYTHON=.venv/bin/python bash scripts/verify_all.sh</pre>
-<p>This re-checks the archived certificates; the README lists the commands that regenerate them from scratch. The current script also has a Lean step that is skipped when Lean is not installed; the time above was measured without it.</p>
+PYTHON=.venv/bin/python bash scripts/verify_all.sh
+.venv/bin/python scripts/audit_proof_11_2_5.py | grep -F &#x27;*** COMPLETE PROOF VERIFIED:&#x27;</pre>
+<p>The v1.0.1 checkpoint auditor can print INCOMPLETE and exit successfully. The last command requires its explicit completion message. This checks saved summaries without regenerating the unarchived proofs.</p>
 <h2>Files</h2>
 <ul>
 <li><a href="https://github.com/Brsanch/qutrit-stabilizer-ame">Code and verification files (GitHub)</a></li>
-<li><a href="https://doi.org/10.5281/zenodo.24603361">Preprint (Zenodo)</a></li>
-<li>Code and certificates (Zenodo): <a href="https://doi.org/10.5281/zenodo.24600109">doi:10.5281/zenodo.24600109</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.24600109">Code and certificates on Zenodo (v1.0.1)</a></li>
+<li>Preprint: <a href="https://doi.org/10.5281/zenodo.24603361">doi:10.5281/zenodo.24603361</a></li>
+<li><a href="https://brsanch.github.io/publications/">All coding theory and finite geometry preprints</a></li>
+<li><a href="https://brsanch.github.io/certbounds/">CertBounds</a></li>
 </ul>
 <h2>How AI was used</h2>
 <p>Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content.</p>
