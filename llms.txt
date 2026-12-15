@@ -1,11 +1,16 @@
 # Bryan Sanchez — verified results
 
-> I'm Bryan Sanchez, an independent researcher. I do this work for fun, outside academia, with heavy use of AI tools (large language models) for search, computation, drafting and review. This site lists the results I consider finished. Each page states the result in the notation a specialist would search for, says how it was checked and what was not machine-checked, and gives the commands to check it yourself.
+> I'm Bryan Sanchez, an independent researcher. I use large language models extensively for literature searches, computation, drafting and review. Each page presents a result, explains how I checked it and where the computational checks stop, and gives commands to reproduce the calculations.
 
 Each result page gives the precise statement, how it was checked, what was not machine-checked, and the commands to check it. A machine-readable copy of everything is at https://brsanch.github.io/results.json
 
+[Selected preprints](https://brsanch.github.io/publications/)
+
 ## Results
 
+- [Binary-additive MDS codes on sixteen symbols and the ququart Singleton spectrum](https://brsanch.github.io/results/ququart-singleton-spectrum/): Exactly 36 parameter pairs attain Singleton equality at distance at least three for unassisted binary-additive ququart stabilizers. The classical result gives a sharp threshold for Reed–Solomon structure on sixteen symbols. (Preprint. Not peer reviewed.)
+- [Four projections and the classification of additive MDS lifts on sixteen symbols](https://brsanch.github.io/results/additive-mds-lifts/): Exactly two of the 203 ten-line classes left open by Ball, Gamboa and Lavrauw lift to eleven sites. Both lifts give the same parent when the distinguished site is forgotten. (Preprint. Not peer reviewed.)
+- [Pure quantum codes from elliptic curves in characteristic two: cubic classes, local recovery and symplectic rigidity](https://brsanch.github.io/results/elliptic-quantum-lrc/): For powers of two q ≥ 4, any elliptic curve with 3r rational points over GF(q²) gives a pure additive [[3r,r,r]]_q stabilizer code. The least number of helpers for one erasure is 2r − 1. (Preprint. Not peer reviewed.)
 - [Symmetric Boolean functions have degree at least n−3 for every 4 ≤ n ≤ 1650](https://brsanch.github.io/results/symmetric-boolean-degree-n-minus-3/): For every n from 4 to 1650, every nonconstant symmetric Boolean function on n variables has real degree at least n−3, the bound conjectured by von zur Gathen and Roche. This range is smaller than Sun and Wang's 2026 computer search (n ≤ 8192); the release provides public certificates that can be re-checked. (Computer-verified, not formally verified. Not peer reviewed.)
 - [Computer-assisted enclosure and weighted-L² spectral stability of a half-plane 1D-gSQG self-similar profile at α = 1/4, with a small parameter box](https://brsanch.github.io/results/hqsw-halfplane-profile-enclosure/): A computer-assisted proof encloses a unique odd smooth self-similar profile of half-plane 1D generalized SQG at α = 1/4, together with a small nearby parameter box and a weighted-L² spectral-stability result. Existence of profiles for every α in (0, 1/2) is due to Hou, Qin, Sire and Wu. (Preprint. Not peer reviewed.)
 - [Linear spectral theory and conditional nonlinear stability of the singular self-similar profile of the 1D Hou–Luo model](https://brsanch.github.io/results/houluo-singular-profile-stability/): The Chen–Huang–Li singular self-similar profile of the 1D Hou–Luo model has an explicit linear conjugation to a transport–damping operator, and is nonlinearly stable in a restricted class of perturbations. (Preprint. Not peer reviewed.)
@@ -19,7 +24,7 @@ Each result page gives the precise statement, how it was checked, what was not m
 
 ## Related
 
-- [CertBounds](https://brsanch.github.io/certbounds/): Machine-checked bounds for quantum error-correcting codes (SAT/LRAT certificates and Lean 4 theorems) and the checked status of claims from individual papers, including the results listed here.
+- [CertBounds](https://brsanch.github.io/certbounds/): A searchable table of bounds for quantum error-correcting codes, with proof certificates and a separate record of the claims checked for each indexed paper.
 
 ## Source
 

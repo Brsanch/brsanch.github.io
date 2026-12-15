@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import re
 import sys
 import xml.dom.minidom
@@ -55,6 +56,23 @@ for r in build.RESULTS:
 
 # 2. Committed output is exactly what the generator produces (no hand edits, no stale pages).
 expected = build.outputs()
+pdf_assets = set()
+for r in build.SELECTED:
+    rel = f"results/{r['slug']}/paper.pdf"
+    pdf_assets.add(rel)
+    path = ROOT / rel
+    pub = r["publication"]
+    if not pub.get("abstract") or not r["links"].get("doi"):
+        fail(f"{rel}: missing abstract or DOI")
+    if build.citation_pdf_url(r) != f"{build.BASE}/{rel}":
+        fail(f"{rel}: wrong citation PDF URL")
+    if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != pub.get("sha256"):
+        fail(f"{rel}: missing PDF or digest mismatch")
+    if build.result_url(r) not in expected["publications/index.html"]:
+        fail(f"{rel}: missing from the preprint list")
+for path in (ROOT / "results").glob("*/paper.pdf"):
+    if path.relative_to(ROOT).as_posix() not in pdf_assets:
+        fail(f"unlisted manuscript: {path}")
 for rel, text in expected.items():
     path = ROOT / rel
     if not path.exists():
@@ -78,7 +96,7 @@ for rel, text in expected.items():
         if href.startswith(base):
             local = href[len(base):].lstrip("/")
             target = local + "index.html" if local == "" or local.endswith("/") else local
-            if target not in expected:
+            if target not in expected and target not in pdf_assets:
                 fail(f"{rel}: internal link does not resolve: {href}")
         elif not href.startswith("https://"):
             fail(f"{rel}: link is not https: {href}")

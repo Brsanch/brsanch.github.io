@@ -15,6 +15,8 @@ DATA = json.loads((ROOT / "data" / "results.json").read_text(encoding="utf-8"))
 SITE = DATA["site"]
 RESULTS = DATA["results"]
 BASE = SITE["base_url"].rstrip("/")
+COLLECTION = f"{BASE}/publications/"
+SELECTED = [r for r in RESULTS if r.get("publication")]
 
 CSS = """
 :root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5d5a55;--line:#dcd8cf;--accent:#1f5f8b;--code:#f1eee7;--ok:#2f6b3a;--warn:#8a5a12}
@@ -136,6 +138,30 @@ def result_url(r: dict) -> str:
     return f"{BASE}/results/{r['slug']}/"
 
 
+def reading_links(r: dict) -> str:
+    """Use the same URLs for the collection and the article byline."""
+    links = r["links"]
+    items = [(links["citation_pdf_url"], "Read PDF")]
+    if links.get("alphaxiv"):
+        items.append((links["alphaxiv"], "alphaXiv"))
+    items.extend([(f'https://doi.org/{links["doi"]}', "Zenodo DOI"), (links["repo"], "Code")])
+    return " · ".join(f'<a href="{e(url)}">{label}</a>' for url, label in items)
+
+
+def render_publications() -> str:
+    body = "<h1>Selected preprints</h1>\n<p>Bryan Sanchez · Coding theory and finite geometry</p>\n"
+    for r in SELECTED:
+        body += (
+            f'<div class="entry"><h3><a href="{result_url(r)}">{e(r["title"])}</a></h3>\n'
+            f'<p class="meta">{e(r["date"])} · {e(r["status"])}</p>\n'
+            f'<p>{e(r["short"])}</p>\n<p>{reading_links(r)}</p></div>\n'
+        )
+    body += f'<p><a href="{BASE}/certbounds/">CertBounds tables and verification records</a></p>'
+    return page("Selected preprints — Bryan Sanchez",
+                "Coding theory and finite geometry preprints by Bryan Sanchez, with PDFs, code and verification records.",
+                COLLECTION, body, og_type="website")
+
+
 def render_result(r: dict) -> str:
     links = r["links"]
     link_items = [f'<li><a href="{e(links["repo"])}">Code and verification files (GitHub)</a></li>']
@@ -146,11 +172,20 @@ def render_result(r: dict) -> str:
             f'<li>{e(links["doi_label"])}: <a href="https://doi.org/{e(links["doi"])}">doi:{e(links["doi"])}</a></li>'
         )
     check = r["check"]
+    pub = r.get("publication")
+    lead = f'<p class="lede">{e(r["short"])}</p>\n'
+    if pub:
+        lead = (
+            f'<p>{e(SITE["author"])} · {reading_links(r)}</p>\n'
+            f'<h2>Abstract</h2>\n<p>{e(pub["abstract"])}</p>\n'
+        )
+        link_items.append(f'<li><a href="{COLLECTION}">Selected preprints</a></li>')
+        link_items.append(f'<li><a href="{BASE}/certbounds/">CertBounds</a></li>')
     body = (
         f"<h1>{e(r['title'])}</h1>\n"
         f'<p class="meta">{e(r["field"])} · {e(r["date"])} · {e(r["status"])}</p>\n'
-        f'<p class="lede">{e(r["short"])}</p>\n'
-        "<h2>Result</h2>\n" + ul(r["statements"])
+        + lead
+        + "<h2>Result</h2>\n" + ul(r["statements"])
         + '<section class="yes"><h2>How it was checked</h2>\n' + ul(r["verified"]) + "</section>\n"
         + '<section class="no"><h2>What is not machine-checked</h2>\n' + ul(r["not_verified"]) + "</section>\n"
         + "<h2>Check it yourself</h2>\n"
@@ -184,6 +219,11 @@ def render_result(r: dict) -> str:
     pdf = citation_pdf_url(r)
     if doi:
         jsonld["sameAs"] = f"https://doi.org/{doi}"
+    if pub:
+        jsonld["abstract"] = pub["abstract"]
+        jsonld["encoding"] = {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": pdf}
+        if links.get("alphaxiv"):
+            jsonld["sameAs"] = [jsonld["sameAs"], links["alphaxiv"]]
     return page(
         f"{r['title']} — {SITE['author']}",
         r["short"],
@@ -227,6 +267,7 @@ def render_index() -> str:
     body = (
         "<h1>Verified results</h1>\n"
         + "".join(f"<p>{e(p)}</p>\n" for p in SITE["about"])
+        + f'<p><a href="{COLLECTION}">Selected preprints in coding theory and finite geometry</a></p>\n'
         + "<h2>Results</h2>\n"
         + entries
         + render_related_html()
@@ -257,6 +298,8 @@ def render_llms() -> str:
         "and the commands to check it. A machine-readable copy of everything is at "
         f"{BASE}/results.json",
         "",
+        f"[Selected preprints]({COLLECTION})",
+        "",
         "## Results",
         "",
     ]
@@ -277,6 +320,7 @@ def render_sitemap() -> str:
     for i, u in enumerate(urls):
         lastmod = latest if i == 0 else RESULTS[i - 1]["date"]
         out.append(f"  <url><loc>{e(u)}</loc><lastmod>{lastmod}</lastmod></url>")
+    out.append(f"  <url><loc>{e(COLLECTION)}</loc><lastmod>{max((r['date'] for r in SELECTED), default=latest)}</lastmod></url>")
     out.append("</urlset>")
     return "\n".join(out) + "\n"
 
@@ -294,6 +338,7 @@ def public_json() -> str:
 def outputs() -> dict[str, str]:
     files = {
         "index.html": render_index(),
+        "publications/index.html": render_publications(),
         "results.json": public_json(),
         "llms.txt": render_llms(),
         "sitemap.xml": render_sitemap(),
