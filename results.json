@@ -584,7 +584,7 @@
       "field": "Quantum error correction",
       "date": "2026-11-27",
       "status": "Preprint",
-      "short": "There is no stabilizer absolutely maximally entangled state of 15 qutrits, which completes the list of n for which a stabilizer AME(n,3) state exists.",
+      "short": "There is no stabilizer absolutely maximally entangled state of 15 qutrits, which completes the list of n for which a stabilizer AME(n,3) state exists. The December revision is on alphaXiv. The PDF and DOI link to the November original.",
       "statements": [
         "No stabilizer AME(15,3) state exists. Equivalently, no [[15,0,8]]_3 stabilizer code exists.",
         "With prior results, for n >= 2 a stabilizer AME(n,3) state exists if and only if n is in {2, 3, 4, 5, 6, 7, 9, 10}.",
@@ -607,22 +607,22 @@
         "164 archived CNF+LRAT proofs (9 for one subcase of the [[11,2,5]]_3 result, 155 for the AME(15,3) step) are checked by both lrat-check and the formally verified checker cake_lpr. The CNF files are regenerated from the encoders and compared byte-for-byte, except for 4 completeness formulas, which are checked by their base-clause prefix and by re-verifying all 1,872 blocked supercodes."
       ],
       "not_verified": [
-        "Several steps have no proof certificate and rest on unverified code: a C enumerator for the 10 hardest u = 6 classes of the [[11,2,5]]_3 result, the C enumerator that reduces AME(15,3) to the 155 certified SAT instances, the arc and gluing enumerators for the impure cases, the nauty-based local-Clifford classifications (cross-checked against the exact mass formula), and the Python code that builds the linear programs the Farkas certificates are checked against.",
+        "Several steps have no proof certificate and rest on unverified code: a C enumerator for the 10 remaining u = 6 classes of the [[11,2,5]]_3 result, the C enumerator that reduces AME(15,3) to the 155 certified SAT instances, the arc and gluing enumerators for the impure cases, the nauty-based local-Clifford classifications (cross-checked against the exact mass formula), and the Python code that builds the linear programs the Farkas certificates are checked against.",
         "The reductions from the nonexistence statements to the SAT instances are proved on paper in the manuscript's appendix. They are not formalized, and the Python CNF encoders that implement them are unverified code.",
-        "The v1.0.1 archive includes summaries for the 155 u = 5 and 39 u = 6 proofs of the [[11,2,5]]_3 result. The raw proofs in those two groups are absent. The regeneration drivers can skip cases with completed checkpoints.",
+        "For [[11,2,5]]_3, the v1.0.1 archive has only summaries of the clausal checks for 155 classes at u = 5 and 39 at u = 6. The pure-case drivers skip completed classes. The u = 6 symmetry settings in the release give different formula sizes from the original runs.",
         "The result relies on the published classification of additive MDS codes over F_9 by Ball, Gamboa and Lavrauw (2023).",
-        "The existence of a non-stabilizer AME(15,3) state is not addressed and remains open."
+        "The argument concerns stabilizer states. It leaves non-stabilizer AME(15,3) states outside its scope."
       ],
       "check": {
-        "time": "about 4 minutes in the recorded v1.0.1 run",
-        "needs": "Python 3.12 (as tested), clang, network access to download the release assets, lrat-check and cake_lpr on PATH",
+        "time": "The original check took about four minutes. The corrected version also runs additional tests and, if installed, Lean",
+        "needs": "Python 3.11 or later, clang, CaDiCaL, lrat-check and cake_lpr on PATH, curl, tar and network access. The optional Lean check uses Lean 4.29.0",
         "commands": [
-          "git clone --branch v1.0.1 --depth 1 https://github.com/Brsanch/qutrit-stabilizer-ame && cd qutrit-stabilizer-ame",
+          "curl -fL https://github.com/Brsanch/qutrit-stabilizer-ame/archive/db8cd71e07b6ebab1ce45e1ce71db5aa057f68ff.tar.gz -o qutrit-source.tar.gz",
+          "tar -xzf qutrit-source.tar.gz && cd qutrit-stabilizer-ame-db8cd71e07b6ebab1ce45e1ce71db5aa057f68ff",
           "python3 -m venv .venv && .venv/bin/pip install -e .",
-          "PYTHON=.venv/bin/python bash scripts/verify_all.sh",
-          ".venv/bin/python scripts/audit_proof_11_2_5.py | grep -F '*** COMPLETE PROOF VERIFIED:'"
+          "PYTHON=.venv/bin/python bash scripts/verify_all.sh"
         ],
-        "note": "The v1.0.1 checkpoint auditor can print INCOMPLETE and exit successfully. The last command requires its explicit completion message. This checks saved summaries without regenerating the unarchived proofs."
+        "note": "These commands use the corrected checker with the v1.0.1 data. The original checker could print INCOMPLETE and exit successfully. The corrected version rejects missing cases and checks saved summaries without regenerating the absent proofs."
       },
       "links": {
         "repo": "https://github.com/Brsanch/qutrit-stabilizer-ame",
@@ -631,12 +631,18 @@
         "doi": "10.5281/zenodo.24603361",
         "doi_label": "Preprint",
         "citation_pdf_url": "https://brsanch.github.io/results/stabilizer-ame-15-3-nonexistence/paper.pdf",
-        "citation_doi": "10.5281/zenodo.24603361"
+        "citation_doi": "10.5281/zenodo.24603361",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.qutrit-stabilizer-codes-ame"
       },
       "publication": {
         "featured": false,
         "abstract": "I establish three exact results for qutrit (q = 3) quantum stabilizer codes and stabilizer absolutely maximally entangled (AME) states, resolving two open cells in Grassl’s code table and completing the classification of stabilizer qutrit AME states for all lengths n ≥ 2. First, I prove that no [[11, 2, 5]]_3 qutrit stabilizer code exists—neither pure nor impure—closing the smallest remaining open qutrit cell from d ∈ {4, 5} to d = 4. The proof combines 29 archived arbitrary-precision integer Farkas certificates on subcode-constrained split weight enumerators, the additive GF(9) MDS classification of Ball, Gamboa, and Lavrauw, canonical local-Clifford symplectic shortening, clausal refutations checked by lrat-check (with the 9 Subcase 4B proofs archived and also checked by cake_lpr), and an exact C bitset enumerator. Second, I prove that no stabilizer AME(15, 3) state ([[15, 0, 8]]_3 code) exists via a constant-support weight-8 dual-basis reduction over all 22 local-Clifford classes of self-dual [[7, 0, ≥ 3]]_3 codes (with all 155 surviving B_X refutations archived and checked by both lrat-check and cake_lpr), showing that, for n ≥ 2, a stabilizer AME(n, 3) state exists if and only if n ∈ {2, 3, 4, 5, 6, 7, 9, 10}. Third, I construct two local-Clifford-inequivalent Z₅-symmetric [[15, 0, 7]]_3 graph states, closing [[15, 0]]_3 from both sides to exact distance 7, and report floating-point feasibility diagnostics for a nonbinary Terwilliger SDP across nine qutrit cells.",
-        "sha256": "8ffb80e4baeee34961d1f1f50e70d0fa3b221e64656b36a3a70f385d61b85cf2"
+        "sha256": "8ffb80e4baeee34961d1f1f50e70d0fa3b221e64656b36a3a70f385d61b85cf2",
+        "followup": {
+          "note": "The December 15 revision corrects the shortening argument, proves that the punctured code covers the exceptional class and separates archived proofs from search summaries. Both distance bounds are unchanged. The PDF and DOI above refer to the November 27 original.",
+          "label": "Read the corrected preprint on alphaXiv",
+          "url": "https://www.alphaxiv.org/abs/2612.qutrit-stabilizer-codes-ame"
+        }
       },
       "url": "https://brsanch.github.io/results/stabilizer-ame-15-3-nonexistence/",
       "ai_statement": "Large language models assisted with computational exploration, implementation of the verification scripts, proof drafting, manuscript editing and pre-submission review. The author reviewed and ran the verification described on this page and takes responsibility for the content."
