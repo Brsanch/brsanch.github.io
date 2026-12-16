@@ -25,22 +25,22 @@
       "slug": "ququart-singleton-spectrum",
       "title": "Binary-additive MDS codes on sixteen symbols and the ququart Singleton spectrum",
       "field": "Coding theory",
-      "date": "2026-12-14",
-      "status": "Preprint. Not peer reviewed.",
-      "short": "Exactly 36 parameter pairs attain Singleton equality at distance at least three for unassisted binary-additive ququart stabilizers. The classical result gives a sharp threshold for Reed–Solomon structure on sixteen symbols.",
+      "date": "2026-12-15",
+      "status": "Revised preprint (v2). Not peer reviewed.",
+      "short": "At length twelve, all 21 binary-additive MDS classes on sixteen symbols with integral symbol dimension and codimension at least four admit a field-linear model. Six lie outside the projective generalized Reed–Solomon family.",
       "verified": [
-        "The verifier regenerates both sets of finite records and compares them byte for byte. It checks extension coverage, recomputes the rank tests and reconstructs the table of 36 pairs.",
-        "The quantum search covers g = 6 and 7. The classical search covers g = 8 through 13. At common partial-spread sizes 4 through 9 the check compares frame and map counts."
+        "The verifier regenerates the classical and quantum graph records, compares them byte for byte with the archive and reconstructs the table of 36 parameter pairs.",
+        "At length twelve the verifier reconstructs the classification and compares two adjacency algorithms in the balanced case. For all 530 rejected candidates in dimensions five and six, it checks a singular minor and a nonzero kernel vector."
       ],
       "not_verified": [
-        "The mathematical reductions and coverage arguments are written proofs. The computation relies on the implementation, compiler and runtime.",
-        "The generator and checker within each family were developed together. Agreement of counts does not compare the two searches element by element."
+        "The mathematical reductions and coverage arguments are written proofs. The finite checks depend on the implementation, compiler, runtime and hardware.",
+        "The two balanced adjacency procedures share input data and code. The stabilizer spectrum does not cover general nonadditive quantum codes."
       ],
       "links": {
         "repo": "https://github.com/Brsanch/ququart-singleton-spectrum",
-        "paper": "https://github.com/Brsanch/ququart-singleton-spectrum/releases/tag/v1.0.0",
-        "paper_label": "Verification files and source (v1.0.0)",
-        "doi": "10.5281/zenodo.25223057",
+        "paper": "https://github.com/Brsanch/ququart-singleton-spectrum/releases/tag/v2.0.0",
+        "paper_label": "Verification files and source (v2.0.0)",
+        "doi": "10.5281/zenodo.25264295",
         "doi_label": "Preprint",
         "citation_pdf_url": "https://brsanch.github.io/results/ququart-singleton-spectrum/paper.pdf",
         "alphaxiv": "https://www.alphaxiv.org/abs/2612.ququart-singleton-spectrum"
@@ -51,27 +51,36 @@
         "additive codes",
         "partial spreads",
         "Reed-Solomon codes",
-        "stabilizer codes"
+        "stabilizer codes",
+        "field linearity",
+        "length twelve",
+        "GF(16)"
       ],
       "publication": {
-        "abstract": "Let a binary-linear code on sixteen symbols have integral dimension and codimension at least four in symbols. If it is maximum distance separable, its length is at most 17. From length 13 onwards it is equivalent to a projective generalized Reed–Solomon code under permutations and independent invertible binary symbol maps. A field-linear example of length 12 shows that the threshold is sharp. Our computer-assisted proof uses exact binary arithmetic to verify covers of partial spreads and reconstruct all lifts of a third row. The projective line exhausts two compatibility counts. In the remaining case 56 of 476 four-cliques fail a minor involving three added rows. In each surviving array the blocks lie in one field and the entrywise reciprocal matrix has rank two. We apply the result to unassisted binary-additive ququart stabilizers, allowing arbitrary nonsingular alternating forms on the coordinates. A fourth-row extension test and a rank test on alternating systems complete the existence table. Exactly 36 parameter pairs attain Singleton equality at distance at least three. Under the minimum nonzero stabilizer weight convention the self-dual lengths at this cutoff are 4, 6 and 10. We also determine the symplectic equivalence classes for generalized Reed–Solomon checks of dimension at least five.",
-        "sha256": "8801f5519db53568f2920db7ba80e3c9e3c7f6915c3e4ced2d7294b5ed0b78c2",
-        "featured": true
+        "abstract": "Binary-additive maximum distance separable codes on sixteen symbols have two different rigidity thresholds. Assume integral symbol dimension and codimension at least four, and allow permutations and independent invertible binary maps on the symbols. We show that every such code of length at least twelve admits a linear realization over the field of order sixteen. The earlier eleven-site lifting example shows sharpness. At length twelve the binary classification gives exactly the scalar orbits tabulated by Kéri. There are twenty-one classes across five dimensions. Six lie outside the projective generalized Reed–Solomon family. We match the exceptional binary classes to Kéri's listed arcs and determine their full binary automorphism groups, including the kernel on sites. These six classes are precisely those admitting no binary-additive extension at fixed dimension. The proof uses exact finite computation on partial spreads, compatible lifts and block minors. In the balanced case all 1,250 surviving presentations admit a scalar model. Every rejected clique has an explicit singular minor. We retain the earlier sharp projective threshold of thirteen, the length bound seventeen and the Singleton spectrum for unassisted binary-additive ququart stabilizer codes. Exactly thirty-six parameter pairs attain equality at distance at least three.",
+        "sha256": "651a2faebbede133d1ee77f3f1df1cedb3ba8f28923fdb0bee5bf31b2be97809",
+        "featured": true,
+        "followup": {
+          "note": "The original spectrum identifies which parameter pairs occur. A separate paper counts the local equivalence classes realizing the ten triples at distance at least five.",
+          "url": "https://brsanch.github.io/results/ququart-stabilizer-classes/",
+          "label": "Local equivalence classes of binary-additive ququart quantum MDS codes at distance at least five"
+        }
       },
       "statements": [
-        "For binary-additive MDS codes on sixteen symbols with integral symbol dimension and codimension both at least four, the maximum length is 17. At lengths 13–17 every such code is projective generalized Reed–Solomon up to site permutations and independent invertible binary symbol maps. A field-linear [12,4,9] example shows the threshold is sharp.",
-        "For k = 0, distance means the minimum nonzero stabilizer weight. The self-dual lengths at this cutoff are 4, 6 and 10. The paper credits earlier CertBounds exclusions and the constructions in McGuire’s Table 2."
+        "For binary-additive MDS codes on sixteen symbols with integral symbol dimension and codimension each at least four, the maximum length is 17. Under site permutations and independent invertible binary symbol maps, field linearity holds from length 12 and projective generalized Reed–Solomon form from length 13. Both thresholds are sharp.",
+        "The 21 classes at length 12 split into 4, 4, 5, 4 and 4 classes in dimensions 4 through 8. They recover Kéri’s scalar lists. Exactly six classes lie outside the projective generalized Reed–Solomon family. Those six admit no binary-additive extension at fixed dimension.",
+        "For unassisted binary-additive ququart stabilizers, exactly 36 parameter pairs (n, k) attain Singleton equality at distance at least three. For k = 0, distance means minimum nonzero stabilizer weight. The self-dual lengths at this cutoff are 4, 6 and 10."
       ],
-      "ai_statement": "OpenAI Codex assisted with mathematical development, programming, verification, literature searches and drafting. Qwen assisted with preliminary prose. Google Gemini via Antigravity provided critical reading of earlier material. The author takes responsibility for the content.",
+      "ai_statement": "The idea developed through human and AI input. OpenAI Codex carried out literature searches, mathematical analysis, programming, verification and drafting. Qwen helped with preliminary prose. Gemini reviewed an earlier draft. The author takes responsibility for the content.",
       "check": {
-        "time": "several minutes on one CPU",
-        "needs": "Python 3.10 or later, GCC or Clang with C++17 and POSIX threads, and an executable temporary directory",
+        "time": "several minutes",
+        "needs": "Python 3.10 or later with assertions enabled, a C++17 compiler with GCC or Clang bit operations, POSIX threads and a writable temporary directory that permits execution",
         "commands": [
-          "git clone --depth 1 --branch v1.0.0 https://github.com/Brsanch/ququart-singleton-spectrum.git",
+          "git clone --depth 1 --branch v2.0.0 https://github.com/Brsanch/ququart-singleton-spectrum.git",
           "cd ququart-singleton-spectrum",
           "python3 verify.py"
         ],
-        "note": "Use python3 verify.py --check to check archived records without rerunning the generators."
+        "note": "Use python3 verify.py --check to check the archived records without rerunning the original graph generators."
       }
     },
     {
@@ -178,6 +187,61 @@
         ],
         "note": "For the algebra alone, run python3 -B orbits.py, python3 -B binary_check.py and python3 -B test_checks.py in sequence. The full check also compares text extracted from the rebuilt and archived PDFs."
       }
+    },
+    {
+      "slug": "ququart-stabilizer-classes",
+      "title": "Local equivalence classes of binary-additive ququart quantum MDS codes at distance at least five",
+      "field": "Quantum error correction",
+      "date": "2026-12-15",
+      "status": "Preprint. Not peer reviewed.",
+      "short": "For unassisted binary-additive ququart stabilizer codes attaining Singleton equality at distance at least five, ten parameter triples give 40 classes. Local symplectic and local unitary equivalence give the same classes when both allow site permutations.",
+      "links": {
+        "repo": "https://github.com/Brsanch/ququart-stabilizer-classes",
+        "paper": "https://github.com/Brsanch/ququart-stabilizer-classes/releases/tag/v1.0.0",
+        "paper_label": "Verification files and source (v1.0.0)",
+        "doi": "10.5281/zenodo.25264294",
+        "doi_label": "Preprint",
+        "citation_pdf_url": "https://brsanch.github.io/results/ququart-stabilizer-classes/paper.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.ququart-stabilizer-classes"
+      },
+      "publication": {
+        "abstract": "We classify unassisted binary-additive ququart stabilizer codes attaining the quantum Singleton bound at distance at least five. The ten attainable parameter sets in the earlier spectrum give forty classes under site permutations and independent binary symplectic maps. The same forty classes result under arbitrary unitary changes on individual ququarts and permutations. The counts at distances five, six and seven are respectively thirty-two, seven and one. Exactly six classes are self-dual, all on ten sites. Shortening gives a bijection from these six classes to the six nine-site codes at distance five. Exactly ten classes admit linear Pauli labels over the field of order four. The proof combines exact finite searches with a reduction to alternating forms on polynomial evaluation codes. We track these forms through each binary change of coordinates and determine automorphism orders for the label spaces. A distribution of local commutators on minimum supports distinguishes the resulting classes and identifies several earlier constructions. The search concerns stabilizers and does not classify general absolutely maximally entangled states.",
+        "sha256": "fc88d74c326feb5e9c3812350dd1122dfe47d99ad7f15c6907be4d70398ffe2d",
+        "featured": false
+      },
+      "check": {
+        "time": "several minutes",
+        "needs": "Python 3.10 or later with assertions enabled, a C++17 compiler with GCC or Clang bit operations, POSIX threads and a writable temporary directory that permits execution",
+        "commands": [
+          "git clone --depth 1 --branch v1.0.0 https://github.com/Brsanch/ququart-stabilizer-classes.git",
+          "cd ququart-stabilizer-classes",
+          "python3 verify.py"
+        ],
+        "note": "Use python3 verify.py --check to check the archived records without rerunning the original graph generators."
+      },
+      "ai_statement": "The idea developed through human and AI input. The manuscript credits OpenAI Codex for mathematics, implementation and writing, and a local Qwen model for preliminary wording and a small arithmetic routine. The author takes responsibility for the content.",
+      "statements": [
+        "At quantum Singleton equality (n − k = 2(d − 1)), the ten attainable (n, k, d) triples for unassisted binary-additive stabilizers on ququarts with d ≥ 5 give exactly 40 local equivalence classes under site permutations and independent binary symplectic maps.",
+        "Arbitrary products of single-ququart unitaries and permutations give the same classes. There are 32 at distance five, seven at distance six and one at distance seven.",
+        "All six self-dual classes have ten sites. Shortening pairs them bijectively with the six nine-site classes at distance five. Exactly ten of the 40 classes admit linear Pauli labels over GF(4)."
+      ],
+      "verified": [
+        "The verifier regenerates the graph records and checks the orbit calculations. It compares the full local commutator profiles and distinguishes all 40 representatives.",
+        "A separate incidence check shortens each ten-site presentation at its three added systematic sites and recovers all 747 nine-site records exactly once, including the frame, indices, blocks, and remaining forms. It checks the six class pairings and the group index of ten for each."
+      ],
+      "not_verified": [
+        "The reductions to finite searches and the argument for local unitary equivalence are written proofs. The computations share inputs and rely on the implementation, compiler, runtime and hardware.",
+        "The classification uses the Pauli system based on the additive group of GF(4). It leaves open general absolutely maximally entangled states and nonadditive codes."
+      ],
+      "search_terms": [
+        "quantum MDS codes",
+        "ququart stabilizers",
+        "local unitary equivalence",
+        "binary symplectic maps",
+        "quantum Singleton bound",
+        "shortening",
+        "Pauli labels"
+      ]
     },
     {
       "slug": "partial-spread-stabilizers",
