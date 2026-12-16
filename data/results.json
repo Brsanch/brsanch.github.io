@@ -18,6 +18,22 @@
         "short": "A searchable table of bounds for quantum error-correcting codes, with proof certificates and a separate record of the claims checked for each indexed paper.",
         "sitemap": "https://brsanch.github.io/certbounds/sitemap.xml"
       }
+    ],
+    "ml_preprints": [
+      {
+        "title": "Correcting Suppressed Log-Probabilities in Language Models with Post-Transformer Adapters",
+        "url": "https://arxiv.org/abs/2604.14174",
+        "citation": "arXiv:2604.14174v2 · Revised 17 April 2026",
+        "short": "The paper studies how a small adapter changes the probabilities assigned to factual completions by three sizes of Qwen3.",
+        "links": {
+          "Read PDF": "https://arxiv.org/pdf/2604.14174v2",
+          "arXiv DOI": "https://doi.org/10.48550/arXiv.2604.14174",
+          "alphaXiv": "https://www.alphaxiv.org/abs/2604.14174",
+          "Weights and data": "https://huggingface.co/bsanch52/qwen3-adapter-correction",
+          "Zenodo (24 March)": "https://zenodo.org/records/19198951",
+          "Zenodo (25 March)": "https://zenodo.org/records/19211466"
+        }
+      }
     ]
   },
   "results": [

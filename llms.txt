@@ -4,7 +4,7 @@
 
 Each result page gives the precise statement, how it was checked, what was not machine-checked, and the commands to check it. A machine-readable copy of everything is at https://brsanch.github.io/results.json
 
-[Coding theory and finite geometry preprints](https://brsanch.github.io/publications/)
+[Selected preprints](https://brsanch.github.io/publications/)
 
 ## Results
 
@@ -27,6 +27,10 @@ Each result page gives the precise statement, how it was checked, what was not m
 - [Computer-assisted enclosure of the critical α = 1/2 self-similar profile of 1D generalized SQG](https://brsanch.github.io/results/gsqg-critical-profile-enclosure/): Rigorous interval-arithmetic enclosures of the critical α = 1/2 self-similar blowup profile, its support radius, boundary slope and leading eigenvalue. Existence, positivity and uniqueness of this profile were proved by Huang, Tong and Wei (2023); this work adds certified numerical bounds. (Preprint.)
 - [Two singular self-similar families for the generalized Constantin–Lax–Majda model: exact conjugation and stability of the second family](https://brsanch.github.io/results/gclm-singular-profile-stability/): For the generalized Constantin–Lax–Majda equation with a < 0, a second exact family of singular self-similar profiles that crosses the known family at a = -1, with a nonlinear stability result for the second family and a linear coercivity bound for the known one. (Preprint. Not peer reviewed.)
 - [Contrastive pretraining teaches format generation, not new behavioral knowledge](https://brsanch.github.io/results/contrastive-pretraining-format-generation/): Adding a small share of contrastive examples to pretraining lets a 7M-parameter language model score higher than a 34M one on bias and sycophancy tests, and the gain comes mostly from the model learning to produce the answer format. (Accepted at CAISc 2026 (1st Conference for AI Scientists), Open-Ended Problems track, archival. That track was reviewed by AI agents and then by humans.)
+
+## Machine learning preprints
+
+- [Correcting Suppressed Log-Probabilities in Language Models with Post-Transformer Adapters](https://arxiv.org/abs/2604.14174) · arXiv:2604.14174v2 · Revised 17 April 2026
 
 ## Related
 

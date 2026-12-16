@@ -148,8 +148,26 @@ def reading_links(r: dict) -> str:
     return " · ".join(f'<a href="{e(url)}">{label}</a>' for url, label in items)
 
 
+def render_ml_preprints() -> str:
+    """Citations to externally hosted papers, separate from the verified results."""
+    papers = SITE.get("ml_preprints", [])
+    if not papers:
+        return ""
+    body = "<h2>Machine learning preprints</h2>\n"
+    for paper in papers:
+        links = " · ".join(
+            f'<a href="{e(url)}">{e(label)}</a>' for label, url in paper["links"].items()
+        )
+        body += (
+            f'<div class="entry"><h3><a href="{e(paper["url"])}">{e(paper["title"])}</a></h3>\n'
+            f'<p class="meta">{e(SITE["author"])} · {e(paper["citation"])}</p>\n'
+            f'<p>{e(paper["short"])}</p>\n<p>{links}</p></div>\n'
+        )
+    return body
+
+
 def render_publications() -> str:
-    body = "<h1>Preprints</h1>\n<p>Bryan Sanchez · Coding theory and finite geometry</p>\n"
+    body = "<h1>Preprints</h1>\n<p>Bryan Sanchez · Coding theory, finite geometry and machine learning</p>\n"
     for featured, heading in ((True, "Featured preprints"), (False, "Other preprints")):
         papers = [r for r in PUBLICATIONS if r["publication"]["featured"] is featured]
         if not papers:
@@ -164,8 +182,9 @@ def render_publications() -> str:
                 f'<p>{e(r["short"])}</p>\n<p>{reading_links(r)}</p></div>\n'
             )
     body += f'<p><a href="{BASE}/certbounds/">CertBounds tables and verification records</a></p>'
-    return page("Coding theory and finite geometry preprints — Bryan Sanchez",
-                "Coding theory and finite geometry preprints by Bryan Sanchez, with PDFs, code and verification records.",
+    body += render_ml_preprints()
+    return page("Preprints — Bryan Sanchez",
+                "Preprints by Bryan Sanchez on coding theory, finite geometry and machine learning.",
                 COLLECTION, body, og_type="website")
 
 
@@ -279,9 +298,10 @@ def render_index() -> str:
     body = (
         "<h1>Verified results</h1>\n"
         + "".join(f"<p>{e(p)}</p>\n" for p in SITE["about"])
-        + f'<p><a href="{COLLECTION}">Coding theory and finite geometry preprints</a></p>\n'
+        + f'<p><a href="{COLLECTION}">Browse selected preprints</a></p>\n'
         + "<h2>Results</h2>\n"
         + entries
+        + render_ml_preprints()
         + render_related_html()
     )
     description = "Mathematical and computational results by Bryan Sanchez, each with how it was checked and how to check it yourself."
@@ -310,13 +330,17 @@ def render_llms() -> str:
         "and the commands to check it. A machine-readable copy of everything is at "
         f"{BASE}/results.json",
         "",
-        f"[Coding theory and finite geometry preprints]({COLLECTION})",
+        f"[Selected preprints]({COLLECTION})",
         "",
         "## Results",
         "",
     ]
     for r in RESULTS:
         lines.append(f"- [{r['title']}]({result_url(r)}): {r['short']} ({r['status']})")
+    if SITE.get("ml_preprints"):
+        lines += ["", "## Machine learning preprints", ""]
+        for paper in SITE["ml_preprints"]:
+            lines.append(f"- [{paper['title']}]({paper['url']}) · {paper['citation']}")
     related = SITE.get("related") or []
     if related:
         lines += ["", "## Related", ""]
@@ -342,6 +366,7 @@ def public_json() -> str:
         "author": SITE["author"],
         "orcid": f"https://orcid.org/{SITE['orcid']}",
         "about": SITE["about"],
+        "ml_preprints": SITE.get("ml_preprints", []),
         "results": [dict(r, url=result_url(r), ai_statement=r.get("ai_statement", SITE["ai_statement"])) for r in RESULTS],
     }
     return json.dumps(public, indent=2, ensure_ascii=False) + "\n"
