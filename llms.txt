@@ -30,7 +30,7 @@ Each result page gives the precise statement, how it was checked, what was not m
 
 ## Machine learning preprints
 
-- [Correcting Suppressed Log-Probabilities in Language Models with Post-Transformer Adapters](https://arxiv.org/abs/2604.14174) · arXiv:2604.14174v2 · Revised 17 April 2026
+- [When post-transformer adapters improve rankings but reduce completion probabilities in Qwen3](https://arxiv.org/abs/2604.14174) · arXiv:2604.14174v3 · Revised 16 December 2026
 
 ## Related
 
