@@ -27,7 +27,9 @@
         "short": "The revision corrects the scoring baseline and shows that, on Qwen3 base models, an adapter can raise a designated answer’s rank while lowering its probability.",
         "links": {
           "Read PDF (v3)": "https://arxiv.org/pdf/2604.14174v3",
-          "Code and score data (v3)": "https://arxiv.org/src/2604.14174v3/anc/README.md",
+          "GitHub code and scores": "https://github.com/Brsanch/qwen3-adapter-replication",
+          "Release v1.0.0": "https://github.com/Brsanch/qwen3-adapter-replication/releases/tag/v1.0.0",
+          "arXiv source and data": "https://arxiv.org/src/2604.14174v3",
           "arXiv DOI": "https://doi.org/10.48550/arXiv.2604.14174",
           "alphaXiv": "https://www.alphaxiv.org/abs/2604.14174",
           "Earlier arXiv version (v2; superseded)": "https://arxiv.org/abs/2604.14174v2",
