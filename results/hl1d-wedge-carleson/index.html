@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharp Wedge–Herglotz inequalities, Carleson quadratic damping, and structural identities for the 1D viscous Hou–Luo system — Bryan Sanchez</title>
+<meta name="description" content="Purely analytic harmonic-analysis inequalities, structural identities, weighted Sobolev local well-posedness, and analytic obstructions to five auxiliary closure mechanisms for the 1D viscous Hou–Luo system. The finite-horizon quarter-power concentration problem remains open.">
+<meta name="author" content="Bryan Sanchez">
+<link rel="canonical" href="https://brsanch.github.io/results/hl1d-wedge-carleson/">
+<meta property="og:title" content="Sharp Wedge–Herglotz inequalities, Carleson quadratic damping, and structural identities for the 1D viscous Hou–Luo system">
+<meta property="og:description" content="Purely analytic harmonic-analysis inequalities, structural identities, weighted Sobolev local well-posedness, and analytic obstructions to five auxiliary closure mechanisms for the 1D viscous Hou–Luo system. The finite-horizon quarter-power concentration problem remains open.">
+<meta property="og:url" content="https://brsanch.github.io/results/hl1d-wedge-carleson/">
+<meta property="og:type" content="article">
+<meta name="citation_title" content="Sharp Wedge–Herglotz inequalities, Carleson quadratic damping, and structural identities for the 1D viscous Hou–Luo system">
+<meta name="citation_author" content="Sanchez, Bryan">
+<meta name="citation_publication_date" content="2026/12/21">
+<meta name="citation_pdf_url" content="https://zenodo.org/records/25506448/files/paper.pdf">
+<meta name="citation_doi" content="10.5281/zenodo.25506448">
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5d5a55;--line:#dcd8cf;--accent:#1f5f8b;--code:#f1eee7;--ok:#2f6b3a;--warn:#8a5a12}
+@media (prefers-color-scheme: dark){:root{--bg:#161614;--fg:#ecebe6;--muted:#a5a199;--line:#34322e;--accent:#8fc1e3;--code:#22211e;--ok:#8fcf9a;--warn:#e0b467}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Iowan Old Style','Times New Roman',serif}
+main,header.site,footer{max-width:46rem;margin:0 auto;padding:0 16px}
+header.site{padding-top:28px;padding-bottom:8px;font:15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
+header.site a{color:var(--muted);text-decoration:none}
+h1{font-size:1.6rem;line-height:1.25;margin:.6em 0 .4em}
+h2{font:600 .82rem/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2.2em 0 .5em;border-top:1px solid var(--line);padding-top:1em}
+a{color:var(--accent)}
+p{margin:.6em 0}
+ul{padding-left:1.2em;margin:.4em 0}
+li{margin:.45em 0}
+.meta{font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
+.lede{font-size:1.1rem}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:.6em 0}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.entry{border-top:1px solid var(--line);padding:1.1em 0}
+.entry h3{font-size:1.12rem;line-height:1.3;margin:0 0 .25em}
+.entry h3 a{text-decoration:none}
+.entry p{margin:.25em 0}
+.yes h2{color:var(--ok)}.no h2{color:var(--warn)}
+.terms{font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted)}
+footer{margin-top:3em;padding-top:1em;padding-bottom:3em;border-top:1px solid var(--line);font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Sharp Wedge–Herglotz inequalities, Carleson quadratic damping, and structural identities for the 1D viscous Hou–Luo system", "abstract": "For the linear wedge variable W_α := S − α f (S = H f, f ≥ 0, M = ∫ f < ∞), the manuscript proves the sharp weak-L¹ measure bound |{W_α ≥ λ}| ≤ M/(θ_α λ) (θ_α = π/2 + arctan α), the sharp global Cauchy–Wedge inequality ‖f‖_{L^{4/3}} ≤ (1 − α)^{-1} ‖(W_α)_+‖_{L^{4/3}} for all α ∈ [1 − 4/(3√3), 1), and the two-sided equivalence (1/2)‖f‖_{L^{4/3}} ≤ ‖(W_{1/2})_+‖_{L^{4/3}} ≤ (1 + √2)‖f‖_{L^{4/3}}. It establishes an interior Wedge–Herglotz Morrey bound (constant < 4.00 at α = 1/2), an explicit BMO-to-L^{4/3} reduction (constant < 25), and an inhomogeneous weak-L² reduction relative to the holomorphic Shock-2 reference envelope F_ref[p] = −i√(2Π) (constants < 5.4 and < 10.6 with splitting constant C₁ = 2 + 16/(3π) < 3.70). For the quadratic damping term Q(f) = H(u f_x) − u S_x, it proves the sharp pointwise Littlewood–Paley lower bound Q(f)(x) ≥ ∫_0^∞ y |F'(x + i y)|² dy (sharp constant 1 over Schwartz functions) and a zero-tail single-interval Carleson–Q(f) oscillation bound with explicit universal constant C₀ = 54 + 32/π + (π²/8)(log 3 + 1/2) < 67. It proves the zero-flux traveling-wave integrating factor ν f' + (ξ − ξ₀) p = 0 (with an exponential-decay disproof of globally nonpositive strain S ≤ 0 under an inverse-square-root right tail, and stretched-exponential upstream decay plus conditional differentiated right-tail asymptotics c = √(2B/π) under additional upstream L^r(−∞, 0) integrability, r ∈ [1, 2)), a pathwise viscosity-free stochastic-Lagrangian representation for every ν > 0, and a generalized positive-f gap-ratio differential inequality. It gives a self-contained weighted Sobolev H^s_m(ℝ) local well-posedness proof for all ν ≥ 0 and analytic obstructions to five auxiliary closure mechanisms: pure-heat ‖P(f)‖_{L^∞} growth, dyadic K-shock cross-integral divergence (and exact smooth-truncation limits), loss of unimodality and log-concavity at some positive time t_* > 0 (and at least three strain zeros for all sufficiently small t > 0) for selected single-bump f₀ ≡ 0 data, static merged-shock flux overshoot, and strictly positive viscous production for unweighted power p–p pair potentials.", "description": "Purely analytic harmonic-analysis inequalities, structural identities, weighted Sobolev local well-posedness, and analytic obstructions to five auxiliary closure mechanisms for the 1D viscous Hou–Luo system. The finite-horizon quarter-power concentration problem remains open.", "datePublished": "2026-12-21", "keywords": ["1D Hou–Luo model", "Hilbert transform", "Herglotz representation", "Wedge–Herglotz inequality", "BMO", "Carleson measure", "Littlewood–Paley inequality", "traveling waves", "Lean 4"], "url": "https://brsanch.github.io/results/hl1d-wedge-carleson/", "creativeWorkStatus": "Preprint. Not peer reviewed.", "author": {"@type": "Person", "name": "Bryan Sanchez", "identifier": "https://orcid.org/0009-0000-6080-5407"}, "codeRepository": "https://github.com/Brsanch/hl1d-wedge-carleson", "sameAs": "https://doi.org/10.5281/zenodo.25506448"}</script>
+</head>
+<body>
+<header class="site"><a href="https://brsanch.github.io/">Bryan Sanchez · verified results</a></header>
+<main>
+<h1>Sharp Wedge–Herglotz inequalities, Carleson quadratic damping, and structural identities for the 1D viscous Hou–Luo system</h1>
+<p class="meta">Analysis of PDEs · 2026-12-21 · Preprint. Not peer reviewed.</p>
+<p class="lede">Purely analytic harmonic-analysis inequalities, structural identities, weighted Sobolev local well-posedness, and analytic obstructions to five auxiliary closure mechanisms for the 1D viscous Hou–Luo system. The finite-horizon quarter-power concentration problem remains open.</p>
+<h2>Result</h2>
+<ul>
+<li>For the linear wedge variable W_α := S − α f (S = H f, f ≥ 0, M = ∫ f &lt; ∞), the manuscript proves the sharp weak-L¹ measure bound |{W_α ≥ λ}| ≤ M/(θ_α λ) (θ_α = π/2 + arctan α), the sharp global Cauchy–Wedge inequality ‖f‖_{L^{4/3}} ≤ (1 − α)^{-1} ‖(W_α)_+‖_{L^{4/3}} for all α ∈ [1 − 4/(3√3), 1), and the two-sided equivalence (1/2)‖f‖_{L^{4/3}} ≤ ‖(W_{1/2})_+‖_{L^{4/3}} ≤ (1 + √2)‖f‖_{L^{4/3}}.</li>
+<li>It establishes an interior Wedge–Herglotz Morrey bound (constant &lt; 4.00 at α = 1/2), an explicit BMO-to-L^{4/3} reduction (constant &lt; 25), and an inhomogeneous weak-L² reduction relative to the holomorphic Shock-2 reference envelope F_ref[p] = −i√(2Π) (constants &lt; 5.4 and &lt; 10.6 with splitting constant C₁ = 2 + 16/(3π) &lt; 3.70).</li>
+<li>For the quadratic damping term Q(f) = H(u f_x) − u S_x, it proves the sharp pointwise Littlewood–Paley lower bound Q(f)(x) ≥ ∫_0^∞ y |F&#x27;(x + i y)|² dy (sharp constant 1 over Schwartz functions) and a zero-tail single-interval Carleson–Q(f) oscillation bound with explicit universal constant C₀ = 54 + 32/π + (π²/8)(log 3 + 1/2) &lt; 67.</li>
+<li>It proves the zero-flux traveling-wave integrating factor ν f&#x27; + (ξ − ξ₀) p = 0 (with an exponential-decay disproof of globally nonpositive strain S ≤ 0 under an inverse-square-root right tail, and stretched-exponential upstream decay plus conditional differentiated right-tail asymptotics c = √(2B/π) under additional upstream L^r(−∞, 0) integrability, r ∈ [1, 2)), a pathwise viscosity-free stochastic-Lagrangian representation for every ν &gt; 0, and a generalized positive-f gap-ratio differential inequality.</li>
+<li>It gives a self-contained weighted Sobolev H^s_m(ℝ) local well-posedness proof for all ν ≥ 0 and analytic obstructions to five auxiliary closure mechanisms: pure-heat ‖P(f)‖_{L^∞} growth, dyadic K-shock cross-integral divergence (and exact smooth-truncation limits), loss of unimodality and log-concavity at some positive time t_* &gt; 0 (and at least three strain zeros for all sufficiently small t &gt; 0) for selected single-bump f₀ ≡ 0 data, static merged-shock flux overshoot, and strictly positive viscous production for unweighted power p–p pair potentials.</li>
+</ul>
+<section class="yes"><h2>How it was checked</h2>
+<ul>
+<li>python3 verify.py (standard library only) checks SHA256SUMS across all 13 tracked repository files, verifies the pinned Lean 4 / Mathlib v4.29.0 configuration, recomputes key explicit scalar bounds, roots, and Hilbert-transform sign margins directly against the values parsed from paper.tex, screens lean/HL1DWedgeCarleson.lean for expected theorem and #print axioms declarations, verifies per-section placement of Lean Lemma 1..19 in paper.tex, and runs eight fail-closed mutation test groups in a temporary copy.</li>
+<li>lean/HL1DWedgeCarleson.lean independently kernel-checks nineteen extracted scalar, algebraic, calculus, and trigonometric lemmas in Lean 4.29.0 against Mathlib v4.29.0 (commit 8a178386ffc0f5fef0b77738bb5449d50efeea95) with zero diagnostics and only standard axioms (propext, Classical.choice, Quot.sound).</li>
+</ul>
+</section>
+<section class="no"><h2>What is not machine-checked</h2>
+<ul>
+<li>All PDE, singular-integral, Hardy-space, Herglotz/Poisson, Calderón–Zygmund, Green-identity, Itô, weighted Sobolev, and contour-integration proofs in paper.tex are handwritten mathematical arguments and have not been formalized in Lean or peer reviewed.</li>
+<li>Default python3 verify.py does not invoke the Lean compiler (kernel checking requires running python3 verify.py --lean after fetching Mathlib v4.29.0) and does not verify fine-grained semantic matching between each proof step and its Lean lemma.</li>
+<li>The motivating finite-horizon viscosity-independent quarter-power concentration problem itself remains open and is kept separate from the longer-term smooth-data vanishing-viscosity convergence conjecture.</li>
+</ul>
+</section>
+<h2>Check it yourself</h2>
+<p class="meta">Time: under 1 second for python3 verify.py; Lean kernel checking depends on whether Mathlib v4.29.0 oleans are cached. Needs: Python 3.10+ (standard library only) for default verification; Lean 4.29.0 (elan/lake) with Mathlib v4.29.0 for --lean.</p>
+<pre>git clone --depth 1 --branch v1.0.0 https://github.com/Brsanch/hl1d-wedge-carleson.git
+cd hl1d-wedge-carleson
+python3 verify.py</pre>
+<p>Default mode checks SHA256SUMS, pinned Lean config, scalar bounds against paper.tex, static Lean screening, and eight fail-closed mutation groups. To kernel-check the 19 extracted scalar lemmas in Lean 4, run cd lean &amp;&amp; lake exe cache get &amp;&amp; lake build &amp;&amp; cd .. &amp;&amp; python3 verify.py --lean.</p>
+<h2>Files</h2>
+<ul>
+<li><a href="https://github.com/Brsanch/hl1d-wedge-carleson">Code and verification files (GitHub)</a></li>
+<li><a href="https://github.com/Brsanch/hl1d-wedge-carleson/blob/main/paper.pdf">Manuscript (PDF)</a></li>
+<li>Preprint (Zenodo): <a href="https://doi.org/10.5281/zenodo.25506448">doi:10.5281/zenodo.25506448</a></li>
+</ul>
+<h2>How AI was used</h2>
+<p>Large language models (Google Gemini and OpenAI Codex) assisted with mathematical exploration, proof drafting, Lean 4 formalization of the nineteen extracted scalar lemmas, verification scripting, manuscript editing, and independent adversarial review. No numerical PDE simulation is used in any proof. The author directed the research, verified the proofs and companion code, and takes full responsibility for all content.</p>
+<h2>Search terms</h2>
+<p class="terms">1D Hou–Luo model · Hilbert transform · Herglotz representation · Wedge–Herglotz inequality · BMO · Carleson measure · Littlewood–Paley inequality · traveling waves · Lean 4</p>
+</main>
+<footer>Bryan Sanchez · Independent researcher · <a href="https://orcid.org/0009-0000-6080-5407">ORCID 0009-0000-6080-5407</a> · <a href="https://github.com/Brsanch">GitHub</a> · <a href="https://brsanch.github.io/results.json">results.json</a></footer>
+</body>
+</html>
