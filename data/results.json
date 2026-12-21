@@ -42,6 +42,62 @@
   },
   "results": [
     {
+      "slug": "ame-six-rigidity",
+      "title": "Stabilizer rigidity from separable reductions of six-party absolutely maximally entangled states",
+      "field": "Quantum information",
+      "date": "2026-12-21",
+      "status": "Preprint.",
+      "short": "For pure six-party absolutely maximally entangled states of prime local dimension p ≥ 5, four carefully chosen separability tests force stabilizer structure up to single-site unitaries. Every attainable triple admits a counterexample.",
+      "verified": [
+        "The Python script computes the automorphism order of each of the eight auxiliary graphs supplied in Section 2 and derives the overlap graph from disjoint edges.",
+        "It compares the overlap labels and labeled counts against Table 1 and checks that the eight counts sum to 1,335."
+      ],
+      "not_verified": [
+        "The proof that the eight graph types exhaust the repeated-pair cases and the rule distinguishing the two stars.",
+        "The separability criterion, the stabilizer implications, the constructions and the impossibility arguments. The sharp minimum follows from the proofs in the paper."
+      ],
+      "links": {
+        "repo": "https://github.com/Brsanch/ame-six-rigidity",
+        "paper": "https://github.com/Brsanch/ame-six-rigidity/releases/tag/v1.0.0",
+        "paper_label": "Verification files and source (v1.0.0)",
+        "doi": "10.5281/zenodo.25507026",
+        "doi_label": "Preprint",
+        "citation_pdf_url": "https://brsanch.github.io/results/ame-six-rigidity/paper.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.ame-six-rigidity"
+      },
+      "search_terms": [
+        "AME(6,p)",
+        "absolutely maximally entangled states",
+        "quantum information",
+        "Pauli stabilizer states",
+        "local unitary equivalence",
+        "separability",
+        "partial transpose moments",
+        "perfect matchings"
+      ],
+      "publication": {
+        "abstract": "Let six systems of prime local dimension p ≥ 5 be in a pure state whose every three-site reduction is maximally mixed. Group the systems into three pairs, discard one pair and ask whether the two surviving pairs are separable from each other. For these states the answer is independent of which pair is discarded and is equivalent to saturation of a cubic partial-transpose moment. We prove that four is the minimum number of jointly attainable conditions of this kind that can force equivalence to a Pauli stabilizer state under six single-site unitaries. Every attainable triple admits a counterexample. We also classify all four-element sets of conditions in which some physical pair occurs twice or more. Of eight types up to site permutations, four force stabilizer structure and are attainable, two admit counterexamples and two are impossible. A single overlap can suffice even when two separate overlaps fail. The proof compares the labels of correlated Bell bases across reductions. For sharpness we construct phased evaluation states using six-point arcs and distinguish them from stabilizers by a moment or by a tangent-space argument.",
+        "sha256": "8e9388ab8d7ded764e92aef936832caedda5f87bed585448b1cf4470c87c7d4b",
+        "featured": false
+      },
+      "statements": [
+        "Suppose every three-site reduction of a pure six-site state is maximally mixed, with prime local dimension p ≥ 5. Partition the sites into pairs A, B and C. Discard C and test whether A and B are separable from one another. The answer is independent of the pair discarded. The test passes exactly when the trace of the cube of the partial transpose of the surviving state is p⁻⁴.",
+        "Four is the minimum size of a jointly attainable family of these exact conditions that forces equivalence to a Pauli stabilizer state under six single-site unitaries. Equation (2) gives an explicit choice. The minimum counts conditions and gives no bound on copies or tolerance to noise.",
+        "Among sets of four distinct tests with a repeated physical pair, there are eight types up to site permutations. Of the 1,335 labeled sets, 990 are attainable and sufficient, 105 admit counterexamples and 240 are impossible. The 30 sets with no repeated physical pair lie outside the classification."
+      ],
+      "ai_statement": "Bryan Sanchez posed the structural question about optimal quantum codes and directed the investigations of sharpness and generalization. OpenAI Codex developed the mathematical arguments and examples, searched the literature, performed algebraic and computational checks, and drafted and revised the manuscript. Separate Codex sessions examined the proofs for errors. These checks do not constitute independent human review or formal verification.",
+      "check": {
+        "time": "a few seconds",
+        "needs": "Python 3.9 or later and a POSIX shell",
+        "commands": [
+          "git clone --depth 1 --branch v1.0.0 https://github.com/Brsanch/ame-six-rigidity.git",
+          "cd ame-six-rigidity",
+          "sh scripts/gate.sh"
+        ],
+        "note": "The script uses the Python standard library and reads Table 1 directly from paper.tex."
+      }
+    },
+    {
       "slug": "hl1d-wedge-carleson",
       "title": "Sharp Wedge–Herglotz inequalities, Carleson quadratic damping, and structural identities for the 1D viscous Hou–Luo system",
       "field": "Analysis of PDEs",
