@@ -28,6 +28,117 @@
   ],
   "results": [
     {
+      "slug": "three-site-repairs",
+      "title": "Three-site repairs for degenerate stabilizer codes at the integer Singleton bound",
+      "field": "Quantum information",
+      "date": "2026-12-22",
+      "status": "Preprint.",
+      "short": "A check on just three sites can coexist with the best integer distance allowed by the quantum Singleton bound. A weighted curve gives a family of such codes and explains every short dependence.",
+      "statements": [
+        "For prime q ≥ 5 and 3 ≤ r ≤ q−1, the construction gives length q²+3, encodes q²+2−2r logical sites and has distance r+1.",
+        "At the boundary r = q, a trace construction gives length q²−q+3 and distance q+1 for prime powers q ≥ 3.",
+        "In the finite examples every deficient support of size one less than the distance contains the same exceptional triple for that code."
+      ],
+      "verified": [
+        "The checker constructs 13 matrices and checks their ranks, commutation and logical supports. Among 84,095,337 tested supports, 191,008 have the predicted rank defect.",
+        "The appendix checks one binary matrix, two ququart parents and eleven seven-symbol restrictions."
+      ],
+      "not_verified": [
+        "The general construction proofs, the obstruction to a common quadratic scalar action and the mathematical reductions used for the parent and restriction checks.",
+        "Equivalence with previously recorded matrices and priority of discovery."
+      ],
+      "links": {
+        "repo": "https://github.com/Brsanch/three-site-repairs",
+        "paper": "https://github.com/Brsanch/three-site-repairs/releases/tag/v1.0.0",
+        "paper_label": "Verification files and source (v1.0.0)",
+        "doi": "10.5281/zenodo.25509602",
+        "doi_label": "Preprint",
+        "citation_pdf_url": "https://brsanch.github.io/results/three-site-repairs/paper.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.three-site-repairs"
+      },
+      "search_terms": [
+        "quantum codes",
+        "three-site repair",
+        "degenerate stabilizer",
+        "integer Singleton bound",
+        "CertBounds",
+        "ququart"
+      ],
+      "publication": {
+        "abstract": "A stabilizer of weight three forces a column dependence on every set of sites containing its support. We construct additive quantum codes in which these are precisely the dependencies on sets of size one less than the distance. For every prime q ≥ 5 and 3 ≤ r ≤ q−1 the construction gives a degenerate code with parameters [[q²+3, q²+2−2r, r+1]] over GF(q). Its distance attains the integer upper bound for its length and dimension. We assign nonzero weights to the affine points of a rational normal curve over the quadratic extension. Three additional sites cancel the residual alternating form and carry all short checks. At r = q a trace weight gives a second family of length q²−q+3 over every prime power q ≥ 3. Binary alternating forms on the field of sixteen elements give four ququart examples. A further family has ordinary site spaces that admit no common quadratic scalar action even after a natural projection. We give explicit generators for thirteen finite examples and check their support ranks by enumeration. The general constructions use algebraic proofs.",
+        "sha256": "160196e7a756a55132838c74c2f7cc0e510d4069529d7eecbc32a10a13559fdb",
+        "featured": false
+      },
+      "ai_statement": "The author directed this research using AI assistance. OpenAI Codex assisted with the constructions, proofs, programs, numerical checks, literature comparisons and manuscript. Gemini assisted with an independent distance-four construction and the idea of norm-weighted restriction. AI tools also assisted with critical review.",
+      "check": {
+        "time": "About 11 seconds on the reference machine",
+        "needs": "Python 3.11 or later and a C++17 compiler named c++ (GCC or Clang)",
+        "commands": [
+          "git clone --depth 1 --branch v1.0.0 https://github.com/Brsanch/three-site-repairs.git",
+          "cd three-site-repairs",
+          "python3 verify.py"
+        ],
+        "note": "The checker builds temporary executables and needs no Python packages."
+      },
+      "url": "https://brsanch.github.io/results/three-site-repairs/"
+    },
+    {
+      "slug": "stabilizer-distance-atlas",
+      "title": "Certified distance bounds for additive stabilizer codes through length sixty",
+      "field": "Quantum information",
+      "date": "2026-12-22",
+      "status": "Preprint.",
+      "short": "For 19 logical sites over five symbols, the best distance rises from four to five when the length grows from 27 to 28. Both intervals are among the 20,656 exact intervals in the atlas, conditional on the stated inputs.",
+      "statements": [
+        "The table covers 34,020 parameter triples across 18 prime powers through 32 and lengths through 60. Relative to the first snapshot, 14,929 intervals narrow and 5,902 become exact.",
+        "The argument at length 27 projects the hypothetical code onto pairs of axes and rules out compatible lifts of the projected configurations.",
+        "The paired construction gives self-dual stabilizers of minimum nonzero weight at least 26 at lengths 56, 58 and 60 over 23 symbols."
+      ],
+      "verified": [
+        "The full verifier checks 2,837 constructions and a list of 14,831 lower-bound steps including starting premises.",
+        "The program checks the finite parts of the exclusions, applies shortening and compares both endpoints of every interval with the archive."
+      ],
+      "not_verified": [
+        "The numerical premises in two CertBounds revisions and the validity of 205 additional purity inputs.",
+        "The general mathematical reductions, theorems cited in the manuscript and publication priority."
+      ],
+      "links": {
+        "repo": "https://github.com/Brsanch/stabilizer-distance-atlas",
+        "paper": "https://github.com/Brsanch/stabilizer-distance-atlas/releases/tag/v1.0.0",
+        "paper_label": "Verification files and source (v1.0.0)",
+        "doi": "10.5281/zenodo.25509625",
+        "doi_label": "Preprint",
+        "citation_pdf_url": "https://brsanch.github.io/results/stabilizer-distance-atlas/paper.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.stabilizer-distance-atlas"
+      },
+      "search_terms": [
+        "quantum codes",
+        "additive stabilizer",
+        "partial spreads",
+        "distance bounds",
+        "self-dual stabilizer",
+        "CertBounds"
+      ],
+      "publication": {
+        "abstract": "We study the largest minimum distance of an unassisted additive stabilizer code with fixed length, alphabet and number of logical systems. We compare distance intervals at 34,020 parameter triples, taking two specified CertBounds snapshots as starting inequalities. The table gives 20,656 equal endpoints, including 5,889 beyond the second snapshot, subject to the starting inequalities and the verification scope described here. We separate the arguments that exclude a code from those that exhibit one. Over the field of five elements, projection to pairs of coordinate axes reduces a family of exclusions to a finite problem on partial spreads. A lifting test forces the projected lines into field spreads, and a compatibility calculation then reduces the problem to the scalar maximum distance separable bound. Over odd prime fields we also give a criterion for constructing self-dual stabilizers using conjugate pairs of points on a curve. A polynomial determinant reduces the smallest potentially harmful supports to a test on norms in a quadratic extension. The criterion gives minimum nonzero stabilizer weight at least 26 at lengths 56, 58 and 60 over the field of 23 elements.",
+        "sha256": "d2e601cca777e428112407290952a2ddbc08cf977fbe58c35079cc96c253bfca",
+        "featured": false
+      },
+      "ai_statement": "The author directed this research using AI assistance. OpenAI Codex assisted with constructions, proofs, verification programs, numerical comparisons, reference checks and preparation of the manuscript. Gemini contributed to the investigation of degeneracy and norm-weighted restrictions.",
+      "check": {
+        "time": "About four minutes on the reference machine",
+        "needs": "Python 3.10 or later, a C++17 compiler named c++ (GCC or Clang) and an executable temporary directory",
+        "commands": [
+          "git clone --depth 1 --branch v1.0.0 https://github.com/Brsanch/stabilizer-distance-atlas.git",
+          "cd stabilizer-distance-atlas",
+          "python3 -B verify/check.py --counts",
+          "python3 -B verify/check.py"
+        ],
+        "note": "The first command checks the files and counts. Run the second to reproduce the finite proof calculations."
+      },
+      "url": "https://brsanch.github.io/results/stabilizer-distance-atlas/"
+    },
+    {
       "slug": "ame-six-rigidity",
       "title": "Stabilizer rigidity from separable reductions of six-party absolutely maximally entangled states",
       "field": "Quantum information",
