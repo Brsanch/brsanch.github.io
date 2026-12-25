@@ -783,54 +783,59 @@
     },
     {
       "slug": "hqsw-halfplane-profile-enclosure",
-      "title": "Computer-assisted enclosure and weighted-L² spectral stability of a half-plane 1D-gSQG self-similar profile at α = 1/4, with a small parameter box",
+      "title": "Nonlinear Stability and Finite-Time Blowup for the Half-Plane 1D Generalized SQG Equation at α=1/4: A Computer-Assisted Proof",
       "field": "Analysis of PDEs",
-      "date": "2026-11-28",
-      "status": "Preprint. Not peer reviewed.",
-      "short": "A computer-assisted proof encloses a unique odd smooth self-similar profile of half-plane 1D generalized SQG at α = 1/4, together with a small nearby parameter box and a weighted-L² spectral-stability result. Existence of profiles for every α in (0, 1/2) is due to Hou, Qin, Sire and Wu.",
+      "date": "2026-12-25",
+      "status": "Preprint.",
+      "short": "At α = 1/4, a computer-assisted proof encloses a self-similar profile and proves finite-time slope blowup for a class of small odd perturbations. This revision withdraws the earlier enclosure, the uniform parameter-box claim and the spectral conclusions that depended on them.",
       "statements": [
-        "At α = 1/4, a five-panel Newton–Kantorovich radii-polynomial argument in 60-digit interval arithmetic encloses a unique odd smooth self-similar profile in an unweighted ℓ¹ ball of radius 1.2 × 10^{-12} (the certificate allows radii in [1.2 × 10^{-12}, 1.8 × 10^{-9}]), and gives 12-digit enclosures of the decay exponent p and the scaling rates. Existence of self-similar profiles for every α in (0, 1/2) is due to Hou, Qin, Sire and Wu (arXiv:2603.11301); this work does not show that the enclosed profile is the one constructed there.",
-        "The same framework gives a profile enclosure that is uniform on the parameter box α ∈ [0.24994999, 0.24995001], which lies near α = 1/4 but does not contain it.",
-        "In the weighted space L²((0, ∞), (1+x²)^{31/25} dx), a Fredholm–Schur computer-assisted argument shows continuum spectral stability of the enclosed profile (Morse index zero modulo {0, 1})."
+        "A five-panel calculation with 231 coordinates gives existence within radius 3.10 × 10⁻¹⁵ of the rebuilt center and uniqueness within radius 1.80 × 10⁻⁹. Hou, Qin, Sire and Wu proved existence for 0 < α < 1/2.",
+        "In Re z ≥ −0.035 the original weighted linearization has exactly two simple symmetry eigenvalues, 0 and 1. The corresponding projection norms are at most 23.933 and 17.444. At shift 0.03 the stable Lyapunov bound is 64,047.",
+        "For every odd perturbation of norm at most 3 × 10⁻²⁹ in the gauged weighted order-four space, the slope at the origin diverges in finite physical time. The modulated perturbation decays in the weighted order-three norm."
       ],
       "search_terms": [
-        "1D generalized SQG",
         "half-plane",
+        "one-dimensional generalized SQG",
+        "1D-gSQG",
+        "α = 1/4",
         "self-similar blowup",
-        "computer-assisted proof",
-        "radii-polynomial method",
-        "weighted L² spectral stability",
-        "Morse index",
+        "nonlinear stability",
+        "spectral count",
         "interval arithmetic",
-        "α = 1/4"
+        "computer-assisted proof"
       ],
       "verified": [
-        "The profile, parameter-box, coupled Galerkin, and continuum Morse-index certificates in certs/ are re-checked by the repository's verification scripts, including bash scripts/gate.sh (SHA-256 provenance, interval checks, and winding-number checks).",
-        "Supporting algebraic inequalities are checked in Lean 4: radii-polynomial convexity and related identities in the HqswHalfplaneCap modules, and 35 theorems in the pure Lean tail_lemma package that depend only on the empty axiom list or on propext."
+        "The distribution checks source and data hashes, a finite rational witness, contour transfer and the bounds used to close the stability estimate. A separate reconstruction computes all 19 numerical records.",
+        "Lean checks the profile reduction under stated inputs and selected algebraic statements."
       ],
       "not_verified": [
-        "The computer-assisted proofs themselves are not formalized in Lean.",
-        "Some auxiliary bounds remain floating-point, as documented in the manuscript: smooth-kernel Hilbert–Schmidt and Schur norms on a 900-point float64 grid with a 1.05 margin, Bernstein kernel and Volterra magnitude prefactors, profile-perturbation constant envelopes, and fallback scipy.linalg.svd spectral norms.",
-        "The enclosed α = 1/4 profile is not identified with the profile constructed by Hou, Qin, Sire and Wu."
+        "Lean does not verify the interval arithmetic, the operator arguments or the nonlinear evolution. Section 6 states the computational assumptions.",
+        "Whether this is the profile constructed in the earlier existence proof remains open. The nearby parameter-box calculation is diagnostic."
       ],
       "check": {
-        "time": "the repository presents bash scripts/gate.sh as the fast deterministic verification gate; wall time was not re-measured for this page",
-        "needs": "Python 3.11+ with numpy, scipy and mpmath",
+        "time": "About a minute for the archived checks on the reference machine. Full reconstruction takes many hours.",
+        "needs": "Python 3.11 or later, mpmath ≥ 1.3.0, NumPy ≥ 1.26.0 and SciPy ≥ 1.12.0.",
         "commands": [
-          "git clone https://github.com/Brsanch/hqsw-halfplane-cap && cd hqsw-halfplane-cap",
+          "git clone --branch v3.0.0 --depth 1 https://github.com/Brsanch/hqsw-halfplane-cap && cd hqsw-halfplane-cap",
           "bash scripts/gate.sh"
         ],
-        "note": "This re-checks archived certificates. The README lists the commands that regenerate the continuum Morse-index certificate and that build the Lean modules."
+        "note": "The gate replays archived estimates. The README gives the separate spatial, complete numerical and Lean checks."
       },
       "links": {
-        "repo": "https://github.com/Brsanch/hqsw-halfplane-cap",
-        "paper": "https://github.com/Brsanch/hqsw-halfplane-cap/blob/main/paper/hqsw_halfplane_a025_cap.pdf",
-        "paper_label": "Manuscript (PDF)",
-        "doi": "10.5281/zenodo.24661925",
-        "doi_label": "Preprint (Zenodo)",
-        "citation_pdf_url": "https://zenodo.org/records/24661925/files/hqsw_halfplane_a025_cap.pdf",
-        "citation_doi": "10.5281/zenodo.24661925"
-      }
+        "repo": "https://github.com/Brsanch/hqsw-halfplane-cap/tree/v3.0.0",
+        "paper": "https://github.com/Brsanch/hqsw-halfplane-cap/releases/tag/v3.0.0",
+        "paper_label": "Verification files and source (v3.0.0)",
+        "doi": "10.5281/zenodo.25614706",
+        "doi_label": "Preprint",
+        "citation_pdf_url": "https://brsanch.github.io/results/hqsw-halfplane-profile-enclosure/paper.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.generalized-sqg-blowup-stability-proof"
+      },
+      "publication": {
+        "abstract": "Hou, Qin, Sire and Wu established the existence of self-similar blowup solutions for the half-plane one-dimensional generalized SQG equation for 0 < α < 1/2. At α = 1/4 we enclose a profile and prove nonlinear stability and finite-time blowup for small odd perturbations. A five-panel Chebyshev calculation bounds the profile. A degree-24 compression and whole-line estimates show that the only spectrum in Re z ≥ −0.035 consists of the simple symmetry eigenvalues 0 and 1. Estimates for the two projections and a Lyapunov functional control the perturbation. In modulated similarity variables it decays in the weighted order-three norm, while the physical slope at the origin diverges in finite time.",
+        "sha256": "99cb1e7ec6dd2ac0b4ae4c7cb1f532a5aeba7e429695321cf1f1aa42ddb9c65f",
+        "featured": false
+      },
+      "ai_statement": "The author worked with AI assistants on the research question, literature review, numerical experiments, analysis and writing. Claude Code and Codex helped develop the arguments, implement and test the verification code, and revise the manuscript. Gemini examined an earlier draft and the interior invertibility argument."
     },
     {
       "slug": "houluo-singular-profile-stability",
