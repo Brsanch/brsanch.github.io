@@ -84,6 +84,7 @@ def page(
     pdf_url: str | None = None,
     doi: str | None = None,
     og_type: str = "article",
+    discoverability_tags: bool = False,
 ) -> str:
     extra = []
     extra.append(f'<meta property="og:title" content="{e(citation_title or title)}">')
@@ -100,6 +101,12 @@ def page(
             extra.append(f'<meta name="citation_pdf_url" content="{e(pdf_url)}">')
         if doi:
             extra.append(f'<meta name="citation_doi" content="{e(doi)}">')
+        if discoverability_tags:
+            extra.append(f'<meta name="citation_author_orcid" content="{e(SITE["orcid"])}">')
+    if discoverability_tags:
+        extra.append('<meta name="twitter:card" content="summary">')
+        extra.append(f'<meta name="twitter:title" content="{e(citation_title or title)}">')
+        extra.append(f'<meta name="twitter:description" content="{e(description)}">')
     ld = ""
     if jsonld is not None:
         if isinstance(jsonld, list):
@@ -266,6 +273,7 @@ def render_result(r: dict) -> str:
         pdf_url=pdf,
         doi=doi,
         og_type="article",
+        discoverability_tags=r["slug"] == "hqsw-halfplane-profile-enclosure",
     )
 
 
@@ -356,6 +364,10 @@ def render_sitemap() -> str:
     for i, u in enumerate(urls):
         lastmod = latest if i == 0 else RESULTS[i - 1]["date"]
         out.append(f"  <url><loc>{e(u)}</loc><lastmod>{lastmod}</lastmod></url>")
+    for r in RESULTS:
+        pdf = citation_pdf_url(r)
+        if r["slug"] == "hqsw-halfplane-profile-enclosure" and pdf:
+            out.append(f"  <url><loc>{e(pdf)}</loc><lastmod>{r['date']}</lastmod></url>")
     out.append(f"  <url><loc>{e(COLLECTION)}</loc><lastmod>{max((r['date'] for r in PUBLICATIONS), default=latest)}</lastmod></url>")
     out.append("</urlset>")
     return "\n".join(out) + "\n"
