@@ -47,10 +47,10 @@
       "field": "Analysis of PDEs",
       "date": "2026-12-26",
       "status": "Preprint.",
-      "short": "For each dissipation order from 0 through 1699/2500, the proof constructs smooth initial data whose second derivative at the origin tends to negative infinity in finite time.",
+      "short": "For each dissipation order from 0 through 1699/2500, the proof constructs smooth initial data that give a solution whose second derivative at the origin tends to negative infinity in finite time.",
       "statements": [
         "The dissipation has multiplier |ξ|^α. The interval 0 ≤ α ≤ 1699/2500 includes linear damping at α = 0.",
-        "For each such order α, there are smooth, even, nonnegative initial data of compact support with maximal smooth time ℓ = 10^(−101/(1−α)). The second derivative at the origin tends to negative infinity as time approaches ℓ.",
+        "For each such order α, some smooth, even, nonnegative initial data of compact support yield a solution with maximal smooth time ℓ = 10^(−101/(1−α)). Its second derivative at the origin tends to negative infinity as time approaches ℓ.",
         "After the rescaling in Theorem 1, the gradient converges uniformly to a single inviscid profile."
       ],
       "search_terms": [
