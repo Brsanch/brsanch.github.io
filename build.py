@@ -18,6 +18,8 @@ BASE = SITE["base_url"].rstrip("/")
 COLLECTION = f"{BASE}/publications/"
 PUBLICATIONS = [r for r in RESULTS if r.get("publication")]
 
+DISCOVERABILITY_SLUGS = {"hqsw-halfplane-profile-enclosure", "ccf-fractional-blowup"}
+
 CSS = """
 :root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5d5a55;--line:#dcd8cf;--accent:#1f5f8b;--code:#f1eee7;--ok:#2f6b3a;--warn:#8a5a12}
 @media (prefers-color-scheme: dark){:root{--bg:#161614;--fg:#ecebe6;--muted:#a5a199;--line:#34322e;--accent:#8fc1e3;--code:#22211e;--ok:#8fcf9a;--warn:#e0b467}}
@@ -273,7 +275,7 @@ def render_result(r: dict) -> str:
         pdf_url=pdf,
         doi=doi,
         og_type="article",
-        discoverability_tags=r["slug"] == "hqsw-halfplane-profile-enclosure",
+        discoverability_tags=r["slug"] in DISCOVERABILITY_SLUGS,
     )
 
 
@@ -366,7 +368,7 @@ def render_sitemap() -> str:
         out.append(f"  <url><loc>{e(u)}</loc><lastmod>{lastmod}</lastmod></url>")
     for r in RESULTS:
         pdf = citation_pdf_url(r)
-        if r["slug"] == "hqsw-halfplane-profile-enclosure" and pdf:
+        if r["slug"] in DISCOVERABILITY_SLUGS and pdf:
             out.append(f"  <url><loc>{e(pdf)}</loc><lastmod>{r['date']}</lastmod></url>")
     out.append(f"  <url><loc>{e(COLLECTION)}</loc><lastmod>{max((r['date'] for r in PUBLICATIONS), default=latest)}</lastmod></url>")
     out.append("</urlset>")
