@@ -42,6 +42,60 @@
   },
   "results": [
     {
+      "slug": "ccf-fractional-blowup",
+      "title": "Finite-time blowup in the Córdoba–Córdoba–Fontelos equation with fractional dissipation",
+      "field": "Analysis of PDEs",
+      "date": "2026-12-26",
+      "status": "Preprint.",
+      "short": "For each dissipation order from 0 through 1699/2500, the proof constructs smooth initial data whose second derivative at the origin tends to negative infinity in finite time.",
+      "statements": [
+        "The dissipation has multiplier |ξ|^α. The interval 0 ≤ α ≤ 1699/2500 includes linear damping at α = 0.",
+        "For each such order α, there are smooth, even, nonnegative initial data of compact support with maximal smooth time ℓ = 10^(−101/(1−α)). The second derivative at the origin tends to negative infinity as time approaches ℓ.",
+        "After the rescaling in Theorem 1, the gradient converges uniformly to a single inviscid profile."
+      ],
+      "search_terms": [
+        "CCF equation",
+        "fractional dissipation",
+        "Hilbert transform",
+        "finite-time blowup",
+        "computer-assisted proof",
+        "Córdoba–Córdoba–Fontelos"
+      ],
+      "verified": [
+        "Directed interval computations enclose the profile and the residuals used in the weighted operator estimates.",
+        "The contour calculation uses 545 vertical pieces and circular chains of 8 and 21 pieces. Lean checks the discrete winding counts 3, 1 and 2 and scalar comparisons on the exported rational data."
+      ],
+      "not_verified": [
+        "The PDE evolution, operator domains, passage from the computed enclosures to continuum estimates and choice of initial data require written proofs.",
+        "The data selection is existential. The calculation supplies no numerical shooting parameters or optimal dissipation threshold."
+      ],
+      "check": {
+        "time": "Just under 15 hours in the test run on Apple silicon with background scheduling",
+        "needs": "macOS on Apple silicon, Apple Clang with C++20 and Accelerate, Homebrew MPFR and GMP, Python 3.12 with mpmath, and Lean 4.29.0 via elan",
+        "commands": [
+          "git clone --depth 1 --branch v1.0.0 https://github.com/Brsanch/ccf-fractional-blowup.git",
+          "cd ccf-fractional-blowup",
+          "env -u CCF_JOB_RUNNER ./verify.sh"
+        ],
+        "note": "Use a fresh directory for every run, leave CCF_JOB_RUNNER unset and never use an asynchronous runner. Allow several gigabytes of free space. The numerical stage uses six threads."
+      },
+      "links": {
+        "repo": "https://github.com/Brsanch/ccf-fractional-blowup",
+        "paper": "https://github.com/Brsanch/ccf-fractional-blowup/releases/tag/v1.0.0",
+        "paper_label": "Verification files and source (v1.0.0)",
+        "doi": "10.5281/zenodo.25648978",
+        "doi_label": "Preprint",
+        "citation_pdf_url": "https://brsanch.github.io/results/ccf-fractional-blowup/paper.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.ccf-fractional-blowup"
+      },
+      "publication": {
+        "featured": false,
+        "sha256": "afbf4bc8bfe857be641d7668cf852ca1e6b6203c92edea58dba863ad181d12b0",
+        "abstract": "For every fixed dissipation order 0 ≤ α ≤ 1699/2500, smooth, even, nonnegative data of compact support can develop a finite-time singularity in the Córdoba–Córdoba–Fontelos equation on the line. The dissipative operator has symbol |ξ|^α, with linear damping at α = 0. The proof isolates an inviscid profile and counts the unstable directions of a weighted linearization. A choice of three initial coordinates gives a solution whose curvature at the origin tends to negative infinity. Its normalized gradient converges uniformly to the profile. Directed interval computations and finite Lean checks support the written analysis."
+      },
+      "ai_statement": "Bryan Sanchez directed the research idea and decisions and takes responsibility for the manuscript. AI tools performed the literature search, calculations, mathematical derivations, implementation, checks and drafting. OpenAI Codex contributed to the analysis, verification code, literature comparison and manuscript. Claude Opus contributed to earlier work on the proof and code. Gemini Neon contributed to the computational checks."
+    },
+    {
       "slug": "three-site-repairs",
       "title": "Three-site repairs for degenerate stabilizer codes at the integer Singleton bound",
       "field": "Quantum information",

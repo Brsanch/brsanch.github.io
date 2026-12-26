@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finite-time blowup in the Córdoba–Córdoba–Fontelos equation with fractional dissipation — Bryan Sanchez</title>
+<meta name="description" content="For each dissipation order from 0 through 1699/2500, the proof constructs smooth initial data whose second derivative at the origin tends to negative infinity in finite time.">
+<meta name="author" content="Bryan Sanchez">
+<link rel="canonical" href="https://brsanch.github.io/results/ccf-fractional-blowup/">
+<meta property="og:title" content="Finite-time blowup in the Córdoba–Córdoba–Fontelos equation with fractional dissipation">
+<meta property="og:description" content="For each dissipation order from 0 through 1699/2500, the proof constructs smooth initial data whose second derivative at the origin tends to negative infinity in finite time.">
+<meta property="og:url" content="https://brsanch.github.io/results/ccf-fractional-blowup/">
+<meta property="og:type" content="article">
+<meta name="citation_title" content="Finite-time blowup in the Córdoba–Córdoba–Fontelos equation with fractional dissipation">
+<meta name="citation_author" content="Sanchez, Bryan">
+<meta name="citation_publication_date" content="2026/12/26">
+<meta name="citation_pdf_url" content="https://brsanch.github.io/results/ccf-fractional-blowup/paper.pdf">
+<meta name="citation_doi" content="10.5281/zenodo.25648978">
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5d5a55;--line:#dcd8cf;--accent:#1f5f8b;--code:#f1eee7;--ok:#2f6b3a;--warn:#8a5a12}
+@media (prefers-color-scheme: dark){:root{--bg:#161614;--fg:#ecebe6;--muted:#a5a199;--line:#34322e;--accent:#8fc1e3;--code:#22211e;--ok:#8fcf9a;--warn:#e0b467}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Iowan Old Style','Times New Roman',serif}
+main,header.site,footer{max-width:46rem;margin:0 auto;padding:0 16px}
+header.site{padding-top:28px;padding-bottom:8px;font:15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
+header.site a{color:var(--muted);text-decoration:none}
+h1{font-size:1.6rem;line-height:1.25;margin:.6em 0 .4em}
+h2{font:600 .82rem/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2.2em 0 .5em;border-top:1px solid var(--line);padding-top:1em}
+a{color:var(--accent)}
+p{margin:.6em 0}
+ul{padding-left:1.2em;margin:.4em 0}
+li{margin:.45em 0}
+.meta{font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
+.lede{font-size:1.1rem}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:.6em 0}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.entry{border-top:1px solid var(--line);padding:1.1em 0}
+.entry h3{font-size:1.12rem;line-height:1.3;margin:0 0 .25em}
+.entry h3 a{text-decoration:none}
+.entry p{margin:.25em 0}
+.yes h2{color:var(--ok)}.no h2{color:var(--warn)}
+.terms{font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted)}
+footer{margin-top:3em;padding-top:1em;padding-bottom:3em;border-top:1px solid var(--line);font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Finite-time blowup in the Córdoba–Córdoba–Fontelos equation with fractional dissipation", "abstract": "For every fixed dissipation order 0 ≤ α ≤ 1699/2500, smooth, even, nonnegative data of compact support can develop a finite-time singularity in the Córdoba–Córdoba–Fontelos equation on the line. The dissipative operator has symbol |ξ|^α, with linear damping at α = 0. The proof isolates an inviscid profile and counts the unstable directions of a weighted linearization. A choice of three initial coordinates gives a solution whose curvature at the origin tends to negative infinity. Its normalized gradient converges uniformly to the profile. Directed interval computations and finite Lean checks support the written analysis.", "description": "For each dissipation order from 0 through 1699/2500, the proof constructs smooth initial data whose second derivative at the origin tends to negative infinity in finite time.", "datePublished": "2026-12-26", "keywords": ["CCF equation", "fractional dissipation", "Hilbert transform", "finite-time blowup", "computer-assisted proof", "Córdoba–Córdoba–Fontelos"], "url": "https://brsanch.github.io/results/ccf-fractional-blowup/", "creativeWorkStatus": "Preprint.", "author": {"@type": "Person", "name": "Bryan Sanchez", "identifier": "https://orcid.org/0009-0000-6080-5407"}, "codeRepository": "https://github.com/Brsanch/ccf-fractional-blowup", "sameAs": ["https://doi.org/10.5281/zenodo.25648978", "https://www.alphaxiv.org/abs/2612.ccf-fractional-blowup"], "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://brsanch.github.io/results/ccf-fractional-blowup/paper.pdf"}}</script>
+</head>
+<body>
+<header class="site"><a href="https://brsanch.github.io/">Bryan Sanchez · verified results</a></header>
+<main>
+<h1>Finite-time blowup in the Córdoba–Córdoba–Fontelos equation with fractional dissipation</h1>
+<p class="meta">Analysis of PDEs · 2026-12-26 · Preprint.</p>
+<p>Bryan Sanchez · <a href="https://brsanch.github.io/results/ccf-fractional-blowup/paper.pdf">Read PDF</a> · <a href="https://www.alphaxiv.org/abs/2612.ccf-fractional-blowup">alphaXiv</a> · <a href="https://doi.org/10.5281/zenodo.25648978">Zenodo DOI</a> · <a href="https://github.com/Brsanch/ccf-fractional-blowup">Code</a></p>
+<h2>Abstract</h2>
+<p>For every fixed dissipation order 0 ≤ α ≤ 1699/2500, smooth, even, nonnegative data of compact support can develop a finite-time singularity in the Córdoba–Córdoba–Fontelos equation on the line. The dissipative operator has symbol |ξ|^α, with linear damping at α = 0. The proof isolates an inviscid profile and counts the unstable directions of a weighted linearization. A choice of three initial coordinates gives a solution whose curvature at the origin tends to negative infinity. Its normalized gradient converges uniformly to the profile. Directed interval computations and finite Lean checks support the written analysis.</p>
+<h2>Result</h2>
+<ul>
+<li>The dissipation has multiplier |ξ|^α. The interval 0 ≤ α ≤ 1699/2500 includes linear damping at α = 0.</li>
+<li>For each such order α, there are smooth, even, nonnegative initial data of compact support with maximal smooth time ℓ = 10^(−101/(1−α)). The second derivative at the origin tends to negative infinity as time approaches ℓ.</li>
+<li>After the rescaling in Theorem 1, the gradient converges uniformly to a single inviscid profile.</li>
+</ul>
+<section class="yes"><h2>How it was checked</h2>
+<ul>
+<li>Directed interval computations enclose the profile and the residuals used in the weighted operator estimates.</li>
+<li>The contour calculation uses 545 vertical pieces and circular chains of 8 and 21 pieces. Lean checks the discrete winding counts 3, 1 and 2 and scalar comparisons on the exported rational data.</li>
+</ul>
+</section>
+<section class="no"><h2>What is not machine-checked</h2>
+<ul>
+<li>The PDE evolution, operator domains, passage from the computed enclosures to continuum estimates and choice of initial data require written proofs.</li>
+<li>The data selection is existential. The calculation supplies no numerical shooting parameters or optimal dissipation threshold.</li>
+</ul>
+</section>
+<h2>Check it yourself</h2>
+<p class="meta">Time: Just under 15 hours in the test run on Apple silicon with background scheduling. Needs: macOS on Apple silicon, Apple Clang with C++20 and Accelerate, Homebrew MPFR and GMP, Python 3.12 with mpmath, and Lean 4.29.0 via elan.</p>
+<pre>git clone --depth 1 --branch v1.0.0 https://github.com/Brsanch/ccf-fractional-blowup.git
+cd ccf-fractional-blowup
+env -u CCF_JOB_RUNNER ./verify.sh</pre>
+<p>Use a fresh directory for every run, leave CCF_JOB_RUNNER unset and never use an asynchronous runner. Allow several gigabytes of free space. The numerical stage uses six threads.</p>
+<h2>Files</h2>
+<ul>
+<li><a href="https://github.com/Brsanch/ccf-fractional-blowup">Code and verification files (GitHub)</a></li>
+<li><a href="https://github.com/Brsanch/ccf-fractional-blowup/releases/tag/v1.0.0">Verification files and source (v1.0.0)</a></li>
+<li>Preprint: <a href="https://doi.org/10.5281/zenodo.25648978">doi:10.5281/zenodo.25648978</a></li>
+<li><a href="https://brsanch.github.io/publications/">All coding theory and finite geometry preprints</a></li>
+<li><a href="https://brsanch.github.io/certbounds/">CertBounds</a></li>
+</ul>
+<h2>How AI was used</h2>
+<p>Bryan Sanchez directed the research idea and decisions and takes responsibility for the manuscript. AI tools performed the literature search, calculations, mathematical derivations, implementation, checks and drafting. OpenAI Codex contributed to the analysis, verification code, literature comparison and manuscript. Claude Opus contributed to earlier work on the proof and code. Gemini Neon contributed to the computational checks.</p>
+<h2>Search terms</h2>
+<p class="terms">CCF equation · fractional dissipation · Hilbert transform · finite-time blowup · computer-assisted proof · Córdoba–Córdoba–Fontelos</p>
+</main>
+<footer>Bryan Sanchez · Independent researcher · <a href="https://orcid.org/0009-0000-6080-5407">ORCID 0009-0000-6080-5407</a> · <a href="https://github.com/Brsanch">GitHub</a> · <a href="https://brsanch.github.io/results.json">results.json</a></footer>
+</body>
+</html>
