@@ -839,15 +839,15 @@
     },
     {
       "slug": "hqsw-halfplane-profile-enclosure",
-      "title": "Nonlinear Stability and Finite-Time Blowup for the Half-Plane 1D Generalized SQG Equation at α=1/4: A Computer-Assisted Proof",
+      "title": "Continuum Spectral Closure and Nonlinear Blowup Stability for Half-Plane 1D-gSQG at α = 1/4",
       "field": "Analysis of PDEs",
-      "date": "2026-12-25",
+      "date": "2026-12-28",
       "status": "Preprint.",
-      "short": "At α = 1/4, a computer-assisted proof encloses a self-similar profile and proves finite-time slope blowup for a class of small odd perturbations. This revision withdraws the earlier enclosure, the uniform parameter-box claim and the spectral conclusions that depended on them.",
+      "short": "For the half-plane 1D-gSQG equation at α = 1/4, the calculation isolates two symmetry modes. Under explicit analytic and numerical assumptions, the slope at the origin becomes unbounded in finite time for sufficiently small odd perturbations.",
       "statements": [
-        "A five-panel calculation with 231 coordinates gives existence within radius 3.10 × 10⁻¹⁵ of the rebuilt center and uniqueness within radius 1.80 × 10⁻⁹. Hou, Qin, Sire and Wu proved existence for 0 < α < 1/2.",
-        "In Re z ≥ −0.035 the original weighted linearization has exactly two simple symmetry eigenvalues, 0 and 1. The corresponding projection norms are at most 23.933 and 17.444. At shift 0.03 the stable Lyapunov bound is 64,047.",
-        "For every odd perturbation of norm at most 3 × 10⁻²⁹ in the gauged weighted order-four space, the slope at the origin diverges in finite physical time. The modulated perturbation decays in the weighted order-three norm."
+        "The five-panel calculation gives a profile enclosure of radius 5.9 × 10⁻¹⁵ under the continuum reduction and regularity assumptions.",
+        "The outer contour counts two modes. The contours around 1 and 0 count one each. The primary operator with frozen rank-two Gaussian deflation has winding number zero and a resolvent bound of 529 on Re z ≥ −7/200.",
+        "Under the stated hypotheses the primary estimate covers odd perturbations of weighted H⁴ norm at most 4.42089 × 10⁻³⁷. Version 3 used a different calculation. This revision makes no claim of a larger radius."
       ],
       "search_terms": [
         "half-plane",
@@ -861,37 +861,37 @@
         "computer-assisted proof"
       ],
       "verified": [
-        "The distribution checks source and data hashes, a finite rational witness, contour transfer and the bounds used to close the stability estimate. A separate reconstruction computes all 19 numerical records.",
-        "Lean checks the profile reduction under stated inputs and selected algebraic statements."
+        "The verifier checks the archived certificates against pinned digests. It uses exact rational arithmetic for the reference phase and recomputes the nonlinear inequalities with interval arithmetic.",
+        "The companion dataset (DOI 10.5281/zenodo.25736924) provides a separate replay of 172 spatial vectors, 112 Gram matrices and phase sums across 24,064 edges."
       ],
       "not_verified": [
-        "Lean does not verify the interval arithmetic, the operator arguments or the nonlinear evolution. Section 6 states the computational assumptions.",
-        "Whether this is the profile constructed in the earlier existence proof remains open. The nearby parameter-box calculation is diagnostic."
+        "The continuum reduction, profile regularity, identification of the exact symmetry modes, weighted local well-posedness and continuation are assumptions.",
+        "The replay relies on upstream numerical bounds. It does not repeat the original operator calculations or regenerate the full sweeps. The conclusion concerns the one-dimensional reduction only."
       ],
       "check": {
-        "time": "About a minute for the archived checks on the reference machine. Full reconstruction takes many hours.",
-        "needs": "Python 3.11 or later, mpmath ≥ 1.3.0, NumPy ≥ 1.26.0 and SciPy ≥ 1.12.0.",
+        "time": "About 10 seconds for the verifier and 61 tests on the reference machine",
+        "needs": "Python 3.12 or later and mpmath 1.3.0 or later",
         "commands": [
-          "git clone --branch v3.0.0 --depth 1 https://github.com/Brsanch/hqsw-halfplane-cap && cd hqsw-halfplane-cap",
+          "git clone --branch v4.0.0 --depth 1 https://github.com/Brsanch/hqsw-halfplane-cap && cd hqsw-halfplane-cap",
           "bash scripts/gate.sh"
         ],
-        "note": "The gate replays archived estimates. The README gives the separate spatial, complete numerical and Lean checks."
+        "note": "The README gives separate commands to regenerate the nonlinear certificate and rebuild the figures and manuscript."
       },
       "links": {
-        "repo": "https://github.com/Brsanch/hqsw-halfplane-cap/tree/v3.0.0",
-        "paper": "https://github.com/Brsanch/hqsw-halfplane-cap/releases/tag/v3.0.0",
-        "paper_label": "Verification files and source (v3.0.0)",
-        "doi": "10.5281/zenodo.25614706",
+        "repo": "https://github.com/Brsanch/hqsw-halfplane-cap/tree/v4.0.0",
+        "paper": "https://github.com/Brsanch/hqsw-halfplane-cap/releases/tag/v4.0.0",
+        "paper_label": "Verification files and source (v4.0.0)",
+        "doi": "10.5281/zenodo.25736909",
         "doi_label": "Preprint",
         "citation_pdf_url": "https://brsanch.github.io/results/hqsw-halfplane-profile-enclosure/paper.pdf",
         "alphaxiv": "https://www.alphaxiv.org/abs/2612.generalized-sqg-blowup-stability-proof"
       },
       "publication": {
-        "abstract": "Hou, Qin, Sire and Wu established the existence of self-similar blowup solutions for the half-plane one-dimensional generalized SQG equation for 0 < α < 1/2. At α = 1/4 we enclose a profile and prove nonlinear stability and finite-time blowup for small odd perturbations. A five-panel Chebyshev calculation bounds the profile. A degree-24 compression and whole-line estimates show that the only spectrum in Re z ≥ −0.035 consists of the simple symmetry eigenvalues 0 and 1. Estimates for the two projections and a Lyapunov functional control the perturbation. In modulated similarity variables it decays in the weighted order-three norm, while the physical slope at the origin diverges in finite time.",
-        "sha256": "99cb1e7ec6dd2ac0b4ae4c7cb1f532a5aeba7e429695321cf1f1aa42ddb9c65f",
-        "featured": false
+        "abstract": "We study a self-similar profile of the half-plane one-dimensional generalized SQG equation at α = 1/4. The spectral calculation counts two modes on the outer contour and one each around 1 and 0. A frozen rank-two Gaussian deflation gives an operator with zero winding number and a primary resolvent bound of 529 on Re z ≥ −7/200. The calculation then recovers the original operator through a rank-two resolvent formula and estimates the energy of stable perturbations. Under the continuum reduction, profile regularity, symmetry-mode conditions, weighted local well-posedness and continuation, and the stated numerical assumptions, sufficiently small odd perturbations lead to finite-time slope blowup at the origin.",
+        "sha256": "bc469161bccaa2053c3af416fec673acda273028e316ffebc39ec70dfd845207",
+        "featured": true
       },
-      "ai_statement": "The author worked with AI assistants on the research question, literature review, numerical experiments, analysis and writing. Claude Code and Codex helped develop the arguments, implement and test the verification code, and revise the manuscript. Gemini examined an earlier draft and the interior invertibility argument.",
+      "ai_statement": "The author directed the study of stability at α = 1/4 and selected the scope of this revision. AI assistants helped with the literature search, analysis, numerical software, verification runs, critical checks and drafting. Codex helped check the comparison with the previous release, prepare the replay data and revise the text. The author takes responsibility for the mathematical claims and the accompanying material.",
       "url": "https://brsanch.github.io/results/hqsw-halfplane-profile-enclosure/"
     },
     {

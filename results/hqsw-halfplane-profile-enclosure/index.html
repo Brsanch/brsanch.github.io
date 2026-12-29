@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nonlinear Stability and Finite-Time Blowup for the Half-Plane 1D Generalized SQG Equation at α=1/4: A Computer-Assisted Proof — Bryan Sanchez</title>
-<meta name="description" content="At α = 1/4, a computer-assisted proof encloses a self-similar profile and proves finite-time slope blowup for a class of small odd perturbations. This revision withdraws the earlier enclosure, the uniform parameter-box claim and the spectral conclusions that depended on them.">
+<title>Continuum Spectral Closure and Nonlinear Blowup Stability for Half-Plane 1D-gSQG at α = 1/4 — Bryan Sanchez</title>
+<meta name="description" content="For the half-plane 1D-gSQG equation at α = 1/4, the calculation isolates two symmetry modes. Under explicit analytic and numerical assumptions, the slope at the origin becomes unbounded in finite time for sufficiently small odd perturbations.">
 <meta name="author" content="Bryan Sanchez">
 <link rel="canonical" href="https://brsanch.github.io/results/hqsw-halfplane-profile-enclosure/">
-<meta property="og:title" content="Nonlinear Stability and Finite-Time Blowup for the Half-Plane 1D Generalized SQG Equation at α=1/4: A Computer-Assisted Proof">
-<meta property="og:description" content="At α = 1/4, a computer-assisted proof encloses a self-similar profile and proves finite-time slope blowup for a class of small odd perturbations. This revision withdraws the earlier enclosure, the uniform parameter-box claim and the spectral conclusions that depended on them.">
+<meta property="og:title" content="Continuum Spectral Closure and Nonlinear Blowup Stability for Half-Plane 1D-gSQG at α = 1/4">
+<meta property="og:description" content="For the half-plane 1D-gSQG equation at α = 1/4, the calculation isolates two symmetry modes. Under explicit analytic and numerical assumptions, the slope at the origin becomes unbounded in finite time for sufficiently small odd perturbations.">
 <meta property="og:url" content="https://brsanch.github.io/results/hqsw-halfplane-profile-enclosure/">
 <meta property="og:type" content="article">
-<meta name="citation_title" content="Nonlinear Stability and Finite-Time Blowup for the Half-Plane 1D Generalized SQG Equation at α=1/4: A Computer-Assisted Proof">
+<meta name="citation_title" content="Continuum Spectral Closure and Nonlinear Blowup Stability for Half-Plane 1D-gSQG at α = 1/4">
 <meta name="citation_author" content="Sanchez, Bryan">
-<meta name="citation_publication_date" content="2026/12/25">
+<meta name="citation_publication_date" content="2026/12/28">
 <meta name="citation_pdf_url" content="https://brsanch.github.io/results/hqsw-halfplane-profile-enclosure/paper.pdf">
-<meta name="citation_doi" content="10.5281/zenodo.25614706">
+<meta name="citation_doi" content="10.5281/zenodo.25736909">
 <meta name="citation_author_orcid" content="0009-0000-6080-5407">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Nonlinear Stability and Finite-Time Blowup for the Half-Plane 1D Generalized SQG Equation at α=1/4: A Computer-Assisted Proof">
-<meta name="twitter:description" content="At α = 1/4, a computer-assisted proof encloses a self-similar profile and proves finite-time slope blowup for a class of small odd perturbations. This revision withdraws the earlier enclosure, the uniform parameter-box claim and the spectral conclusions that depended on them.">
+<meta name="twitter:title" content="Continuum Spectral Closure and Nonlinear Blowup Stability for Half-Plane 1D-gSQG at α = 1/4">
+<meta name="twitter:description" content="For the half-plane 1D-gSQG equation at α = 1/4, the calculation isolates two symmetry modes. Under explicit analytic and numerical assumptions, the slope at the origin becomes unbounded in finite time for sufficiently small odd perturbations.">
 <style>
 :root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5d5a55;--line:#dcd8cf;--accent:#1f5f8b;--code:#f1eee7;--ok:#2f6b3a;--warn:#8a5a12}
 @media (prefers-color-scheme: dark){:root{--bg:#161614;--fg:#ecebe6;--muted:#a5a199;--line:#34322e;--accent:#8fc1e3;--code:#22211e;--ok:#8fcf9a;--warn:#e0b467}}
@@ -46,49 +46,49 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .terms{font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted)}
 footer{margin-top:3em;padding-top:1em;padding-bottom:3em;border-top:1px solid var(--line);font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Nonlinear Stability and Finite-Time Blowup for the Half-Plane 1D Generalized SQG Equation at α=1/4: A Computer-Assisted Proof", "abstract": "Hou, Qin, Sire and Wu established the existence of self-similar blowup solutions for the half-plane one-dimensional generalized SQG equation for 0 < α < 1/2. At α = 1/4 we enclose a profile and prove nonlinear stability and finite-time blowup for small odd perturbations. A five-panel Chebyshev calculation bounds the profile. A degree-24 compression and whole-line estimates show that the only spectrum in Re z ≥ −0.035 consists of the simple symmetry eigenvalues 0 and 1. Estimates for the two projections and a Lyapunov functional control the perturbation. In modulated similarity variables it decays in the weighted order-three norm, while the physical slope at the origin diverges in finite time.", "description": "At α = 1/4, a computer-assisted proof encloses a self-similar profile and proves finite-time slope blowup for a class of small odd perturbations. This revision withdraws the earlier enclosure, the uniform parameter-box claim and the spectral conclusions that depended on them.", "datePublished": "2026-12-25", "keywords": ["half-plane", "one-dimensional generalized SQG", "1D-gSQG", "α = 1/4", "self-similar blowup", "nonlinear stability", "spectral count", "interval arithmetic", "computer-assisted proof"], "url": "https://brsanch.github.io/results/hqsw-halfplane-profile-enclosure/", "creativeWorkStatus": "Preprint.", "author": {"@type": "Person", "name": "Bryan Sanchez", "identifier": "https://orcid.org/0009-0000-6080-5407"}, "codeRepository": "https://github.com/Brsanch/hqsw-halfplane-cap/tree/v3.0.0", "sameAs": ["https://doi.org/10.5281/zenodo.25614706", "https://www.alphaxiv.org/abs/2612.generalized-sqg-blowup-stability-proof"], "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://brsanch.github.io/results/hqsw-halfplane-profile-enclosure/paper.pdf"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Continuum Spectral Closure and Nonlinear Blowup Stability for Half-Plane 1D-gSQG at α = 1/4", "abstract": "We study a self-similar profile of the half-plane one-dimensional generalized SQG equation at α = 1/4. The spectral calculation counts two modes on the outer contour and one each around 1 and 0. A frozen rank-two Gaussian deflation gives an operator with zero winding number and a primary resolvent bound of 529 on Re z ≥ −7/200. The calculation then recovers the original operator through a rank-two resolvent formula and estimates the energy of stable perturbations. Under the continuum reduction, profile regularity, symmetry-mode conditions, weighted local well-posedness and continuation, and the stated numerical assumptions, sufficiently small odd perturbations lead to finite-time slope blowup at the origin.", "description": "For the half-plane 1D-gSQG equation at α = 1/4, the calculation isolates two symmetry modes. Under explicit analytic and numerical assumptions, the slope at the origin becomes unbounded in finite time for sufficiently small odd perturbations.", "datePublished": "2026-12-28", "keywords": ["half-plane", "one-dimensional generalized SQG", "1D-gSQG", "α = 1/4", "self-similar blowup", "nonlinear stability", "spectral count", "interval arithmetic", "computer-assisted proof"], "url": "https://brsanch.github.io/results/hqsw-halfplane-profile-enclosure/", "creativeWorkStatus": "Preprint.", "author": {"@type": "Person", "name": "Bryan Sanchez", "identifier": "https://orcid.org/0009-0000-6080-5407"}, "codeRepository": "https://github.com/Brsanch/hqsw-halfplane-cap/tree/v4.0.0", "sameAs": ["https://doi.org/10.5281/zenodo.25736909", "https://www.alphaxiv.org/abs/2612.generalized-sqg-blowup-stability-proof"], "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://brsanch.github.io/results/hqsw-halfplane-profile-enclosure/paper.pdf"}}</script>
 </head>
 <body>
 <header class="site"><a href="https://brsanch.github.io/">Bryan Sanchez · verified results</a></header>
 <main>
-<h1>Nonlinear Stability and Finite-Time Blowup for the Half-Plane 1D Generalized SQG Equation at α=1/4: A Computer-Assisted Proof</h1>
-<p class="meta">Analysis of PDEs · 2026-12-25 · Preprint.</p>
-<p>Bryan Sanchez · <a href="https://brsanch.github.io/results/hqsw-halfplane-profile-enclosure/paper.pdf">Read PDF</a> · <a href="https://www.alphaxiv.org/abs/2612.generalized-sqg-blowup-stability-proof">alphaXiv</a> · <a href="https://doi.org/10.5281/zenodo.25614706">Zenodo DOI</a> · <a href="https://github.com/Brsanch/hqsw-halfplane-cap/tree/v3.0.0">Code</a></p>
+<h1>Continuum Spectral Closure and Nonlinear Blowup Stability for Half-Plane 1D-gSQG at α = 1/4</h1>
+<p class="meta">Analysis of PDEs · 2026-12-28 · Preprint.</p>
+<p>Bryan Sanchez · <a href="https://brsanch.github.io/results/hqsw-halfplane-profile-enclosure/paper.pdf">Read PDF</a> · <a href="https://www.alphaxiv.org/abs/2612.generalized-sqg-blowup-stability-proof">alphaXiv</a> · <a href="https://doi.org/10.5281/zenodo.25736909">Zenodo DOI</a> · <a href="https://github.com/Brsanch/hqsw-halfplane-cap/tree/v4.0.0">Code</a></p>
 <h2>Abstract</h2>
-<p>Hou, Qin, Sire and Wu established the existence of self-similar blowup solutions for the half-plane one-dimensional generalized SQG equation for 0 &lt; α &lt; 1/2. At α = 1/4 we enclose a profile and prove nonlinear stability and finite-time blowup for small odd perturbations. A five-panel Chebyshev calculation bounds the profile. A degree-24 compression and whole-line estimates show that the only spectrum in Re z ≥ −0.035 consists of the simple symmetry eigenvalues 0 and 1. Estimates for the two projections and a Lyapunov functional control the perturbation. In modulated similarity variables it decays in the weighted order-three norm, while the physical slope at the origin diverges in finite time.</p>
+<p>We study a self-similar profile of the half-plane one-dimensional generalized SQG equation at α = 1/4. The spectral calculation counts two modes on the outer contour and one each around 1 and 0. A frozen rank-two Gaussian deflation gives an operator with zero winding number and a primary resolvent bound of 529 on Re z ≥ −7/200. The calculation then recovers the original operator through a rank-two resolvent formula and estimates the energy of stable perturbations. Under the continuum reduction, profile regularity, symmetry-mode conditions, weighted local well-posedness and continuation, and the stated numerical assumptions, sufficiently small odd perturbations lead to finite-time slope blowup at the origin.</p>
 <h2>Result</h2>
 <ul>
-<li>A five-panel calculation with 231 coordinates gives existence within radius 3.10 × 10⁻¹⁵ of the rebuilt center and uniqueness within radius 1.80 × 10⁻⁹. Hou, Qin, Sire and Wu proved existence for 0 &lt; α &lt; 1/2.</li>
-<li>In Re z ≥ −0.035 the original weighted linearization has exactly two simple symmetry eigenvalues, 0 and 1. The corresponding projection norms are at most 23.933 and 17.444. At shift 0.03 the stable Lyapunov bound is 64,047.</li>
-<li>For every odd perturbation of norm at most 3 × 10⁻²⁹ in the gauged weighted order-four space, the slope at the origin diverges in finite physical time. The modulated perturbation decays in the weighted order-three norm.</li>
+<li>The five-panel calculation gives a profile enclosure of radius 5.9 × 10⁻¹⁵ under the continuum reduction and regularity assumptions.</li>
+<li>The outer contour counts two modes. The contours around 1 and 0 count one each. The primary operator with frozen rank-two Gaussian deflation has winding number zero and a resolvent bound of 529 on Re z ≥ −7/200.</li>
+<li>Under the stated hypotheses the primary estimate covers odd perturbations of weighted H⁴ norm at most 4.42089 × 10⁻³⁷. Version 3 used a different calculation. This revision makes no claim of a larger radius.</li>
 </ul>
 <section class="yes"><h2>How it was checked</h2>
 <ul>
-<li>The distribution checks source and data hashes, a finite rational witness, contour transfer and the bounds used to close the stability estimate. A separate reconstruction computes all 19 numerical records.</li>
-<li>Lean checks the profile reduction under stated inputs and selected algebraic statements.</li>
+<li>The verifier checks the archived certificates against pinned digests. It uses exact rational arithmetic for the reference phase and recomputes the nonlinear inequalities with interval arithmetic.</li>
+<li>The companion dataset (DOI 10.5281/zenodo.25736924) provides a separate replay of 172 spatial vectors, 112 Gram matrices and phase sums across 24,064 edges.</li>
 </ul>
 </section>
 <section class="no"><h2>What is not machine-checked</h2>
 <ul>
-<li>Lean does not verify the interval arithmetic, the operator arguments or the nonlinear evolution. Section 6 states the computational assumptions.</li>
-<li>Whether this is the profile constructed in the earlier existence proof remains open. The nearby parameter-box calculation is diagnostic.</li>
+<li>The continuum reduction, profile regularity, identification of the exact symmetry modes, weighted local well-posedness and continuation are assumptions.</li>
+<li>The replay relies on upstream numerical bounds. It does not repeat the original operator calculations or regenerate the full sweeps. The conclusion concerns the one-dimensional reduction only.</li>
 </ul>
 </section>
 <h2>Check it yourself</h2>
-<p class="meta">Time: About a minute for the archived checks on the reference machine. Full reconstruction takes many hours.. Needs: Python 3.11 or later, mpmath ≥ 1.3.0, NumPy ≥ 1.26.0 and SciPy ≥ 1.12.0..</p>
-<pre>git clone --branch v3.0.0 --depth 1 https://github.com/Brsanch/hqsw-halfplane-cap &amp;&amp; cd hqsw-halfplane-cap
+<p class="meta">Time: About 10 seconds for the verifier and 61 tests on the reference machine. Needs: Python 3.12 or later and mpmath 1.3.0 or later.</p>
+<pre>git clone --branch v4.0.0 --depth 1 https://github.com/Brsanch/hqsw-halfplane-cap &amp;&amp; cd hqsw-halfplane-cap
 bash scripts/gate.sh</pre>
-<p>The gate replays archived estimates. The README gives the separate spatial, complete numerical and Lean checks.</p>
+<p>The README gives separate commands to regenerate the nonlinear certificate and rebuild the figures and manuscript.</p>
 <h2>Files</h2>
 <ul>
-<li><a href="https://github.com/Brsanch/hqsw-halfplane-cap/tree/v3.0.0">Code and verification files (GitHub)</a></li>
-<li><a href="https://github.com/Brsanch/hqsw-halfplane-cap/releases/tag/v3.0.0">Verification files and source (v3.0.0)</a></li>
-<li>Preprint: <a href="https://doi.org/10.5281/zenodo.25614706">doi:10.5281/zenodo.25614706</a></li>
+<li><a href="https://github.com/Brsanch/hqsw-halfplane-cap/tree/v4.0.0">Code and verification files (GitHub)</a></li>
+<li><a href="https://github.com/Brsanch/hqsw-halfplane-cap/releases/tag/v4.0.0">Verification files and source (v4.0.0)</a></li>
+<li>Preprint: <a href="https://doi.org/10.5281/zenodo.25736909">doi:10.5281/zenodo.25736909</a></li>
 <li><a href="https://brsanch.github.io/publications/">All coding theory and finite geometry preprints</a></li>
 <li><a href="https://brsanch.github.io/certbounds/">CertBounds</a></li>
 </ul>
 <h2>How AI was used</h2>
-<p>The author worked with AI assistants on the research question, literature review, numerical experiments, analysis and writing. Claude Code and Codex helped develop the arguments, implement and test the verification code, and revise the manuscript. Gemini examined an earlier draft and the interior invertibility argument.</p>
+<p>The author directed the study of stability at α = 1/4 and selected the scope of this revision. AI assistants helped with the literature search, analysis, numerical software, verification runs, critical checks and drafting. Codex helped check the comparison with the previous release, prepare the replay data and revise the text. The author takes responsibility for the mathematical claims and the accompanying material.</p>
 <h2>Search terms</h2>
 <p class="terms">half-plane · one-dimensional generalized SQG · 1D-gSQG · α = 1/4 · self-similar blowup · nonlinear stability · spectral count · interval arithmetic · computer-assisted proof</p>
 </main>

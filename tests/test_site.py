@@ -19,6 +19,7 @@ class SiteGate(unittest.TestCase):
         featured = [r["slug"] for r in data["results"] if r.get("publication", {}).get("featured")]
         self.assertEqual(featured, [
             "ququart-singleton-spectrum", "additive-mds-lifts", "elliptic-quantum-lrc",
+            "hqsw-halfplane-profile-enclosure",
         ])
         public = json.loads((ROOT / "results.json").read_text())
         papers = data["site"]["ml_preprints"]
