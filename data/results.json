@@ -51,7 +51,8 @@
       "statements": [
         "Binary self-dual stabilizer codes of length 6m+1 have distance at most 2m+1 for every integer m from 5 through 17.",
         "At positive logical dimension the exclusions allow low-weight stabilizers. The ternary pairs (90,82), (91,83) and (92,84) all have optimum three.",
-        "Seventy-two upper values fall below the corresponding entries in the 25 December 2026 snapshot of Grassl’s tables. This includes previously known exclusions."
+        "Seventy-two upper values fall below the corresponding entries in the 25 December 2026 snapshot of Grassl’s tables. This includes previously known exclusions.",
+        "For 714 more parameter triples, the pure distance-four relaxation has a rational solution. Such a distribution need not come from a code."
       ],
       "search_terms": [
         "additive stabilizer codes",
@@ -63,36 +64,38 @@
       ],
       "verified": [
         "Exact arithmetic checks 459 branch contradictions for the 82 upper bounds.",
-        "Rank, pairwise commutation and syndrome separation are checked for each of 32 matrices."
+        "Rank, pairwise commutation and syndrome separation are checked for each of 32 matrices.",
+        "Each of 714 rational points satisfies the displayed support, MacWilliams, shadow and Plotkin conditions."
       ],
       "not_verified": [
         "The general mathematical proofs, including the reduction to the finite inequalities.",
-        "The historical website, priority and optimality at the 50 entries without a matching matrix."
+        "The historical website, priority and optimality at the 50 entries without a matching matrix.",
+        "Historical selection of the 714 triples or the existence of codes realizing the rational distributions."
       ],
       "check": {
         "time": "A short local calculation",
         "needs": "Python 3.10 or later with the standard library",
         "commands": [
-          "git clone --depth 1 --branch v1.0.0 https://github.com/Brsanch/shadow-quotient-quantum-bounds.git",
+          "git clone --depth 1 --branch v1.1.0 https://github.com/Brsanch/shadow-quotient-quantum-bounds.git",
           "cd shadow-quotient-quantum-bounds",
           "python3 verify.py"
         ],
-        "note": "The verifier recomputes the inequalities and checks the archived multipliers and matrices. It does not rerun the search."
+        "note": "The verifier reconstructs the inequalities and checks the multipliers, matrices and feasibility certificates. It does not rerun the search."
       },
       "ai_statement": "Use of AI. Bryan Sanchez selected the research problem and supplied the certificate archive. AI tools assisted with mathematical derivations, code and matrix preparation, literature searches, drafting, editing and independent checks. The author is responsible for the claims and the decision to release the work.",
       "links": {
         "repo": "https://github.com/Brsanch/shadow-quotient-quantum-bounds",
-        "paper": "https://github.com/Brsanch/shadow-quotient-quantum-bounds/releases/tag/v1.0.0",
-        "paper_label": "Verification files and source (v1.0.0)",
-        "doi": "10.5281/zenodo.25777483",
+        "paper": "https://github.com/Brsanch/shadow-quotient-quantum-bounds/releases/tag/v1.1.0",
+        "paper_label": "Verification files and source (v1.1.0)",
+        "doi": "10.5281/zenodo.25784456",
         "doi_label": "Preprint",
         "citation_pdf_url": "https://brsanch.github.io/results/shadow-quotient-quantum-bounds/paper.pdf",
         "alphaxiv": "https://www.alphaxiv.org/abs/2612.shadow-quotient-quantum-bounds"
       },
       "publication": {
         "featured": false,
-        "abstract": "We give integer certificates for upper bounds on the minimum distance of additive quantum stabilizer codes for 79 binary and three ternary parameter pairs, allowing degeneracy at positive logical dimension. Explicit commuting check matrices attain 32 bounds. Of the 82 upper bounds, 72 lie strictly below the corresponding entries in a December 2026 snapshot of Grassl's tables, a comparison that includes previously known exclusions. For binary codes we count words in the shadow coset by translating short differences into the stabilizer. This gives packing and covering inequalities that remain valid in the presence of low-weight stabilizer elements. For binary self-dual codes we exclude distance 2m+2 at every length 6m+1 with 5 ≤ m ≤ 17. Over any prime power, deleting one site from the stabilizer kernel of its coordinate projection gives a partial spread when the code is pure to distance four. Counting its uncovered points outside a hyperplane confines all nonzero, non-full stabilizer weights to an interval. A linear Plotkin inequality controls the remaining full weight. The finite exclusions use integer combinations of necessary conditions, and the matching lower bounds use exhaustive syndrome checks.",
-        "sha256": "77cc68ceceb43b94fef8d0b762836af4b252b400d3309ed298967c4f87a226fa"
+        "abstract": "We give integer certificates for upper bounds on the minimum distance of additive quantum stabilizer codes for 79 binary and three ternary parameter pairs, allowing degeneracy at positive logical dimension. Explicit commuting check matrices attain 32 bounds. Of the 82 upper bounds, 72 lie strictly below the corresponding entries in a December 2026 snapshot of Grassl's tables, a comparison that includes previously known exclusions. For binary codes we count words in the shadow coset by translating short differences into the stabilizer. This gives packing and covering inequalities that remain valid in the presence of low-weight stabilizer elements. For binary self-dual codes we exclude distance 2m+2 at every length 6m+1 with 5 ≤ m ≤ 17. Over any prime power, deleting one site from the stabilizer kernel of its coordinate projection gives a partial spread when the code is pure to distance four. Counting its uncovered points outside a hyperplane confines all nonzero, non-full stabilizer weights to an interval. A linear Plotkin inequality controls full weight. We also give rational solutions of the pure distance-four relaxation for 714 further triples. These solutions delimit the exclusion method without implying the existence of codes.",
+        "sha256": "22dd0294337d03841542010fea6ec9d63c48008906d8668992ab389e9dce670d"
       }
     },
     {
