@@ -42,6 +42,64 @@
   },
   "results": [
     {
+      "slug": "biweight-lloyd-bounds",
+      "title": "Biweight enumerators and Lloyd inequalities for the distance of binary stabilizer codes",
+      "field": "Quantum information",
+      "date": "2027-01-02",
+      "status": "Preprint.",
+      "short": "A binary stabilizer code that encodes 58 logical qubits in 68 physical qubits has distance at most three, and a code of distance three exists. This is one of 36 exact optima among 49 upper bounds.",
+      "statements": [
+        "The bounds apply to unassisted binary stabilizer codes, including degenerate codes. They give distance at most three for 30 pairs, five for 17 pairs, nine for one pair and eleven for one pair.",
+        "Explicit matrices attain all 30 bounds of three and six of the bounds of five.",
+        "For all 30 pairs where the optimum is three, the earlier relaxation admits a rational distribution at distance four. The refined constraints rule out such a code.",
+        "All 49 upper bounds improve the corresponding entries in the December 25, 2026 snapshot of Grassl’s tables. Kangsu Kim previously proved the three cases of redundancy nine."
+      ],
+      "search_terms": [
+        "binary stabilizer codes",
+        "quantum error correction",
+        "biweight enumerators",
+        "Lloyd polynomials",
+        "minimum distance",
+        "Krawtchouk polynomials"
+      ],
+      "verified": [
+        "Exact arithmetic checks the supplied certificates for 49 upper bounds.",
+        "The verifier checks rank, commutation and separation of low-weight syndromes for 36 matrices.",
+        "It also checks 30 feasible points of the earlier relaxation and 49 strict comparisons with a polynomial bound."
+      ],
+      "not_verified": [
+        "The general mathematical reductions that justify the finite inequalities.",
+        "The historical table snapshot, priority and the search that produced the certificates and matrices.",
+        "Attainability of the 13 remaining upper bounds. A feasible point of a relaxation need not describe a code."
+      ],
+      "check": {
+        "time": "About a minute on a recent Mac",
+        "needs": "CPython 3.15.3 and the standard library",
+        "commands": [
+          "git clone --depth 1 --branch v1.0.0 https://github.com/Brsanch/biweight-lloyd-bounds.git",
+          "cd biweight-lloyd-bounds",
+          "python3 verify.py",
+          "python3 tests.py"
+        ],
+        "note": "The verifier checks the archived inputs without rerunning the search. The tests also exercise altered inputs and compare a two-word calculation against direct enumeration."
+      },
+      "ai_statement": "Use of AI. Bryan Sanchez selected the problem and the certificate collection for this study. AI tools assisted with the derivations, certificate and matrix preparation, programming, literature searches, drafting, editing and independent checks. The author is responsible for the claims and the decision to publish.",
+      "links": {
+        "repo": "https://github.com/Brsanch/biweight-lloyd-bounds",
+        "paper": "https://github.com/Brsanch/biweight-lloyd-bounds/releases/tag/v1.0.0",
+        "paper_label": "Verification files and source (v1.0.0)",
+        "doi": "10.5281/zenodo.25905702",
+        "doi_label": "Preprint",
+        "citation_pdf_url": "https://brsanch.github.io/results/biweight-lloyd-bounds/paper.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2701.biweight-lloyd-bounds"
+      },
+      "publication": {
+        "featured": false,
+        "abstract": "We give upper bounds on the minimum distance of unassisted binary stabilizer codes at 49 length and dimension pairs, including degenerate codes. Exact rational certificates exclude distance at least four at 30 pairs, six at 17 pairs, ten at one pair and twelve at one pair. Explicit stabilizer matrices attain 36 of the bounds. Three of the distance-four exclusions were proved earlier by Kim. At all 30 pairs for that threshold we exhibit feasible points of an earlier relaxation involving the ordinary and shadow enumerators, a support interval and a full-weight bound. We refine the distribution by fixing one or two stabilizer words. In the two-word calculation a symmetry of the degree-three moments reduces a family of column checks to extrema of two squared differences. Shortening at a zero coordinate gives a separate restriction through a Lloyd polynomial, leaving the full-weight term unconstrained. We also give nonnegative quadrature formulas showing why a direct polynomial bound on the integer weight grid leaves these cases open. The accompanying program checks the certificates, comparison points and matrices using integer and rational arithmetic.",
+        "sha256": "7b12de2a4acfc32d7ce36883d4671fe9b4f9ea5ea68994255b3842a254fc176b"
+      }
+    },
+    {
       "slug": "shadow-quotient-quantum-bounds",
       "title": "Shadow packing and quotient hyperplanes for additive quantum stabilizer codes",
       "field": "Quantum information",

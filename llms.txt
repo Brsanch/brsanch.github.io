@@ -8,6 +8,7 @@ Each result page gives the precise statement, how it was checked, what was not m
 
 ## Results
 
+- [Biweight enumerators and Lloyd inequalities for the distance of binary stabilizer codes](https://brsanch.github.io/results/biweight-lloyd-bounds/): A binary stabilizer code that encodes 58 logical qubits in 68 physical qubits has distance at most three, and a code of distance three exists. This is one of 36 exact optima among 49 upper bounds. (Preprint.)
 - [Shadow packing and quotient hyperplanes for additive quantum stabilizer codes](https://brsanch.github.io/results/shadow-quotient-quantum-bounds/): For 90 ternary sites encoding 82 logical sites, the largest possible stabilizer distance is three. This is one of 32 exact distances in a table of 82 upper bounds. (Preprint.)
 - [Finite-time blowup in the Córdoba–Córdoba–Fontelos equation with fractional dissipation](https://brsanch.github.io/results/ccf-fractional-blowup/): For each dissipation order from 0 through 1699/2500, the proof constructs smooth initial data that give a solution whose second derivative at the origin tends to negative infinity in finite time. (Preprint.)
 - [Three-site repairs for degenerate stabilizer codes at the integer Singleton bound](https://brsanch.github.io/results/three-site-repairs/): A check on just three sites can coexist with the best integer distance allowed by the quantum Singleton bound. A weighted curve gives a family of such codes and explains every short dependence. (Preprint.)

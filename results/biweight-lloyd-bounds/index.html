@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biweight enumerators and Lloyd inequalities for the distance of binary stabilizer codes — Bryan Sanchez</title>
+<meta name="description" content="A binary stabilizer code that encodes 58 logical qubits in 68 physical qubits has distance at most three, and a code of distance three exists. This is one of 36 exact optima among 49 upper bounds.">
+<meta name="author" content="Bryan Sanchez">
+<link rel="canonical" href="https://brsanch.github.io/results/biweight-lloyd-bounds/">
+<meta property="og:title" content="Biweight enumerators and Lloyd inequalities for the distance of binary stabilizer codes">
+<meta property="og:description" content="A binary stabilizer code that encodes 58 logical qubits in 68 physical qubits has distance at most three, and a code of distance three exists. This is one of 36 exact optima among 49 upper bounds.">
+<meta property="og:url" content="https://brsanch.github.io/results/biweight-lloyd-bounds/">
+<meta property="og:type" content="article">
+<meta name="citation_title" content="Biweight enumerators and Lloyd inequalities for the distance of binary stabilizer codes">
+<meta name="citation_author" content="Sanchez, Bryan">
+<meta name="citation_publication_date" content="2027/01/02">
+<meta name="citation_pdf_url" content="https://brsanch.github.io/results/biweight-lloyd-bounds/paper.pdf">
+<meta name="citation_doi" content="10.5281/zenodo.25905702">
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5d5a55;--line:#dcd8cf;--accent:#1f5f8b;--code:#f1eee7;--ok:#2f6b3a;--warn:#8a5a12}
+@media (prefers-color-scheme: dark){:root{--bg:#161614;--fg:#ecebe6;--muted:#a5a199;--line:#34322e;--accent:#8fc1e3;--code:#22211e;--ok:#8fcf9a;--warn:#e0b467}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Iowan Old Style','Times New Roman',serif}
+main,header.site,footer{max-width:46rem;margin:0 auto;padding:0 16px}
+header.site{padding-top:28px;padding-bottom:8px;font:15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
+header.site a{color:var(--muted);text-decoration:none}
+h1{font-size:1.6rem;line-height:1.25;margin:.6em 0 .4em}
+h2{font:600 .82rem/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2.2em 0 .5em;border-top:1px solid var(--line);padding-top:1em}
+a{color:var(--accent)}
+p{margin:.6em 0}
+ul{padding-left:1.2em;margin:.4em 0}
+li{margin:.45em 0}
+.meta{font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
+.lede{font-size:1.1rem}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:.6em 0}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.entry{border-top:1px solid var(--line);padding:1.1em 0}
+.entry h3{font-size:1.12rem;line-height:1.3;margin:0 0 .25em}
+.entry h3 a{text-decoration:none}
+.entry p{margin:.25em 0}
+.yes h2{color:var(--ok)}.no h2{color:var(--warn)}
+.terms{font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted)}
+footer{margin-top:3em;padding-top:1em;padding-bottom:3em;border-top:1px solid var(--line);font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Biweight enumerators and Lloyd inequalities for the distance of binary stabilizer codes", "abstract": "We give upper bounds on the minimum distance of unassisted binary stabilizer codes at 49 length and dimension pairs, including degenerate codes. Exact rational certificates exclude distance at least four at 30 pairs, six at 17 pairs, ten at one pair and twelve at one pair. Explicit stabilizer matrices attain 36 of the bounds. Three of the distance-four exclusions were proved earlier by Kim. At all 30 pairs for that threshold we exhibit feasible points of an earlier relaxation involving the ordinary and shadow enumerators, a support interval and a full-weight bound. We refine the distribution by fixing one or two stabilizer words. In the two-word calculation a symmetry of the degree-three moments reduces a family of column checks to extrema of two squared differences. Shortening at a zero coordinate gives a separate restriction through a Lloyd polynomial, leaving the full-weight term unconstrained. We also give nonnegative quadrature formulas showing why a direct polynomial bound on the integer weight grid leaves these cases open. The accompanying program checks the certificates, comparison points and matrices using integer and rational arithmetic.", "description": "A binary stabilizer code that encodes 58 logical qubits in 68 physical qubits has distance at most three, and a code of distance three exists. This is one of 36 exact optima among 49 upper bounds.", "datePublished": "2027-01-02", "keywords": ["binary stabilizer codes", "quantum error correction", "biweight enumerators", "Lloyd polynomials", "minimum distance", "Krawtchouk polynomials"], "url": "https://brsanch.github.io/results/biweight-lloyd-bounds/", "creativeWorkStatus": "Preprint.", "author": {"@type": "Person", "name": "Bryan Sanchez", "identifier": "https://orcid.org/0009-0000-6080-5407"}, "codeRepository": "https://github.com/Brsanch/biweight-lloyd-bounds", "sameAs": ["https://doi.org/10.5281/zenodo.25905702", "https://www.alphaxiv.org/abs/2701.biweight-lloyd-bounds"], "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://brsanch.github.io/results/biweight-lloyd-bounds/paper.pdf"}}</script>
+</head>
+<body>
+<header class="site"><a href="https://brsanch.github.io/">Bryan Sanchez · verified results</a></header>
+<main>
+<h1>Biweight enumerators and Lloyd inequalities for the distance of binary stabilizer codes</h1>
+<p class="meta">Quantum information · 2027-01-02 · Preprint.</p>
+<p>Bryan Sanchez · <a href="https://brsanch.github.io/results/biweight-lloyd-bounds/paper.pdf">Read PDF</a> · <a href="https://www.alphaxiv.org/abs/2701.biweight-lloyd-bounds">alphaXiv</a> · <a href="https://doi.org/10.5281/zenodo.25905702">Zenodo DOI</a> · <a href="https://github.com/Brsanch/biweight-lloyd-bounds">Code</a></p>
+<h2>Abstract</h2>
+<p>We give upper bounds on the minimum distance of unassisted binary stabilizer codes at 49 length and dimension pairs, including degenerate codes. Exact rational certificates exclude distance at least four at 30 pairs, six at 17 pairs, ten at one pair and twelve at one pair. Explicit stabilizer matrices attain 36 of the bounds. Three of the distance-four exclusions were proved earlier by Kim. At all 30 pairs for that threshold we exhibit feasible points of an earlier relaxation involving the ordinary and shadow enumerators, a support interval and a full-weight bound. We refine the distribution by fixing one or two stabilizer words. In the two-word calculation a symmetry of the degree-three moments reduces a family of column checks to extrema of two squared differences. Shortening at a zero coordinate gives a separate restriction through a Lloyd polynomial, leaving the full-weight term unconstrained. We also give nonnegative quadrature formulas showing why a direct polynomial bound on the integer weight grid leaves these cases open. The accompanying program checks the certificates, comparison points and matrices using integer and rational arithmetic.</p>
+<h2>Result</h2>
+<ul>
+<li>The bounds apply to unassisted binary stabilizer codes, including degenerate codes. They give distance at most three for 30 pairs, five for 17 pairs, nine for one pair and eleven for one pair.</li>
+<li>Explicit matrices attain all 30 bounds of three and six of the bounds of five.</li>
+<li>For all 30 pairs where the optimum is three, the earlier relaxation admits a rational distribution at distance four. The refined constraints rule out such a code.</li>
+<li>All 49 upper bounds improve the corresponding entries in the December 25, 2026 snapshot of Grassl’s tables. Kangsu Kim previously proved the three cases of redundancy nine.</li>
+</ul>
+<section class="yes"><h2>How it was checked</h2>
+<ul>
+<li>Exact arithmetic checks the supplied certificates for 49 upper bounds.</li>
+<li>The verifier checks rank, commutation and separation of low-weight syndromes for 36 matrices.</li>
+<li>It also checks 30 feasible points of the earlier relaxation and 49 strict comparisons with a polynomial bound.</li>
+</ul>
+</section>
+<section class="no"><h2>What is not machine-checked</h2>
+<ul>
+<li>The general mathematical reductions that justify the finite inequalities.</li>
+<li>The historical table snapshot, priority and the search that produced the certificates and matrices.</li>
+<li>Attainability of the 13 remaining upper bounds. A feasible point of a relaxation need not describe a code.</li>
+</ul>
+</section>
+<h2>Check it yourself</h2>
+<p class="meta">Time: About a minute on a recent Mac. Needs: CPython 3.15.3 and the standard library.</p>
+<pre>git clone --depth 1 --branch v1.0.0 https://github.com/Brsanch/biweight-lloyd-bounds.git
+cd biweight-lloyd-bounds
+python3 verify.py
+python3 tests.py</pre>
+<p>The verifier checks the archived inputs without rerunning the search. The tests also exercise altered inputs and compare a two-word calculation against direct enumeration.</p>
+<h2>Files</h2>
+<ul>
+<li><a href="https://github.com/Brsanch/biweight-lloyd-bounds">Code and verification files (GitHub)</a></li>
+<li><a href="https://github.com/Brsanch/biweight-lloyd-bounds/releases/tag/v1.0.0">Verification files and source (v1.0.0)</a></li>
+<li>Preprint: <a href="https://doi.org/10.5281/zenodo.25905702">doi:10.5281/zenodo.25905702</a></li>
+<li><a href="https://brsanch.github.io/publications/">All coding theory and finite geometry preprints</a></li>
+<li><a href="https://brsanch.github.io/certbounds/">CertBounds</a></li>
+</ul>
+<h2>How AI was used</h2>
+<p>Use of AI. Bryan Sanchez selected the problem and the certificate collection for this study. AI tools assisted with the derivations, certificate and matrix preparation, programming, literature searches, drafting, editing and independent checks. The author is responsible for the claims and the decision to publish.</p>
+<h2>Search terms</h2>
+<p class="terms">binary stabilizer codes · quantum error correction · biweight enumerators · Lloyd polynomials · minimum distance · Krawtchouk polynomials</p>
+</main>
+<footer>Bryan Sanchez · Independent researcher · <a href="https://orcid.org/0009-0000-6080-5407">ORCID 0009-0000-6080-5407</a> · <a href="https://github.com/Brsanch">GitHub</a> · <a href="https://brsanch.github.io/results.json">results.json</a></footer>
+</body>
+</html>
